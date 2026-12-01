@@ -1,0 +1,55 @@
+name: bili-halfday
+# C90 BILI exit on early-close days (13:00 ET close), 45 minutes before the close like the normal 15:15 exit. Paper only.
+# Started by the scheduler at 12:15 and 12:32 ET on weekdays. The gate reads today's close from the Alpaca PAPER calendar
+# (GET only) and does nothing on a normal 16:00 day, when funds-close runs the exit at 15:15. Added 2026-12-01 (bili_fund.py v2.4).
+on:
+  schedule:
+    - cron: "15,32 16,17 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dry: {description: "dry run (sends nothing, ignores the time gate)", default: "true"}
+permissions: {contents: write}
+concurrency: {group: funds, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env: {TZ: America/New_York, GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        env:
+          K1: ${{ secrets.APACKEYID }}
+          S1: ${{ secrets.APCSECRET }}
+        run: |
+          [ -f ci/ENABLED ] || { echo "on=0" >> $GITHUB_OUTPUT; echo "jobs not enabled yet"; exit 0; }
+          if [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.dry }}" != "false" ]; then echo "on=1" >> $GITHUB_OUTPUT; echo "live=" >> $GITHUB_OUTPUT; exit 0; fi
+          hm=$(date +%H%M); if [ "$hm" -lt 1200 ] || [ "$hm" -gt 1248 ]; then echo "on=0" >> $GITHUB_OUTPUT; echo "outside 12:00-12:48 ET ($hm)"; exit 0; fi
+          close=$(python3 - <<'PY'
+          import os, json, urllib.request
+          from datetime import date
+          t = str(date.today())
+          req = urllib.request.Request(f"https://paper-api.alpaca.markets/v2/calendar?start={t}&end={t}", headers={"APCA-API-KEY-ID": os.environ["K1"], "APCA-API-SECRET-KEY": os.environ["S1"]})
+          try:
+              c = json.loads(urllib.request.urlopen(req, timeout=20).read())
+              x = str(c[0]["close"]) if isinstance(c, list) and c and c[0]["date"] == t else "closed"
+              print(x if x == "closed" else (x if ":" in x else x[:2] + ":" + x[2:4])[:5])
+          except Exception as e: print("unknown")
+          PY
+          )
+          case "$close" in [0-9][0-9]:[0-9][0-9]) early=$([ "$close" \< "16:00" ] && echo 1 || echo 0);; *) early=0;; esac
+          if [ "$early" = 1 ]; then echo "on=1" >> $GITHUB_OUTPUT; echo "live=--live" >> $GITHUB_OUTPUT; echo "early close at $close: running the BILI exit"
+          else echo "on=0" >> $GITHUB_OUTPUT; echo "today's close is $close: nothing to do (funds-close runs the BILI exit at 15:15)"; fi
+      - if: steps.gate.outputs.on == '1'
+        run: ci/state.sh restore funds funds && git checkout HEAD -- funds
+      - if: steps.gate.outputs.on == '1'
+        env:
+          K1: ${{ secrets.APACKEYID }}
+          S1: ${{ secrets.APCSECRET }}
+        run: |
+          umask 077
+          printf 'APCA_API_KEY_ID=%s\nAPCA_API_SECRET_KEY=%s\nAPCA_BASE=https://paper-api.alpaca.markets\n' "$K1" "$S1" > ~/.alpaca_paper
+          cd funds; L="${{ steps.gate.outputs.live }}"
+          python3 bili_fund.py exit $L --done && echo "BILI exit already ran today" || python3 bili_fund.py exit $L 2>&1 | tee last_run_bili_exit.txt
+          rm -f ~/.alpaca_paper
+      - if: steps.gate.outputs.on == '1' && always()
+        run: ci/state.sh save funds funds

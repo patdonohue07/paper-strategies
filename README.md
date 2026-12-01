@@ -6,8 +6,9 @@ jobs only read public data.
 
 | Workflow | Schedule (ET) | What it does |
 |---|---|---|
-| funds-close | weekdays 15:15, retry 15:32 | Bond calendar fund, portable-alpha fund (separate paper account) and the BILI exit, plain market orders (day) since 2026-11-06 |
-| bili-entry | weekdays 08:40, retry 09:02 | C90 BILI pre-open parity rule, market order sent before the open |
+| funds-close | weekdays 15:15, retry 15:32 | Bond calendar fund, portable-alpha fund (separate paper account) and the BILI exit, plain market orders (day) since 2026-11-06; the funds skip early-close days by rule |
+| bili-entry | weekdays 08:40, retry 09:02 | C90 BILI pre-open parity rule, market order sent before the open; the 09:02 retry runs when 08:40 sent no order (refused, or data missing) |
+| bili-halfday | weekdays 12:15, retry 12:32 (acts only on early-close days) | C90 BILI exit 45 minutes before a 13:00 early close, read from the Alpaca paper calendar (added 2026-12-01, bili_fund.py v2.4) |
 | kalshi-maker | every 10 min | C66 weekend paper maker (paper orders, fills read from trade history) |
 | hl-logger | hourly at :07 | Hyperliquid wallet-position logger |
 | doge-fv | hourly at :03 (signals 11:00-16:00) | C120-FWD Kalshi DOGE vs GBM fair-value forward paper score (log only, no orders; decides at 150 settled trades) |
@@ -40,7 +41,7 @@ jobs only read public data.
 ## Scheduler
 GitHub's own cron is throttled on this repo (about 2 runs per 14 hours), so `scheduler` (ci/scheduler.py) keeps one run
 alive for about 5h45m, starts each job with `gh workflow run` at its slot (kalshi every 10 min, hl :07, doge-fv :03, opt-fwd 15:40, ftmo-fwd 16:20, c237 :05, c238 10:55, c239 :56, c251 12:55, c253 13:25, perp 10:37,
-bili-entry 08:40 and 09:02 dry=false, vix 08:50, funds-close 15:15 and 15:32 dry=false, health 16:30, futures-shadow 18:20
+bili-entry 08:40 and 09:02 dry=false, vix 08:50, bili-halfday 12:15 and 12:32 dry=false, funds-close 15:15 and 15:32 dry=false, health 16:30, futures-shadow 18:20
 weekdays), then starts its successor and exits. Before each start it checks the Actions API so a slot is never started
 twice; a missed slot is started late only within its grace window. A second scheduler exits at once if one is already
 running; the hourly cron on scheduler.yml only matters when the chain breaks. The jobs keep their own cron lines as a

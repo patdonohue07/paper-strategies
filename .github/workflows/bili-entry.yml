@@ -29,8 +29,9 @@ jobs:
         run: |
           umask 077
           printf 'APCA_API_KEY_ID=%s\nAPCA_API_SECRET_KEY=%s\nAPCA_BASE=https://paper-api.alpaca.markets\n' "$K1" "$S1" > ~/.alpaca_paper
-          cd funds; L="${{ steps.gate.outputs.live }}"; T=$(date +%Y-%m-%d)
-          if [ -n "$L" ] && [ -f bili_entries.csv ] && grep -q "^$T.*LIVE-PAPER" bili_entries.csv; then echo "BILI entry already ran today"; else python3 bili_fund.py entry $L 2>&1 | tee last_run_bili_entry.txt; fi
+          cd funds; L="${{ steps.gate.outputs.live }}"
+          # v2.4 (2026-12-01): bili_fund.py --done says whether an order went in (or none was needed); a refused order or missing data is retried at 09:02
+          if python3 bili_fund.py entry $L --done; then echo "BILI entry already ran today"; else python3 bili_fund.py entry $L 2>&1 | tee last_run_bili_entry.txt; fi
           rm -f ~/.alpaca_paper
       - if: steps.gate.outputs.on == '1' && always()
         run: ci/state.sh save funds funds
