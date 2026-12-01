@@ -37,6 +37,11 @@ try:
 except Exception as e: errors.append(f"Actions API: {e}")
 byname = {}
 for r in runs: byname.setdefault(os.path.basename(r["path"]), []).append(r)
+new_wf = set()   # workflows added in the last 24 h: the scheduler run in progress may not know them yet, so their missed slots are not errors (2026-12-01)
+try:
+    for w in gh_api(f"repos/{REPO}/actions/workflows?per_page=100").get("workflows", []):
+        if w.get("created_at") and now - et(w["created_at"]) < timedelta(hours=24): new_wf.add(os.path.basename(w["path"]))
+except Exception: pass
 L += ["## 1. Jobs today", "", "| Workflow | Runs | First | Last | Failed | Slots on time / due | Late or missed slots |", "|---|---|---|---|---|---|---|"]
 for job in JOBS + [("scheduler.yml", None, (), {}, 0)]:
     wf, grace = job[0], job[4]; rs = sorted(byname.get(wf, []), key=lambda r: r["created_at"])
@@ -50,7 +55,8 @@ for job in JOBS + [("scheduler.yml", None, (), {}, 0)]:
         if hit and (hit[0] - s) <= timedelta(minutes=3): ontime += 1
         elif hit: bad.append(f"{s:%H:%M} late {int((hit[0] - s).total_seconds() // 60)}m")
         else: bad.append(f"{s:%H:%M} missed")
-    if bad and wf != "kalshi-maker.yml": errors.append(f"{wf}: " + ", ".join(bad))
+    if bad and wf in new_wf: bad = [b + " (new job, not counted)" for b in bad]
+    elif bad and wf != "kalshi-maker.yml": errors.append(f"{wf}: " + ", ".join(bad))
     elif len(bad) > 2: errors.append(f"kalshi-maker: {len(bad)} of {len(due)} slots late or missed")
     shown = ", ".join(bad[:6]) + (f" (+{len(bad) - 6} more)" if len(bad) > 6 else "")
     L.append(f"| {wf.replace('.yml', '')} | {len(rs)} | {et(rs[0]['created_at']):%H:%M} | {et(rs[-1]['created_at']):%H:%M} | {len(fails)} | {ontime}/{len(due)} | {shown} |" if rs else
