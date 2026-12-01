@@ -1,0 +1,33 @@
+name: c459f-rain
+# C459F forward paper test of the C459 late-day dry rule on Kalshi KXRAIN (daily rain, 39 cities): at 9 PM local standard time,
+# with the station's METARs dry so far, buy NO at 1 - YES bid (also logged at 3 PM and 6 PM). Hourly at :11 ET via
+# ci/scheduler.py. Public data only (Kalshi order books, Iowa Environmental Mesonet METARs): no keys, no orders.
+# Scored offline by research_lab code/c459f_score.py. State on state-c459f. New checkpoints stop 2027-03-31.
+on:
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: c459f, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: {TZ: America/New_York, GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        run: if [ -f ci/ENABLED ]; then echo "on=1" >> $GITHUB_OUTPUT; else echo "on=0" >> $GITHUB_OUTPUT; fi
+      - if: steps.gate.outputs.on == '1'
+        run: python3 c459f/logger.py --selftest
+      - if: steps.gate.outputs.on == '1'
+        run: ci/state.sh restore c459f c459f/state
+      - id: guard
+        if: steps.gate.outputs.on == '1'
+        # Never run (or save) on an empty folder while state-c459f exists: a failed restore must not overwrite the log.
+        run: |
+          set +e; git ls-remote --exit-code --heads origin state-c459f > /dev/null; rc=$?; set -e
+          if [ $rc -ne 0 ] && [ $rc -ne 2 ]; then echo "cannot check state-c459f (git exit $rc)"; exit 1; fi
+          if [ $rc -eq 0 ] && [ ! -f c459f/state/state.json ]; then echo "state-c459f exists but was not restored"; exit 1; fi
+      - if: steps.gate.outputs.on == '1'
+        run: python3 c459f/logger.py c459f/state
+      - if: steps.gate.outputs.on == '1' && always() && steps.guard.outcome == 'success'
+        run: ci/state.sh save c459f c459f/state
