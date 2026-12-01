@@ -1,0 +1,33 @@
+name: c457f-truth
+# C457F forward paper test of the C457 Truth Social post-count model: Kalshi KXTRUTHSOCIAL (weekly) and KXTRUTHSOCIALD (daily)
+# brackets priced by the frozen negative-binomial count model on www.trumpstruth.org post times, against live order books.
+# Hourly at :01 ET via ci/scheduler.py; checkpoints every 6 h (weekly) / 2 h (daily). Public data only: no keys, no orders.
+# Scored offline by research_lab code/c457f_score.py. State on state-c457f. New checkpoints stop 2027-03-31.
+on:
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: c457f, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: {TZ: America/New_York, GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        run: if [ -f ci/ENABLED ]; then echo "on=1" >> $GITHUB_OUTPUT; else echo "on=0" >> $GITHUB_OUTPUT; fi
+      - if: steps.gate.outputs.on == '1'
+        run: python3 c457f/logger.py --selftest
+      - if: steps.gate.outputs.on == '1'
+        run: ci/state.sh restore c457f c457f/state
+      - id: guard
+        if: steps.gate.outputs.on == '1'
+        # Never run (or save) on an empty folder while state-c457f exists: a failed restore must not overwrite the log.
+        run: |
+          set +e; git ls-remote --exit-code --heads origin state-c457f > /dev/null; rc=$?; set -e
+          if [ $rc -ne 0 ] && [ $rc -ne 2 ]; then echo "cannot check state-c457f (git exit $rc)"; exit 1; fi
+          if [ $rc -eq 0 ] && [ ! -f c457f/state/state.json ]; then echo "state-c457f exists but was not restored"; exit 1; fi
+      - if: steps.gate.outputs.on == '1'
+        run: python3 c457f/logger.py c457f/state
+      - if: steps.gate.outputs.on == '1' && always() && steps.guard.outcome == 'success'
+        run: ci/state.sh save c457f c457f/state

@@ -46,6 +46,7 @@ JOBS = [
     ("c390f-book.yml", ["09:40", "21:30"], ALL, {}, 120),   # C387 v3.2 prop books (futures + CFD + perp), from 2026-12-01
     ("c391f-book.yml", ["09:40", "21:30"], ALL, {}, 120),   # C391 short-horizon book, daily one-attempt cohorts, from 2026-12-01
     ("c450f-book.yml", ["09:40", "21:30"], ALL, {}, 120),   # C450 final prop book (48 accounts, one attempt each), from 2026-12-01
+    ("c457f-truth.yml", ":01", ALL, {}, 20),   # C457F Truth Social post-count brackets: checkpoints every 2 h / 6 h, to 2027-03-31
 ]
 
 def slots_on(day, job):
