@@ -67,7 +67,7 @@ def alp(kv, path):
     except Exception as e: return {"error": str(e)[:150]}
 live = {"fund": rows("state-funds", "fund_log.csv"), "pa": rows("state-funds", "pa_log.csv"),
         "bili_in": rows("state-funds", "bili_entries.csv"), "bili_out": rows("state-funds", "bili_exits.csv")}
-cal_today = None
+cal_today, early_close = None, None
 for name, f, targ_rows in (("Bond fund + BILI (APACKEYID)", "~/.alpaca_paper", live["fund"]), ("Portable alpha (APACKEYID2)", "~/.alpaca_paper2", live["pa"])):
     L += [f"## 2. {name}", ""]; kv = keys(f)
     if not kv: errors.append(f"{name}: no key file on the runner"); L += ["no keys on the runner", ""]; continue
@@ -75,6 +75,8 @@ for name, f, targ_rows in (("Bond fund + BILI (APACKEYID)", "~/.alpaca_paper", l
     if "error" in a: errors.append(f"{name}: account API {a}"); L += [f"account API error {a}", ""]; continue
     if cal_today is None:
         c = alp(kv, f"/v2/calendar?start={T}&end={T}"); cal_today = bool(isinstance(c, list) and c and c[0]["date"] == T)
+        x = str(c[0].get("close") or "16:00") if cal_today else "16:00"; x = (x if ":" in x else x[:2] + ":" + x[2:4])[:5]
+        if x < "16:00": early_close = x   # half day (2026-12-01)
     L.append(f"Status {a['status']}, equity ${float(a['equity']):,.0f} (prior close ${float(a['last_equity']):,.0f}, day {float(a['equity']) - float(a['last_equity']):+,.0f}), cash ${float(a['cash']):,.0f}, buying power ${float(a['buying_power']):,.0f}"
              + (", TRADING BLOCKED" if a.get("trading_blocked") or a.get("account_blocked") else ""))
     if a.get("trading_blocked") or a.get("account_blocked"): errors.append(f"{name}: account blocked")
@@ -119,13 +121,18 @@ if cal_today:
             r = live[k][-1]; L.append(f"- {label}: {r['ts'][11:19]} state {r['state']}, orders {r['orders']}")
             for o in json.loads(r.get("orders") or "[]"):
                 if not (isinstance(o[2], str) and len(o[2]) == 36 and o[2].count("-") == 4): errors.append(f"{label}: order {o} did not get an order id")
+        elif early_close: L.append(f"- {label}: no trade, early close at {early_close} (the fund skips early-close days by rule)")
         else: errors.append(f"{label}: no LIVE-PAPER row today (funds-close did not trade)")
     for k, label in (("bili_in", "BILI entry"), ("bili_out", "BILI exit")):
         if live[k]:
             r = live[k][-1]; L.append(f"- {label}: {r['ts'][11:19]} " + (f"signal {r.get('signal')}, gap {r.get('gap')}, order {r.get('order')}, {r.get('note')}" if k == "bili_in" else f"held {r.get('qty_held')}, order {r.get('order')}"))
+            if len(live[k]) > 1: L[-1] += f" (attempt {len(live[k])}; earlier: {', '.join(str(x.get('order') or 'no order') for x in live[k][:-1])})"
             oid = str(r.get("order") or "")
             if oid not in ("", "none", "None") and not (len(oid) == 36 and oid.count("-") == 4): errors.append(f"{label}: order problem {oid}")
         else: errors.append(f"{label}: no LIVE-PAPER row today")
+    bili_notes = [l for l in (show("state-funds", "bili_notes.log") or "").splitlines() if l.startswith(T)]   # v2.4 (2026-12-01): retries, refusals, leftovers
+    L += [f"- BILI note: {l[11:]}" for l in bili_notes]
+    if any("after the" in l and "close" in l for l in bili_notes): errors.append("BILI exit: sent after the early close, so it waits for the next open (half-day slots missed)")
 else: L.append("- not a US trading day: no fund or BILI rows expected")
 for branch, path, label in (("state-kalshi", "reports/paper_maker_summary.txt", "Kalshi maker"), ("state-fwd", "summary.txt", "perp forward test"),
                             ("state-fut", "summary.txt", "futures shadow"), ("state-vix", "summary.txt", "VIX scoring")):

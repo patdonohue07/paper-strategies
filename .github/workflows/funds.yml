@@ -1,6 +1,7 @@
 name: funds-close
 # Bond fund (C34/C43/C79), portable alpha (C88) and the BILI exit (C90): market-on-close orders, Alpaca PAPER only.
 # Two cron slots per DST regime; the gate only lets the first run inside 15:00-15:48 ET act, once per day.
+# Early-close days (13:00 close): the two funds skip them by rule, and the BILI exit runs at 12:15 from bili-halfday.yml (v2.4, 2026-12-01).
 on:
   schedule:
     - cron: "15,32 19,20 * * 1-5"
@@ -57,7 +58,7 @@ jobs:
           done_today() { [ -n "$L" ] && [ -f "$1" ] && grep -q "^$T.*LIVE-PAPER" "$1"; }
           done_today fund_log.csv && echo "bond fund already ran today" || python3 paper_fund.py $L 2>&1 | tee last_run_fund.txt
           done_today pa_log.csv && echo "portable alpha already ran today" || python3 pa_fund.py $L 2>&1 | tee last_run_pa.txt
-          done_today bili_exits.csv && echo "BILI exit already ran today" || python3 bili_fund.py exit $L 2>&1 | tee last_run_bili_exit.txt
+          python3 bili_fund.py exit $L --done && echo "BILI exit already ran today" || python3 bili_fund.py exit $L 2>&1 | tee last_run_bili_exit.txt   # v2.4: a refused exit is retried
           rm -f ~/.alpaca_paper ~/.alpaca_paper2
       - if: steps.gate.outputs.on == '1' && always()
         run: ci/state.sh save funds funds

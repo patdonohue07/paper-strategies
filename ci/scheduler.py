@@ -25,6 +25,7 @@ JOBS = [
     ("doge-fv.yml", ":03", ALL, {}, 20),
     ("perp-forward-test.yml", ["10:37"], ALL, {}, 30),
     ("bili-entry.yml", ["08:40", "09:02"], WEEKDAYS, {"dry": "false"}, 15),
+    ("bili-halfday.yml", ["12:15", "12:32"], WEEKDAYS, {"dry": "false"}, 15),   # C90 BILI exit on early-close days only (from 2026-12-01)
     ("vix-score.yml", ["08:50"], WEEKDAYS, {}, 30),
     ("funds.yml", ["15:15", "15:32"], WEEKDAYS, {"dry": "false"}, 15),
     ("opt-fwd.yml", ["15:40"], WEEKDAYS, {}, 15),
