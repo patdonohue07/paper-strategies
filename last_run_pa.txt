@@ -1,0 +1,13 @@
+{
+ "ts": "2026-12-04T15:15:24",
+ "mode": "LIVE-PAPER",
+ "state": "core_only",
+ "equity": 962962.14,
+ "spy_px": 727.39,
+ "ief_px": 90.875,
+ "tlt_px": 80.54,
+ "targets": "{\"SPY\": 962962.0, \"IEF\": 0.0, \"TLT\": 0.0}",
+ "orders": "[]",
+ "borrowed_est": 0.0,
+ "fin_drag_today_est": 0.0
+}

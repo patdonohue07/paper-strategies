@@ -1,0 +1,14 @@
+{
+ "ts": "2026-12-04T15:15:23",
+ "mode": "LIVE-PAPER",
+ "state": "auction",
+ "equity": 987984.64,
+ "beta_vcit_ief": 0.823,
+ "tlt_px": 80.54,
+ "ief_px": 90.875,
+ "vcit_px": 78.945,
+ "targets": "{\"TLT\": 0.0, \"IEF\": -243786.0, \"VCIT\": 296395.0}",
+ "orders": "[[\"IEF\", 13, \"7d7dbd34-8cd0-4213-ba92-23c5678265e0\"], [\"VCIT\", -10, \"b9cb4027-dbd7-411a-8356-2922fa4f14ae\"]]",
+ "auctions_seen": "2026-11-10,2026-11-12,2026-11-18,2026-12-08,2026-12-10",
+ "auction_tracked_only": "{\"TLT\": -98798.464, \"IEF\": -98798.464, \"hedge_extra_IEF\": -0.25}"
+}

@@ -1,0 +1,30 @@
+key check 2026-12-04T15:32:13
+APACKEYID/APCSECRET (bond fund + BILI): key length 26, secret length 44 -> OK, account status ACTIVE
+   order BILI buy qty 8431 filled 8431 @ 11.59 market/day status filled submitted 2026-12-04T20:15:24 filled_at 2026-12-04T20:15:28
+   order VCIT sell qty 10 filled 10 @ 78.94 market/day status filled submitted 2026-12-04T20:15:23 filled_at 2026-12-04T20:15:26
+   order IEF buy qty 13 filled 13 @ 90.89 market/day status filled submitted 2026-12-04T20:15:23 filled_at 2026-12-04T20:15:25
+   order BILI sell qty 8431 filled 8431 @ 11.702144 market/day status filled submitted 2026-12-04T13:40:19 filled_at 2026-12-04T14:33:19
+   order BILI buy qty 8278 filled 8278 @ 11.8 market/day status filled submitted 2026-12-03T20:10:45 filled_at 2026-12-03T20:10:50
+   order VCIT sell qty 3 filled 3 @ 78.68 market/day status filled submitted 2026-12-03T20:10:44 filled_at 2026-12-03T20:10:46
+   order IEF buy qty 38 filled 38 @ 90.4 market/day status filled submitted 2026-12-03T20:10:44 filled_at 2026-12-03T20:10:49
+   order BILI sell qty 8278 filled 8278 @ 11.726495 market/day status filled submitted 2026-12-03T13:40:30 filled_at 2026-12-03T14:35:09
+   order BILI sell qty 8514 filled 8514 @ 12.06 market/day status filled submitted 2026-12-02T20:15:31 filled_at 2026-12-02T20:15:32
+   order VCIT buy qty 4 filled 4 @ 78.65 market/day status filled submitted 2026-12-02T20:15:29 filled_at 2026-12-02T20:15:30
+   order IEF sell qty 4 filled 4 @ 90.44 market/day status filled submitted 2026-12-02T20:15:29 filled_at 2026-12-02T20:15:29
+   order BILI buy qty 8514 filled 8514 @ 11.998957 market/day status filled submitted 2026-12-02T13:40:11 filled_at 2026-12-02T14:34:10
+   position IEF qty -2682 value -243807.21
+   position VCIT qty 3754 value 296359.53
+APACKEYID2/APACSECRET2 (portable alpha): key length 26, secret length 44 -> OK, account status ACTIVE
+   order TLT sell qty 2600 filled 2600 @ 81.55 market/day status filled submitted 2026-11-30T20:15:18 filled_at 2026-11-30T20:15:19
+   order IEF sell qty 5167 filled 5167 @ 91.66 market/day status filled submitted 2026-11-30T20:15:17 filled_at 2026-11-30T20:15:18
+   order SPY sell qty 7 filled 7 @ 733.02 market/day status filled submitted 2026-11-30T20:15:17 filled_at 2026-11-30T20:15:19
+   order TLT sell qty 18 filled 18 @ 82.39 market/day status filled submitted 2026-11-25T20:15:22 filled_at 2026-11-25T20:15:25
+   order IEF sell qty 10 filled 10 @ 92.14 market/day status filled submitted 2026-11-25T20:15:21 filled_at 2026-11-25T20:15:23
+   order SPY buy qty 6 filled 6 @ 715.87 market/day status filled submitted 2026-11-25T20:15:21 filled_at 2026-11-25T20:15:21
+   order TLT sell qty 23 filled 23 @ 81.65 market/day status filled submitted 2026-11-24T20:15:32 filled_at 2026-11-24T20:15:34
+   order IEF sell qty 52 filled 52 @ 91.76 market/day status filled submitted 2026-11-24T20:15:32 filled_at 2026-11-24T20:15:34
+   order TLT buy qty 2641 filled 2641 @ 81.65 market/day status filled submitted 2026-11-23T20:15:22 filled_at 2026-11-23T20:15:24
+   order IEF buy qty 5229 filled 5229 @ 91.64 market/day status filled submitted 2026-11-23T20:15:22 filled_at 2026-11-23T20:15:24
+   order SPY buy qty 1 filled 1 @ 723.9 market/day status filled submitted 2026-11-23T20:15:22 filled_at 2026-11-23T20:15:23
+   order SPY sell qty 1 filled 1 @ 693.54 market/day status filled submitted 2026-11-20T20:15:33 filled_at 2026-11-20T20:15:34
+   position SPY qty 1323 value 961053.66
