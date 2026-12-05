@@ -1,0 +1,164 @@
+2026-12-01 02:15:28 ET first run: launch time recorded
+2026-12-01 02:15:28 ET run done: due 0, settled 0
+2026-12-01 03:11:20 ET run done: due 0, settled 0
+2026-12-01 04:11:20 ET run done: due 0, settled 0
+2026-12-01 05:11:12 ET run done: due 0, settled 0
+2026-12-01 06:11:27 ET run done: due 0, settled 0
+2026-12-01 07:11:20 ET run done: due 0, settled 0
+2026-12-01 08:11:20 ET run done: due 0, settled 0
+2026-12-01 09:11:25 ET run done: due 0, settled 0
+2026-12-01 10:11:26 ET run done: due 0, settled 0
+2026-12-01 11:11:30 ET run done: due 0, settled 0
+2026-12-01 12:11:16 ET run done: due 0, settled 0
+2026-12-01 13:11:21 ET run done: due 0, settled 0
+2026-12-01 14:11:20 ET run done: due 0, settled 0
+2026-12-01 15:11:14 ET 2026-12-01 15h: 18 cities (16 dry), trades 1, skipped 0, lag 674-674 s
+2026-12-01 15:11:14 ET run done: due 18, settled 0
+2026-12-01 16:11:12 ET 2026-12-01 15h: 13 cities (13 dry), trades 0, skipped 1, lag 672-672 s
+2026-12-01 16:11:12 ET run done: due 13, settled 0
+2026-12-01 17:11:10 ET 2026-12-01 15h: 3 cities (3 dry), trades 0, skipped 1, lag 670-670 s
+2026-12-01 17:11:10 ET run done: due 3, settled 0
+2026-12-01 18:11:22 ET 2026-12-01 15h: 5 cities (1 dry), trades 1, skipped 0, lag 683-683 s
+2026-12-01 18:11:22 ET 2026-12-01 18h: 18 cities (16 dry), trades 1, skipped 0, lag 683-683 s
+2026-12-01 18:11:22 ET run done: due 23, settled 0
+2026-12-01 19:11:15 ET 2026-12-01 18h: 13 cities (13 dry), trades 0, skipped 1, lag 675-675 s
+2026-12-01 19:11:15 ET run done: due 13, settled 0
+2026-12-01 20:11:21 ET 2026-12-01 18h: 3 cities (3 dry), trades 0, skipped 1, lag 682-682 s
+2026-12-01 20:11:21 ET run done: due 3, settled 0
+2026-12-01 21:11:17 ET 2026-12-01 18h: 5 cities (1 dry), trades 1, skipped 0, lag 677-677 s
+2026-12-01 21:11:17 ET 2026-12-01 21h: 18 cities (16 dry), trades 1, skipped 0, lag 677-677 s
+2026-12-01 21:11:17 ET run done: due 23, settled 0
+2026-12-01 22:11:19 ET 2026-12-01 21h: 13 cities (13 dry), trades 0, skipped 1, lag 679-679 s
+2026-12-01 22:11:19 ET run done: due 13, settled 0
+2026-12-01 23:11:12 ET 2026-12-01 21h: 3 cities (3 dry), trades 0, skipped 1, lag 672-672 s
+2026-12-01 23:11:12 ET run done: due 3, settled 0
+2026-12-02 00:11:28 ET 2026-12-01 21h: 5 cities (1 dry), trades 1, skipped 0, lag 689-689 s
+2026-12-02 00:11:28 ET run done: due 5, settled 0
+2026-12-02 01:11:23 ET run done: due 0, settled 0
+2026-12-02 02:11:26 ET run done: due 0, settled 0
+2026-12-02 03:11:19 ET run done: due 0, settled 0
+2026-12-02 04:11:11 ET run done: due 0, settled 0
+2026-12-02 05:11:27 ET run done: due 0, settled 0
+2026-12-02 06:11:29 ET run done: due 0, settled 0
+2026-12-02 07:11:20 ET run done: due 0, settled 0
+2026-12-02 08:11:20 ET run done: due 0, settled 0
+2026-12-02 09:11:19 ET run done: due 0, settled 0
+2026-12-02 10:11:12 ET 2026-12-01 settled: 6/39 cities rained, trades 6, 21h P&L +1.8c per contract-set (2 trades)
+2026-12-02 10:11:12 ET run done: due 0, settled 1
+2026-12-02 11:11:12 ET run done: due 0, settled 0
+2026-12-02 12:11:09 ET run done: due 0, settled 0
+2026-12-02 13:11:30 ET run done: due 0, settled 0
+2026-12-02 14:11:23 ET run done: due 0, settled 0
+2026-12-02 15:11:16 ET 2026-12-02 15h: 18 cities (18 dry), trades 3, skipped 0, lag 677-677 s
+2026-12-02 15:11:16 ET run done: due 18, settled 0
+2026-12-02 16:11:17 ET 2026-12-02 15h: 13 cities (13 dry), trades 2, skipped 1, lag 677-677 s
+2026-12-02 16:11:17 ET run done: due 13, settled 0
+2026-12-02 17:11:16 ET 2026-12-02 15h: 3 cities (1 dry), trades 1, skipped 1, lag 677-677 s
+2026-12-02 17:11:16 ET run done: due 3, settled 0
+2026-12-02 18:11:28 ET 2026-12-02 15h: 5 cities (2 dry), trades 1, skipped 0, lag 689-689 s
+2026-12-02 18:11:28 ET 2026-12-02 18h: 18 cities (17 dry), trades 2, skipped 0, lag 689-689 s
+2026-12-02 18:11:28 ET run done: due 23, settled 0
+2026-12-02 19:11:22 ET 2026-12-02 18h: 13 cities (13 dry), trades 2, skipped 1, lag 682-682 s
+2026-12-02 19:11:22 ET run done: due 13, settled 0
+2026-12-02 20:11:13 ET 2026-12-02 18h: 3 cities (1 dry), trades 1, skipped 1, lag 674-674 s
+2026-12-02 20:11:13 ET run done: due 3, settled 0
+2026-12-02 21:11:26 ET 2026-12-02 18h: 5 cities (2 dry), trades 1, skipped 0, lag 687-687 s
+2026-12-02 21:11:26 ET 2026-12-02 21h: 18 cities (17 dry), trades 2, skipped 0, lag 687-687 s
+2026-12-02 21:11:26 ET run done: due 23, settled 0
+2026-12-02 22:11:27 ET 2026-12-02 21h: 13 cities (13 dry), trades 0, skipped 1, lag 688-688 s
+2026-12-02 22:11:27 ET run done: due 13, settled 0
+2026-12-02 23:11:17 ET 2026-12-02 21h: 3 cities (1 dry), trades 1, skipped 1, lag 678-678 s
+2026-12-02 23:11:17 ET run done: due 3, settled 0
+2026-12-03 00:11:28 ET 2026-12-02 21h: 5 cities (2 dry), trades 1, skipped 0, lag 688-688 s
+2026-12-03 00:11:28 ET run done: due 5, settled 0
+2026-12-03 01:11:20 ET run done: due 0, settled 0
+2026-12-03 02:11:23 ET run done: due 0, settled 0
+2026-12-03 03:11:19 ET run done: due 0, settled 0
+2026-12-03 04:11:10 ET run done: due 0, settled 0
+2026-12-03 05:11:28 ET run done: due 0, settled 0
+2026-12-03 06:11:23 ET run done: due 0, settled 0
+2026-12-03 07:11:19 ET run done: due 0, settled 0
+2026-12-03 08:11:11 ET run done: due 0, settled 0
+2026-12-03 09:11:11 ET run done: due 0, settled 0
+2026-12-03 10:11:15 ET 2026-12-02 settled: 5/39 cities rained, trades 17, 21h P&L -51.0c per contract-set (4 trades)
+2026-12-03 10:11:15 ET run done: due 0, settled 1
+2026-12-03 11:11:13 ET run done: due 0, settled 0
+2026-12-03 12:11:09 ET run done: due 0, settled 0
+2026-12-03 13:11:18 ET run done: due 0, settled 0
+2026-12-03 14:11:21 ET run done: due 0, settled 0
+2026-12-03 15:11:25 ET 2026-12-03 15h: 18 cities (18 dry), trades 7, skipped 0, lag 686-686 s
+2026-12-03 15:11:25 ET run done: due 18, settled 0
+2026-12-03 16:11:28 ET 2026-12-03 15h: 13 cities (6 dry), trades 5, skipped 1, lag 688-688 s
+2026-12-03 16:11:28 ET run done: due 13, settled 0
+2026-12-03 17:11:12 ET 2026-12-03 15h: 3 cities (1 dry), trades 0, skipped 1, lag 672-672 s
+2026-12-03 17:11:12 ET run done: due 3, settled 0
+2026-12-03 18:11:23 ET 2026-12-03 15h: 5 cities (2 dry), trades 2, skipped 0, lag 684-684 s
+2026-12-03 18:11:23 ET 2026-12-03 18h: 18 cities (18 dry), trades 5, skipped 0, lag 684-684 s
+2026-12-03 18:11:23 ET run done: due 23, settled 0
+2026-12-03 19:11:35 ET 2026-12-03 18h: 13 cities (5 dry), trades 4, skipped 1, lag 696-696 s
+2026-12-03 19:11:35 ET run done: due 13, settled 0
+2026-12-03 20:11:29 ET 2026-12-03 18h: 3 cities (1 dry), trades 0, skipped 1, lag 689-689 s
+2026-12-03 20:11:29 ET run done: due 3, settled 0
+2026-12-03 21:11:24 ET 2026-12-03 18h: 5 cities (2 dry), trades 2, skipped 0, lag 684-684 s
+2026-12-03 21:11:24 ET 2026-12-03 21h: 18 cities (17 dry), trades 3, skipped 0, lag 684-684 s
+2026-12-03 21:11:24 ET run done: due 23, settled 0
+2026-12-03 22:11:13 ET 2026-12-03 21h: 13 cities (4 dry), trades 2, skipped 1, lag 673-673 s
+2026-12-03 22:11:13 ET run done: due 13, settled 0
+2026-12-03 23:11:10 ET 2026-12-03 21h: 3 cities (1 dry), trades 0, skipped 1, lag 671-671 s
+2026-12-03 23:11:10 ET run done: due 3, settled 0
+2026-12-04 00:11:27 ET 2026-12-03 21h: 5 cities (1 dry), trades 1, skipped 0, lag 687-687 s
+2026-12-04 00:11:27 ET run done: due 5, settled 0
+2026-12-04 01:11:13 ET run done: due 0, settled 0
+2026-12-04 02:11:24 ET run done: due 0, settled 0
+2026-12-04 03:11:15 ET run done: due 0, settled 0
+2026-12-04 04:11:28 ET run done: due 0, settled 0
+2026-12-04 05:11:26 ET run done: due 0, settled 0
+2026-12-04 06:11:18 ET run done: due 0, settled 0
+2026-12-04 07:11:07 ET run done: due 0, settled 0
+2026-12-04 08:11:22 ET run done: due 0, settled 0
+2026-12-04 09:11:25 ET run done: due 0, settled 0
+2026-12-04 10:11:15 ET 2026-12-03 settled: 12/39 cities rained, trades 31, 21h P&L +16.4c per contract-set (6 trades)
+2026-12-04 10:11:15 ET run done: due 0, settled 1
+2026-12-04 11:11:27 ET run done: due 0, settled 0
+2026-12-04 12:11:21 ET run done: due 0, settled 0
+2026-12-04 13:11:21 ET run done: due 0, settled 0
+2026-12-04 14:11:09 ET run done: due 0, settled 0
+2026-12-04 15:11:19 ET 2026-12-04 15h: 18 cities (10 dry), trades 10, skipped 0, lag 680-680 s
+2026-12-04 15:11:19 ET run done: due 18, settled 0
+2026-12-04 16:11:15 ET 2026-12-04 15h: 13 cities (8 dry), trades 1, skipped 1, lag 676-676 s
+2026-12-04 16:11:15 ET run done: due 13, settled 0
+2026-12-04 17:11:27 ET 2026-12-04 15h: 3 cities (3 dry), trades 1, skipped 1, lag 688-688 s
+2026-12-04 17:11:27 ET run done: due 3, settled 0
+2026-12-04 18:11:23 ET 2026-12-04 15h: 5 cities (2 dry), trades 1, skipped 0, lag 683-683 s
+2026-12-04 18:11:23 ET 2026-12-04 18h: 18 cities (9 dry), trades 9, skipped 0, lag 683-683 s
+2026-12-04 18:11:23 ET run done: due 23, settled 0
+2026-12-04 19:11:18 ET 2026-12-04 18h: 13 cities (8 dry), trades 0, skipped 1, lag 679-679 s
+2026-12-04 19:11:18 ET run done: due 13, settled 0
+2026-12-04 20:11:14 ET 2026-12-04 18h: 3 cities (2 dry), trades 0, skipped 1, lag 675-675 s
+2026-12-04 20:11:14 ET run done: due 3, settled 0
+2026-12-04 21:11:08 ET 2026-12-04 18h: 5 cities (2 dry), trades 1, skipped 0, lag 669-669 s
+2026-12-04 21:11:08 ET 2026-12-04 21h: 18 cities (6 dry), trades 6, skipped 0, lag 669-669 s
+2026-12-04 21:11:08 ET run done: due 23, settled 0
+2026-12-04 22:11:13 ET 2026-12-04 21h: 13 cities (8 dry), trades 0, skipped 1, lag 674-674 s
+2026-12-04 22:11:13 ET run done: due 13, settled 0
+2026-12-04 23:11:17 ET 2026-12-04 21h: 3 cities (2 dry), trades 0, skipped 1, lag 678-678 s
+2026-12-04 23:11:17 ET run done: due 3, settled 0
+2026-12-05 00:11:26 ET 2026-12-04 21h: 5 cities (2 dry), trades 0, skipped 0, lag 686-686 s
+2026-12-05 00:11:26 ET run done: due 5, settled 0
+2026-12-05 01:11:16 ET run done: due 0, settled 0
+2026-12-05 02:11:23 ET run done: due 0, settled 0
+2026-12-05 03:11:11 ET run done: due 0, settled 0
+2026-12-05 04:11:21 ET run done: due 0, settled 0
+2026-12-05 05:11:12 ET run done: due 0, settled 0
+2026-12-05 06:11:19 ET run done: due 0, settled 0
+2026-12-05 07:11:15 ET run done: due 0, settled 0
+2026-12-05 08:11:18 ET run done: due 0, settled 0
+2026-12-05 09:11:09 ET run done: due 0, settled 0
+2026-12-05 10:11:27 ET 2026-12-04 settled: 20/39 cities rained, trades 29, 21h P&L +3.0c per contract-set (6 trades)
+2026-12-05 10:11:27 ET run done: due 0, settled 1
+2026-12-05 11:11:17 ET run done: due 0, settled 0
+2026-12-05 12:11:13 ET run done: due 0, settled 0
+2026-12-05 13:11:22 ET run done: due 0, settled 0
+2026-12-05 14:11:09 ET run done: due 0, settled 0
+2026-12-05 15:11:19 ET 2026-12-05 15h: 18 cities (5 dry), trades 4, skipped 0, lag 679-679 s
+2026-12-05 15:11:19 ET run done: due 18, settled 0
