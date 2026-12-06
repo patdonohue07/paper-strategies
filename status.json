@@ -1,0 +1,21 @@
+{
+ "updated": "2026-12-06T12:01:11-05:00",
+ "launch": "2026-11-30T21:01:10-05:00",
+ "posts": 3297,
+ "newest_post": "2026-12-06T15:15:03+00:00",
+ "by_series": {
+  "KXTRUTHSOCIAL": {
+   "checkpoints": 21,
+   "trades": 10
+  },
+  "KXTRUTHSOCIALD": {
+   "checkpoints": 63,
+   "trades": 23
+  }
+ },
+ "missed": 0,
+ "settled_events": 7,
+ "settled_trades": 26,
+ "settled_mean_c": -7.06,
+ "archive_in_winner": "7/7"
+}
