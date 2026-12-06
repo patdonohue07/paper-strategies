@@ -1,0 +1,156 @@
+date,entry,plan,attempt,stage,day_pnl,balance,cash_to_date,events
+2026-12-01,E01,FT200,1,phase 1,-155.72,-155.72,-1185.0,
+2026-12-01,E02,F_BluSkyOrbit150K,1,phase 1,-14.4,-14.4,-419.0,
+2026-12-01,E03,F_BrightCore50K,1,phase 1,-1.2,-1.2,-190.0,
+2026-12-01,E04,F_DayTradersStatic50K,1,phase 1,-2.4,-2.4,-200.0,
+2026-12-01,E05,F_ETF_DH100K,1,phase 1,-10.8,-10.8,-397.0,
+2026-12-01,E06,F_FTMOFutPro150K,1,phase 1,-19.2,-19.2,-269.0,
+2026-12-01,E07,F_FundedNextFuturesFlex150K,1,phase 1,-12.0,-12.0,-259.99,
+2026-12-01,E08,F_LucidFlex150K,1,phase 1,-14.4,-14.4,-323.0,
+2026-12-01,E09,F_MyFundedFuturesPro50K,1,phase 1,-6.0,-6.0,-265.0,
+2026-12-01,E10,F_Topstep150K,1,phase 1,-14.4,-14.4,-199.0,
+2026-12-01,E11,HY200,1,phase 1,-34.75,-34.75,-1200.0,
+2026-12-01,E12,MFPSIG100,1,phase 1,-25.4,-25.4,-839.0,
+2026-12-01,E13,VTC2S100,1,phase 1,-25.4,-25.4,-769.0,
+2026-12-01,E14,F_Topstep150K,1,phase 1,-1125.0,-1125.0,-199.0,"personal stop -$1,125"
+2026-12-01,E15,F_FundedNextFuturesFlex150K,1,phase 1,-1000.0,-1000.0,-259.99,"personal stop -$1,000"
+2026-12-01,E16,F_LucidFlex150K,1,phase 1,-1125.0,-1125.0,-323.0,"personal stop -$1,125"
+2026-12-01,E17,MFPEL3D50,1,phase 1,-12.7,-12.7,-495.0,
+2026-12-01,E18,F_LucidFlex100K,1,phase 1,-750.0,-750.0,-215.0,personal stop -$750
+2026-12-01,E19,F_FTMOFutPro150K,1,phase 1,-1500.0,-1500.0,-269.0,"personal stop -$1,500"
+2026-12-01,E20,F_ETF_DH100K,1,phase 1,-875.0,-875.0,-397.0,personal stop -$875
+2026-12-01,E21,F_BluSkyOrbit150K,1,phase 1,-1125.0,-1125.0,-419.0,"personal stop -$1,125"
+2026-12-01,E22,BF100,1,phase 1,-26.07,-26.07,-799.0,
+2026-12-01,E23,C2P200,1,phase 1,-52.13,-52.13,-1250.0,
+2026-12-01,E24,CTI2S100,1,phase 1,-77.86,-77.86,-549.0,
+2026-12-01,E25,FN200,1,phase 1,-155.72,-155.72,-999.99,
+2026-12-01,E26,F_AlphaAdvanced150K,1,phase 1,-1312.5,-1312.5,-489.0,"personal stop -$1,312"
+2026-12-01,E27,F_AquaFlex50K,1,phase 1,-6.0,-6.0,-152.0,
+2026-12-01,E28,F_LucidFlex150K,1,phase 1,-14.4,-14.4,-323.0,
+2026-12-01,E29,F_LucidFlex150K,1,phase 1,-10.8,-10.8,-323.0,
+2026-12-01,E30,F_MyFundedFuturesPro50K,1,phase 1,-500.0,-500.0,-265.0,personal stop -$500
+2026-12-01,E31,F_BluSkyOrbit50K,1,phase 1,-500.0,-500.0,-199.0,personal stop -$500
+2026-12-02,E01,FT200,1,phase 1,847.72,692.0,-1185.0,
+2026-12-02,E02,F_BluSkyOrbit150K,1,phase 1,-551.28,-565.68,-419.0,
+2026-12-02,E03,F_BrightCore50K,1,phase 1,-78.3,-79.5,-190.0,
+2026-12-02,E04,F_DayTradersStatic50K,1,phase 1,-156.6,-159.0,-200.0,
+2026-12-02,E05,F_ETF_DH100K,1,phase 1,-294.78,-305.58,-397.0,
+2026-12-02,E06,F_FTMOFutPro150K,1,phase 1,-476.16,-495.36,-269.0,
+2026-12-02,E07,F_FundedNextFuturesFlex150K,1,phase 1,-394.68,-406.68,-259.99,
+2026-12-02,E08,F_LucidFlex150K,1,phase 1,-551.28,-565.68,-323.0,
+2026-12-02,E09,F_MyFundedFuturesPro50K,1,phase 1,-3.18,-9.18,-265.0,
+2026-12-02,E10,F_Topstep150K,1,phase 1,-551.28,-565.68,-199.0,
+2026-12-02,E11,HY200,1,phase 1,1392.78,1358.03,-1200.0,
+2026-12-02,E12,MFPSIG100,1,phase 1,435.88,410.48,-839.0,
+2026-12-02,E13,VTC2S100,1,phase 1,435.88,410.48,-769.0,
+2026-12-02,E14,F_Topstep150K,1,phase 1,-1125.0,-2250.0,-199.0,"personal stop -$1,125"
+2026-12-02,E15,F_FundedNextFuturesFlex150K,1,phase 1,-1000.0,-2000.0,-259.99,"personal stop -$1,000"
+2026-12-02,E16,F_LucidFlex150K,1,phase 1,-1125.0,-2250.0,-323.0,"personal stop -$1,125"
+2026-12-02,E17,MFPEL3D50,1,phase 1,217.94,205.24,-495.0,
+2026-12-02,E18,F_LucidFlex100K,1,phase 1,-750.0,-1500.0,-215.0,personal stop -$750
+2026-12-02,E19,F_FTMOFutPro150K,1,phase 1,-1500.0,-3000.0,-269.0,"personal stop -$1,500"
+2026-12-02,E20,F_ETF_DH100K,1,phase 1,-875.0,-1750.0,-397.0,personal stop -$875
+2026-12-02,E21,F_BluSkyOrbit150K,1,phase 1,-1125.0,-2250.0,-419.0,"personal stop -$1,125"
+2026-12-02,E22,BF100,1,phase 1,1044.58,1018.52,-799.0,
+2026-12-02,E23,C2P200,1,phase 1,2089.17,2037.04,-1250.0,
+2026-12-02,E24,CTI2S100,1,phase 1,423.86,346.0,-549.0,
+2026-12-02,E25,FN200,1,phase 1,847.72,692.0,-999.99,
+2026-12-02,E26,F_AlphaAdvanced150K,1,phase 1,-1312.5,-2625.0,-489.0,"personal stop -$1,312"
+2026-12-02,E27,F_AquaFlex50K,1,phase 1,-3.18,-9.18,-152.0,
+2026-12-02,E28,F_LucidFlex150K,1,phase 1,-551.28,-565.68,-323.0,
+2026-12-02,E29,F_LucidFlex150K,1,phase 1,-316.38,-327.18,-323.0,
+2026-12-02,E30,F_MyFundedFuturesPro50K,1,phase 1,-500.0,-1000.0,-265.0,personal stop -$500
+2026-12-02,E31,F_BluSkyOrbit50K,1,phase 1,-500.0,-1000.0,-199.0,personal stop -$500
+2026-12-03,E01,FT200,1,phase 1,6222.51,6914.51,-1185.0,
+2026-12-03,E02,F_BluSkyOrbit150K,1,phase 1,-1125.0,-1690.68,-419.0,"personal stop -$1,125"
+2026-12-03,E03,F_BrightCore50K,1,phase 1,10.3,-69.2,-190.0,
+2026-12-03,E04,F_DayTradersStatic50K,1,phase 1,-250.0,-409.0,-200.0,personal stop -$250
+2026-12-03,E05,F_ETF_DH100K,1,phase 1,-875.0,-1180.58,-397.0,personal stop -$875
+2026-12-03,E06,F_FTMOFutPro150K,1,phase 1,-1500.0,-1995.36,-269.0,"personal stop -$1,500"
+2026-12-03,E07,F_FundedNextFuturesFlex150K,1,phase 1,-1000.0,-1406.68,-259.99,"personal stop -$1,000"
+2026-12-03,E08,F_LucidFlex150K,1,phase 1,-1125.0,-1690.68,-323.0,"personal stop -$1,125"
+2026-12-03,E09,F_MyFundedFuturesPro50K,1,phase 1,-500.0,-509.18,-265.0,personal stop -$500
+2026-12-03,E10,F_Topstep150K,1,phase 1,-1125.0,-1690.68,-199.0,"personal stop -$1,125"
+2026-12-03,E11,HY200,1,phase 1,8125.02,9483.05,-1200.0,
+2026-12-03,E12,MFPSIG100,1,phase 1,3085.43,3495.91,-839.0,
+2026-12-03,E13,VTC2S100,1,phase 1,3085.43,3495.91,-769.0,
+2026-12-03,E14,F_Topstep150K,1,phase 1,-1125.0,-3375.0,-199.0,"personal stop -$1,125"
+2026-12-03,E15,F_FundedNextFuturesFlex150K,1,phase 1,-1000.0,-3000.0,-259.99,"personal stop -$1,000"
+2026-12-03,E16,F_LucidFlex150K,1,phase 1,-1125.0,-3375.0,-323.0,"personal stop -$1,125"
+2026-12-03,E17,MFPEL3D50,1,phase 1,1542.72,1747.95,-495.0,
+2026-12-03,E18,F_LucidFlex100K,1,phase 1,-750.0,-2250.0,-215.0,personal stop -$750
+2026-12-03,E19,F_FTMOFutPro150K,1,phase 1,-1500.0,-4500.0,-269.0,"personal stop -$1,500"
+2026-12-03,E20,F_ETF_DH100K,1,phase 1,-875.0,-2625.0,-397.0,personal stop -$875
+2026-12-03,E21,F_BluSkyOrbit150K,1,phase 1,-1125.0,-3375.0,-419.0,"personal stop -$1,125"
+2026-12-03,E22,BF100,1,phase 1,5958.07,6976.59,-799.0,
+2026-12-03,E23,C2P200,1,phase 1,12187.54,14224.57,-1250.0,
+2026-12-03,E24,CTI2S100,1,phase 1,3111.26,3457.26,-549.0,
+2026-12-03,E25,FN200,1,phase 1,6222.51,6914.51,-999.99,
+2026-12-03,E26,F_AlphaAdvanced150K,1,phase 1,-1312.5,-3937.5,-489.0,"personal stop -$1,312"
+2026-12-03,E27,F_AquaFlex50K,1,phase 1,-500.0,-509.18,-152.0,personal stop -$500
+2026-12-03,E28,F_LucidFlex150K,1,phase 1,-1125.0,-1690.68,-323.0,"personal stop -$1,125"
+2026-12-03,E29,F_LucidFlex150K,1,phase 1,-406.86,-734.04,-323.0,
+2026-12-03,E30,F_MyFundedFuturesPro50K,1,phase 1,-500.0,-1500.0,-265.0,personal stop -$500
+2026-12-03,E31,F_BluSkyOrbit50K,1,phase 1,-500.0,-1500.0,-199.0,personal stop -$500
+2026-12-04,E01,FT200,1,phase 2,14760.81,0.0,-1185.0,passed phase 1
+2026-12-04,E02,F_BluSkyOrbit150K,1,phase 1,1720.85,30.17,-419.0,
+2026-12-04,E03,F_BrightCore50K,1,phase 1,26.55,-42.65,-190.0,
+2026-12-04,E04,F_DayTradersStatic50K,1,phase 1,53.1,-355.9,-200.0,
+2026-12-04,E05,F_ETF_DH100K,1,phase 1,1662.8,482.22,-397.0,
+2026-12-04,E06,F_FTMOFutPro150K,1,phase 1,3229.3,1233.94,-269.0,
+2026-12-04,E07,F_FundedNextFuturesFlex150K,1,phase 1,1667.75,261.07,-259.99,
+2026-12-04,E08,F_LucidFlex150K,1,phase 1,1720.85,30.17,-323.0,
+2026-12-04,E09,F_MyFundedFuturesPro50K,1,phase 1,1535.0,1025.82,-265.0,
+2026-12-04,E10,F_Topstep150K,1,phase 1,1720.85,30.17,-199.0,
+2026-12-04,E11,HY200,1,phase 1,15670.97,25154.02,-1200.0,
+2026-12-04,E12,MFPSIG100,1,funded,7728.55,0.0,-839.0,passed phase 1 -> funded
+2026-12-04,E13,VTC2S100,1,phase 1,7728.55,11224.46,-769.0,
+2026-12-04,E14,F_Topstep150K,1,phase 1,4490.1,1115.1,-199.0,
+2026-12-04,E15,F_FundedNextFuturesFlex150K,1,phase 1,4267.91,1267.91,-259.99,
+2026-12-04,E16,F_LucidFlex150K,1,phase 1,4490.1,1115.1,-323.0,
+2026-12-04,E17,MFPEL3D50,1,funded,3864.28,0.0,-495.0,passed phase 1 -> funded
+2026-12-04,E18,F_LucidFlex100K,1,phase 1,3451.97,1201.97,-215.0,
+2026-12-04,E19,F_FTMOFutPro150K,1,phase 1,6930.48,2430.48,-269.0,
+2026-12-04,E20,F_ETF_DH100K,1,phase 1,3515.12,890.12,-397.0,
+2026-12-04,E21,F_BluSkyOrbit150K,1,phase 1,4490.1,1115.1,-419.0,
+2026-12-04,E22,BF100,1,phase 2,11753.23,0.0,-799.0,passed phase 1
+2026-12-04,E23,C2P200,1,phase 2,23506.46,0.0,-1250.0,passed phase 1
+2026-12-04,E24,CTI2S100,1,phase 2,7380.41,0.0,-549.0,passed phase 1
+2026-12-04,E25,FN200,1,phase 1,14760.81,21675.33,-999.99,
+2026-12-04,E26,F_AlphaAdvanced150K,1,phase 1,5252.94,1315.44,-489.0,
+2026-12-04,E27,F_AquaFlex50K,1,phase 1,1535.0,1025.82,-152.0,
+2026-12-04,E28,F_LucidFlex150K,1,phase 1,1720.85,30.17,-323.0,
+2026-12-04,E29,F_LucidFlex150K,1,phase 1,1641.2,907.16,-323.0,
+2026-12-04,E30,F_MyFundedFuturesPro50K,1,phase 1,2466.93,966.93,-265.0,
+2026-12-04,E31,F_BluSkyOrbit50K,1,phase 1,2466.93,966.93,-199.0,
+2026-12-05,E01,FT200,1,phase 2,4074.13,4074.13,-1185.0,
+2026-12-05,E02,F_BluSkyOrbit150K,1,phase 1,0.0,30.17,-419.0,
+2026-12-05,E03,F_BrightCore50K,1,phase 1,0.0,-42.65,-190.0,
+2026-12-05,E04,F_DayTradersStatic50K,1,phase 1,0.0,-355.9,-200.0,
+2026-12-05,E05,F_ETF_DH100K,1,phase 1,0.0,482.22,-397.0,
+2026-12-05,E06,F_FTMOFutPro150K,1,phase 1,0.0,1233.94,-269.0,
+2026-12-05,E07,F_FundedNextFuturesFlex150K,1,phase 1,0.0,261.07,-259.99,
+2026-12-05,E08,F_LucidFlex150K,1,phase 1,0.0,30.17,-323.0,
+2026-12-05,E09,F_MyFundedFuturesPro50K,1,phase 1,0.0,1025.82,-265.0,
+2026-12-05,E10,F_Topstep150K,1,phase 1,0.0,30.17,-199.0,
+2026-12-05,E11,HY200,1,phase 1,4979.31,30133.33,-1200.0,
+2026-12-05,E12,MFPSIG100,1,funded,2074.71,0.0,820.77,"payout $1,659.77"
+2026-12-05,E13,VTC2S100,1,phase 2,2074.71,0.0,-769.0,passed phase 1
+2026-12-05,E14,F_Topstep150K,1,phase 1,0.0,1115.1,-199.0,
+2026-12-05,E15,F_FundedNextFuturesFlex150K,1,phase 1,0.0,1267.91,-259.99,
+2026-12-05,E16,F_LucidFlex150K,1,phase 1,0.0,1115.1,-323.0,
+2026-12-05,E17,MFPEL3D50,1,funded,518.68,0.0,-80.06,payout $414.94
+2026-12-05,E18,F_LucidFlex100K,1,phase 1,0.0,1201.97,-215.0,
+2026-12-05,E19,F_FTMOFutPro150K,1,phase 1,0.0,2430.48,-269.0,
+2026-12-05,E20,F_ETF_DH100K,1,phase 1,0.0,890.12,-397.0,
+2026-12-05,E21,F_BluSkyOrbit150K,1,phase 1,0.0,1115.1,-419.0,
+2026-12-05,E22,BF100,1,phase 2,3734.48,3734.48,-799.0,
+2026-12-05,E23,C2P200,1,phase 2,7468.96,7468.96,-1250.0,
+2026-12-05,E24,CTI2S100,1,phase 2,2037.06,2037.06,-549.0,
+2026-12-05,E25,FN200,1,phase 2,4074.13,0.0,-999.99,passed phase 1
+2026-12-05,E26,F_AlphaAdvanced150K,1,phase 1,0.0,1315.44,-489.0,
+2026-12-05,E27,F_AquaFlex50K,1,phase 1,0.0,1025.82,-152.0,
+2026-12-05,E28,F_LucidFlex150K,1,phase 1,0.0,30.17,-323.0,
+2026-12-05,E29,F_LucidFlex150K,1,phase 1,0.0,907.16,-323.0,
+2026-12-05,E30,F_MyFundedFuturesPro50K,1,phase 1,0.0,966.93,-265.0,
+2026-12-05,E31,F_BluSkyOrbit50K,1,phase 1,0.0,966.93,-199.0,
