@@ -1,10 +1,19 @@
 # C450F: forward paper log of the final C450 prop book
 
-- **What it logs:** the final prop book from research_lab C449-C450: 48 accounts at 16 firms, $38,376 of listed fees.
-- **Research expectation:** $109,495 mean over 12 months; $105,500 with book-level leave-one-year-out; median $33,291.
+- **What it logs:** the final prop book from research_lab C449-C450, with amendment A1 (C464 copy limits): 48 accounts at 16 firms,
+  $38,454 of listed fees.
+- **Research expectation (C464):** $108,092 mean over 12 months; $104,096 with book-level leave-one-year-out; median $30,365.
+  (Before A1, C450: $109,495 / $105,500 / $33,291.)
 - **Frozen setups:** research_lab code/c451_freeze.py and c451_book.py wrote `book.json` from the exact plan dicts and settings the
-  research engine used. **Do not edit book.json.**
+  research engine used. **Do not edit book.json** except by a disclosed, approved amendment (listed below and in its `amendments` field).
 - **Log only:** no orders, no account, nothing traded. Public Yahoo and data.binance.vision data.
+
+## Amendments
+- **A1 (2026-12-07, approved by Pat):**
+  - **FundedNext Flex 100K, 5 -> 3:** FundedNext caps copied accounts at $300K combined.
+  - **BluSky Orbit 50K, 1 -> 3:** BluSky allows 3 funded accounts.
+  - **Source:** research_lab reports/c464.
+  - **Effect:** counts only multiply each entry's single path in the book totals, so no account state or path changes. `book.csv` rows before 2026-12-07 used the old counts.
 
 ## Protocol
 - **Window:** every account starts one attempt on **2026-12-01** and is followed for 365 UTC days to 2027-11-30.
@@ -31,8 +40,8 @@
 | E09 | MyFundedPerps Signature 100K, 90/10 add-on | 1 | $1,007 | crypto trend (perp) | $983 |
 | E10 | MyFundedPerps Elite 50K, 90/10 add-on, 0.75x eval / 1.25x funded | 2 | $594 | crypto trend (perp) | $1,310 |
 | E11 | Ment Funding $1M, 90% add-on, 1.5x max-loss buffer | 1 | $11,180 | US index swing without Russell, close-and-reopen | $20,902 |
-| E12-E17 | FundedNext Flex 100K, Lucid Flex 50K, MFFU Builder / Pro 50K, Topstep 50K, BrightFunded Core 50K | 5 / 5 / 1 / 4 / 5 / 5 | $49-$265 | micro futures after 3 down closes | $225-$769 |
-| E18 | BluSky Orbit 50K | 1 | $199 | index-futures trend | $68 |
+| E12-E17 | FundedNext Flex 100K, Lucid Flex 50K, MFFU Builder / Pro 50K, Topstep 50K, BrightFunded Core 50K | 3 / 5 / 1 / 4 / 5 / 5 | $49-$265 | micro futures after 3 down closes | $225-$769 |
+| E18 | BluSky Orbit 50K | 3 | $199 | index-futures trend | $68 |
 
 Values each are research C450 means over five test years.
 
