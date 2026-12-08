@@ -1,0 +1,35 @@
+name: c468f-zillow
+# C468F forward paper test of the C468 Zillow pricing model on Kalshi's city home-value ladders (16 cities + 2 unpriced
+# neighbourhoods): live order books twice a day with the frozen model's P(YES); the model refits only when Zillow publishes a new
+# month. 09:15 and 17:15 ET via ci/scheduler.py, to 2027-07-31. Public data only (Kalshi order books, Zillow research CSVs, Yahoo
+# ^TNX): no keys, no orders. Scored offline by research_lab code/c468f_score.py. State on state-c468f.
+on:
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: c468f, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: {TZ: America/New_York, GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        run: if [ -f ci/ENABLED ]; then echo "on=1" >> $GITHUB_OUTPUT; else echo "on=0" >> $GITHUB_OUTPUT; fi
+      - if: steps.gate.outputs.on == '1'
+        run: python3 -m pip install --quiet "numpy>=1.26,<3"
+      - if: steps.gate.outputs.on == '1'
+        run: python3 c468f/logger.py --selftest
+      - if: steps.gate.outputs.on == '1'
+        run: ci/state.sh restore c468f c468f/state
+      - id: guard
+        if: steps.gate.outputs.on == '1'
+        # Never run (or save) on an empty folder while state-c468f exists: a failed restore must not overwrite the log.
+        run: |
+          set +e; git ls-remote --exit-code --heads origin state-c468f > /dev/null; rc=$?; set -e
+          if [ $rc -ne 0 ] && [ $rc -ne 2 ]; then echo "cannot check state-c468f (git exit $rc)"; exit 1; fi
+          if [ $rc -eq 0 ] && [ ! -f c468f/state/state.json ]; then echo "state-c468f exists but was not restored"; exit 1; fi
+      - if: steps.gate.outputs.on == '1'
+        run: python3 c468f/logger.py c468f/state
+      - if: steps.gate.outputs.on == '1' && always() && steps.guard.outcome == 'success'
+        run: ci/state.sh save c468f c468f/state
