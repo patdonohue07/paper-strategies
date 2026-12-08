@@ -1,0 +1,33 @@
+name: c470f-newlistings
+# C470F forward paper test: every NEW Kalshi price-linked series (Crypto / Financials / Commodities / Economics) is priced for its first
+# 14 days from Yahoo references with unit conversion (Student-t digital / driftless barrier), with live order books. Every 2 hours at
+# :40 ET via ci/scheduler.py, to 2027-06-30. Public data only (Kalshi, Yahoo): no keys, no orders. Scored offline by research_lab
+# code/c470f_score.py. State on state-c470f.
+on:
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: c470f, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: {TZ: America/New_York, GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        run: if [ -f ci/ENABLED ]; then echo "on=1" >> $GITHUB_OUTPUT; else echo "on=0" >> $GITHUB_OUTPUT; fi
+      - if: steps.gate.outputs.on == '1'
+        run: python3 c470f/logger.py --selftest
+      - if: steps.gate.outputs.on == '1'
+        run: ci/state.sh restore c470f c470f/state
+      - id: guard
+        if: steps.gate.outputs.on == '1'
+        # Never run (or save) on an empty folder while state-c470f exists: a failed restore must not overwrite the log.
+        run: |
+          set +e; git ls-remote --exit-code --heads origin state-c470f > /dev/null; rc=$?; set -e
+          if [ $rc -ne 0 ] && [ $rc -ne 2 ]; then echo "cannot check state-c470f (git exit $rc)"; exit 1; fi
+          if [ $rc -eq 0 ] && [ ! -f c470f/state/known.json ]; then echo "state-c470f exists but was not restored"; exit 1; fi
+      - if: steps.gate.outputs.on == '1'
+        run: python3 c470f/logger.py c470f/state
+      - if: steps.gate.outputs.on == '1' && always() && steps.guard.outcome == 'success'
+        run: ci/state.sh save c470f c470f/state

@@ -50,6 +50,7 @@ JOBS = [
     ("c457f-truth.yml", ":01", ALL, {}, 20),   # C457F Truth Social post-count brackets: checkpoints every 2 h / 6 h, to 2027-03-31
     ("c459f-rain.yml", ":11", ALL, {}, 20),    # C459F Kalshi daily rain, late-day dry rule: checkpoints 3/6/9 PM local standard time, to 2027-03-31
     ("c468f-zillow.yml", ["09:15", "17:15"], ALL, {}, 120),   # C468F Zillow pricing model vs Kalshi city home-value ladders, to 2027-07-31
+    ("c470f-newlistings.yml", ["00:40", "02:40", "04:40", "06:40", "08:40", "10:40", "12:40", "14:40", "16:40", "18:40", "20:40", "22:40"], ALL, {}, 60),   # C470F new Kalshi price-linked series priced for 14 days, to 2027-06-30
 ]
 
 def slots_on(day, job):
