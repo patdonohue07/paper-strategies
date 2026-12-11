@@ -1,0 +1,18 @@
+{
+ "ts": "2026-12-11T08:40:24",
+ "mode": "LIVE-PAPER",
+ "equity": 987213.06,
+ "hk_close": 99.05000305175781,
+ "fx_prior": 7.827060222625732,
+ "parity": 12.6548,
+ "median_prem": -0.00105,
+ "n_prem": 252,
+ "forecast_open": 12.6415,
+ "prior_close": 12.35,
+ "gap": 0.02361,
+ "signal": 1,
+ "order": "33b2e0d9-e50b-448c-83a5-a33f3d097cd3",
+ "note": "long 8097",
+ "last_match": "2026-12-10: parity 12.252 vs US open 12.23",
+ "hk_last": "2026-12-11"
+}
