@@ -1,0 +1,5 @@
+C66 paper maker summary 2026-12-12 14:00 ET (interim, decides nothing)
+weekend  above/below  orders   51 filled   22 mean filled P&L -13.36c t -0.86 | if all filled +21.69c
+weekend  range modal  orders   26 filled   21 mean filled P&L -12.38c t -1.17 | if all filled -1.54c
+weekday  above/below  orders  207 filled   71 mean filled P&L -3.69c t 0.07 | if all filled +28.12c
+weekday  range modal  orders   47 filled   37 mean filled P&L +6.68c t 0.95 | if all filled +17.04c
