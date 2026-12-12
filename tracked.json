@@ -1,0 +1,1051 @@
+{
+ "KXEUPRIVBANK": {
+  "first_seen": "2026-12-08T19:40:22+00:00",
+  "title": "Euromoney World\u2019s Best Private Bank",
+  "category": "Financials",
+  "sources": [
+   "Euromoney"
+  ]
+ },
+ "KXGFBESTMABANK": {
+  "first_seen": "2026-12-08T19:40:22+00:00",
+  "title": "Global Finance Best M&A Bank",
+  "category": "Financials",
+  "sources": [
+   "Global Finance"
+  ]
+ },
+ "KXNVDA10Q": {
+  "first_seen": "2026-12-08T19:40:22+00:00",
+  "title": "NVIDIA 10-Q filing date",
+  "category": "Financials",
+  "sources": [
+   "U.S. Securities and Exchange Commission"
+  ]
+ },
+ "KXCHICKENBREASTM": {
+  "first_seen": "2026-12-08T21:40:17+00:00",
+  "title": "U.S. wholesale boneless chicken breast price",
+  "category": "Economics",
+  "sources": [
+   "United States Department of Agriculture Agricultural Marketing Service"
+  ]
+ },
+ "KXEGGSMOM": {
+  "first_seen": "2026-12-08T23:40:22+00:00",
+  "title": "Egg prices up in [month]?",
+  "category": "Economics",
+  "sources": [
+   "Bureau of Labor Statistics"
+  ]
+ },
+ "KXCEONET": {
+  "first_seen": "2026-12-09T15:40:20+00:00",
+  "title": "Cloudflare CEO leaving",
+  "category": "Financials",
+  "sources": [
+   "person",
+   "The Wall Street Journal",
+   "Bloomberg News",
+   "The Washington Post",
+   "Fox News",
+   "Reuters",
+   "CNN",
+   "official government records and registries",
+   "the body, agency, company, organization, or entity at which role is held",
+   "the Associated Press",
+   "Politico",
+   "the New York Times"
+  ]
+ },
+ "KXBRENTHIGHM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Brent crude monthly high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Brent"
+  ]
+ },
+ "KXBRENTLOWM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Brent crude monthly low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Brent"
+  ]
+ },
+ "KXBTC50VS55": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Will BTC hit $50,000 before $55,000?",
+  "category": "Crypto",
+  "sources": [
+   "CF Benchmarks"
+  ]
+ },
+ "KXBTC50VS60": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Will BTC hit $50,000 before $60,000?",
+  "category": "Crypto",
+  "sources": [
+   "CF Benchmarks"
+  ]
+ },
+ "KXCOPPERHIGHM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Copper monthly high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Copper"
+  ]
+ },
+ "KXCOPPERLOWM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Copper monthly low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Copper"
+  ]
+ },
+ "KXGOLDHIGHM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Gold monthly high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Gold"
+  ]
+ },
+ "KXGOLDLOWM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Gold monthly low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Gold"
+  ]
+ },
+ "KXNATGASHIGHM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Natural gas monthly high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - NATGAS"
+  ]
+ },
+ "KXNATGASLOWM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Natural gas monthly low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - NATGAS"
+  ]
+ },
+ "KXPALLADIUMHIGHM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Palladium monthly high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Palladium"
+  ]
+ },
+ "KXPALLADIUMLOWM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Palladium monthly low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Palladium"
+  ]
+ },
+ "KXPLATINUMHIGHM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Platinum monthly high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Platinum"
+  ]
+ },
+ "KXPLATINUMLOWM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Platinum monthly low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Platinum"
+  ]
+ },
+ "KXSILVERHIGHM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Silver monthly high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Silver"
+  ]
+ },
+ "KXSILVERLOWM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "Silver monthly low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Silver"
+  ]
+ },
+ "KXWTIHIGHM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "WTI crude monthly high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - WTI"
+  ]
+ },
+ "KXWTILOWM": {
+  "first_seen": "2026-12-09T17:40:17+00:00",
+  "title": "WTI crude monthly low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - WTI"
+  ]
+ },
+ "KXATLHOME": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Atlanta home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow (Atlanta, GA)",
+   "Zillow"
+  ]
+ },
+ "KXBOSHOME": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Boston home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow (Boston, MA)",
+   "Zillow"
+  ]
+ },
+ "KXBRENTHIGHY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Brent crude annual high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Brent"
+  ]
+ },
+ "KXBRENTLOWY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Brent crude annual low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Brent"
+  ]
+ },
+ "KXCLTHOME": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Charlotte home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow (Charlotte, NC)"
+  ]
+ },
+ "KXCOPPERHIGHY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Copper annual high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Copper"
+  ]
+ },
+ "KXCOPPERLOWY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Copper annual low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Copper"
+  ]
+ },
+ "KXDCHOME": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Washington, DC home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow (Washington, DC)"
+  ]
+ },
+ "KXDENHOME": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Denver home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow (Denver, CO)",
+   "Zillow"
+  ]
+ },
+ "KXDETHOME": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Detroit home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow (Detroit, MI)"
+  ]
+ },
+ "KXGOLDHIGHY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Gold annual high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Gold"
+  ]
+ },
+ "KXGOLDLOWY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Gold annual low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Gold"
+  ]
+ },
+ "KXLVHOME": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Las Vegas home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow (Las Vegas, NV)",
+   "Zillow"
+  ]
+ },
+ "KXNATGASHIGHY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Natural gas annual high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - NATGAS"
+  ]
+ },
+ "KXNATGASLOWY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Natural gas annual low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - NATGAS"
+  ]
+ },
+ "KXPALLADIUMHIGHY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Palladium annual high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Palladium"
+  ]
+ },
+ "KXPALLADIUMLOWY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Palladium annual low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Palladium"
+  ]
+ },
+ "KXPLATINUMHIGHY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Platinum annual high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Platinum"
+  ]
+ },
+ "KXPLATINUMLOWY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Platinum annual low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Platinum"
+  ]
+ },
+ "KXSAHOME": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "San Antonio home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow (San Antonio, TX)"
+  ]
+ },
+ "KXSFHOME": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "San Francisco home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow (San Francisco, CA)",
+   "Zillow"
+  ]
+ },
+ "KXSILVERHIGHY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Silver annual high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Silver"
+  ]
+ },
+ "KXSILVERLOWY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Silver annual low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Silver"
+  ]
+ },
+ "KXTPAHOME": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "Tampa home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow (Tampa, FL)",
+   "Zillow"
+  ]
+ },
+ "KXWTIHIGHY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "WTI crude annual high",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - WTI"
+  ]
+ },
+ "KXWTILOWY": {
+  "first_seen": "2026-12-09T19:40:22+00:00",
+  "title": "WTI crude annual low",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - WTI"
+  ]
+ },
+ "KXAKSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Alaska home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXALSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Alabama home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXARSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Arkansas home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXAZSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Arizona home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXCASTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "California home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXCOSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Colorado home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXCTSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Connecticut home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXDESTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Delaware home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXFLSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Florida home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXGASTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Georgia home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXHISTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Hawaii home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXIASTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Iowa home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXIDSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Idaho home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXILSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Illinois home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXINSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Indiana home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXKSSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Kansas home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXKYSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Kentucky home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXLASTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Louisiana home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXMASTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Massachusetts home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXMDSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Maryland home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXMESTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Maine home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXMISTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Michigan home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXMNSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Minnesota home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXMOSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Missouri home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXMSSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Mississippi home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXMTSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Montana home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXNCSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "North Carolina home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXNDSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "North Dakota home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXNESTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Nebraska home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXNHSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "New Hampshire home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXNJSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "New Jersey home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXNMSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "New Mexico home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXNVSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Nevada home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXNYSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "New York state home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXOHSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Ohio home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXOKSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Oklahoma home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXORSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Oregon home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXPASTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Pennsylvania home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXRISTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Rhode Island home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXSCSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "South Carolina home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXSDSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "South Dakota home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXTNSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Tennessee home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXTXSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Texas home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXUTSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Utah home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXVASTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Virginia home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXVTSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Vermont home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXWASTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Washington state home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXWHENPYTHWTI": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "When will WTI oil rise above a price?",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - WTI"
+  ]
+ },
+ "KXWHENSILVER": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "When will silver rise above a price?",
+  "category": "Commodities",
+  "sources": [
+   "Pyth - Silver"
+  ]
+ },
+ "KXWISTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Wisconsin home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXWVSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "West Virginia home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXWYSTATEHOME": {
+  "first_seen": "2026-12-09T23:40:19+00:00",
+  "title": "Wyoming home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow"
+  ]
+ },
+ "KXBTCRALLY10": {
+  "first_seen": "2026-12-10T17:40:20+00:00",
+  "title": "Bitcoin daily breakout above +10%",
+  "category": "Crypto",
+  "sources": [
+   "CF Benchmarks"
+  ]
+ },
+ "KXBTCRALLY2": {
+  "first_seen": "2026-12-10T17:40:20+00:00",
+  "title": "Bitcoin daily breakout above +2%",
+  "category": "Crypto",
+  "sources": [
+   "CF Benchmarks"
+  ]
+ },
+ "KXBTCRALLY5": {
+  "first_seen": "2026-12-10T17:40:20+00:00",
+  "title": "Bitcoin daily breakout above +5%",
+  "category": "Crypto",
+  "sources": [
+   "CF Benchmarks"
+  ]
+ },
+ "KXKIMI": {
+  "first_seen": "2026-12-10T17:40:20+00:00",
+  "title": "Kimi Model Release",
+  "category": "Financials",
+  "sources": [
+   "Moonshot AI"
+  ]
+ },
+ "KXETHTHRESHOLD": {
+  "first_seen": "2026-12-10T19:40:14+00:00",
+  "title": "Ethereum daily thresholds",
+  "category": "Crypto",
+  "sources": [
+   "CF Benchmarks"
+  ]
+ },
+ "KXUSAHOME": {
+  "first_seen": "2026-12-10T21:40:22+00:00",
+  "title": "United States home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow (United States)"
+  ]
+ },
+ "KXUSAHOMEA": {
+  "first_seen": "2026-12-10T21:40:22+00:00",
+  "title": "United States year-end home values",
+  "category": "Financials",
+  "sources": [
+   "Zillow",
+   "Zillow (United States)"
+  ]
+ },
+ "KXETH1200VS1700": {
+  "first_seen": "2026-12-11T01:40:29+00:00",
+  "title": "Will ETH hit $1,200 before $1,700?",
+  "category": "Crypto",
+  "sources": [
+   "CF Benchmarks"
+  ]
+ },
+ "KXETH1300VS1600": {
+  "first_seen": "2026-12-11T01:40:29+00:00",
+  "title": "Will ETH hit $1,300 before $1,600?",
+  "category": "Crypto",
+  "sources": [
+   "CF Benchmarks"
+  ]
+ },
+ "KXETH1400VS1500": {
+  "first_seen": "2026-12-11T01:40:29+00:00",
+  "title": "Will ETH hit $1,400 before $1,500?",
+  "category": "Crypto",
+  "sources": [
+   "CF Benchmarks"
+  ]
+ },
+ "KXNDAQLATITUDE": {
+  "first_seen": "2026-12-11T01:40:29+00:00",
+  "title": "Nasdaq Latitude first live trade",
+  "category": "Financials",
+  "sources": [
+   "the Securities and Exchange Commission EDGAR database",
+   "Fox Business",
+   "ABC",
+   "Nasdaq Investor Relations",
+   "CNBC",
+   "The Wall Street Journal",
+   "Financial Times",
+   "Bloomberg News",
+   "The Information",
+   "CBS",
+   "NBC",
+   "The Washington Post",
+   "MarketWatch",
+   "Axios",
+   "Reuters",
+   "CNN",
+   "The New York Times",
+   "MSNBC",
+   "the Associated Press",
+   "Politico",
+   "Yahoo Finance"
+  ]
+ },
+ "KXSOL45VS70": {
+  "first_seen": "2026-12-11T01:40:29+00:00",
+  "title": "Will SOL hit $45 before $70?",
+  "category": "Crypto",
+  "sources": [
+   "CF Benchmarks"
+  ]
+ },
+ "KXSOL50VS65": {
+  "first_seen": "2026-12-11T01:40:29+00:00",
+  "title": "Will SOL hit $50 before $65?",
+  "category": "Crypto",
+  "sources": [
+   "CF Benchmarks"
+  ]
+ },
+ "KXSOL55VS60": {
+  "first_seen": "2026-12-11T01:40:29+00:00",
+  "title": "Will SOL hit $55 before $60?",
+  "category": "Crypto",
+  "sources": [
+   "CF Benchmarks"
+  ]
+ },
+ "KXBTC401K": {
+  "first_seen": "2026-12-11T03:40:22+00:00",
+  "title": "Fortune 500 Bitcoin 401(k) option",
+  "category": "Crypto",
+  "sources": [
+   "the Securities and Exchange Commission EDGAR database",
+   "Fox Business",
+   "ABC",
+   "CNBC",
+   "The Wall Street Journal",
+   "Financial Times",
+   "Bloomberg News",
+   "The Information",
+   "CBS",
+   "NBC",
+   "company",
+   "The Washington Post",
+   "MarketWatch",
+   "Axios",
+   "Reuters",
+   "CNN",
+   "The New York Times",
+   "MSNBC",
+   "the Associated Press",
+   "Politico",
+   "Yahoo Finance"
+  ]
+ }
+}

@@ -1,0 +1,166 @@
+2026-12-08 12:40:30 ET first run: recorded 3224 known series; nothing tracked yet
+2026-12-08 14:40:23 ET new series KXEUPRIVBANK: Euromoney World’s Best Private Bank (Financials)
+2026-12-08 14:40:23 ET new series KXGFBESTMABANK: Global Finance Best M&A Bank (Financials)
+2026-12-08 14:40:23 ET new series KXNVDA10Q: NVIDIA 10-Q filing date (Financials)
+2026-12-08 14:40:26 ET snapshot: 3 active new series, 34 markets, 0 priced, 0 with a 5c+ gap
+2026-12-08 16:40:18 ET new series KXCHICKENBREASTM: U.S. wholesale boneless chicken breast price (Economics)
+2026-12-08 16:40:21 ET snapshot: 4 active new series, 34 markets, 0 priced, 0 with a 5c+ gap
+2026-12-08 18:40:23 ET new series KXEGGSMOM: Egg prices up in [month]? (Economics)
+2026-12-08 18:40:26 ET snapshot: 5 active new series, 40 markets, 0 priced, 0 with a 5c+ gap
+2026-12-08 20:40:21 ET snapshot: 5 active new series, 40 markets, 0 priced, 0 with a 5c+ gap
+2026-12-08 22:40:32 ET snapshot: 5 active new series, 40 markets, 0 priced, 0 with a 5c+ gap
+2026-12-09 00:40:14 ET snapshot: 5 active new series, 40 markets, 0 priced, 0 with a 5c+ gap
+2026-12-09 02:40:16 ET snapshot: 5 active new series, 40 markets, 0 priced, 0 with a 5c+ gap
+2026-12-09 04:40:24 ET snapshot: 5 active new series, 40 markets, 0 priced, 0 with a 5c+ gap
+2026-12-09 06:40:24 ET snapshot: 5 active new series, 40 markets, 0 priced, 0 with a 5c+ gap
+2026-12-09 08:40:29 ET snapshot: 5 active new series, 40 markets, 0 priced, 0 with a 5c+ gap
+2026-12-09 10:40:21 ET new series KXCEONET: Cloudflare CEO leaving (Financials)
+2026-12-09 10:40:25 ET snapshot: 6 active new series, 48 markets, 0 priced, 0 with a 5c+ gap
+2026-12-09 12:40:18 ET new series KXBRENTHIGHM: Brent crude monthly high (Commodities)
+2026-12-09 12:40:18 ET new series KXBRENTLOWM: Brent crude monthly low (Commodities)
+2026-12-09 12:40:18 ET new series KXBTC50VS55: Will BTC hit $50,000 before $55,000? (Crypto)
+2026-12-09 12:40:18 ET new series KXBTC50VS60: Will BTC hit $50,000 before $60,000? (Crypto)
+2026-12-09 12:40:18 ET new series KXCOPPERHIGHM: Copper monthly high (Commodities)
+2026-12-09 12:40:18 ET new series KXCOPPERLOWM: Copper monthly low (Commodities)
+2026-12-09 12:40:18 ET new series KXGOLDHIGHM: Gold monthly high (Commodities)
+2026-12-09 12:40:18 ET new series KXGOLDLOWM: Gold monthly low (Commodities)
+2026-12-09 12:40:18 ET new series KXNATGASHIGHM: Natural gas monthly high (Commodities)
+2026-12-09 12:40:18 ET new series KXNATGASLOWM: Natural gas monthly low (Commodities)
+2026-12-09 12:40:18 ET new series KXPALLADIUMHIGHM: Palladium monthly high (Commodities)
+2026-12-09 12:40:18 ET new series KXPALLADIUMLOWM: Palladium monthly low (Commodities)
+2026-12-09 12:40:18 ET new series KXPLATINUMHIGHM: Platinum monthly high (Commodities)
+2026-12-09 12:40:18 ET new series KXPLATINUMLOWM: Platinum monthly low (Commodities)
+2026-12-09 12:40:18 ET new series KXSILVERHIGHM: Silver monthly high (Commodities)
+2026-12-09 12:40:18 ET new series KXSILVERLOWM: Silver monthly low (Commodities)
+2026-12-09 12:40:18 ET new series KXWTIHIGHM: WTI crude monthly high (Commodities)
+2026-12-09 12:40:18 ET new series KXWTILOWM: WTI crude monthly low (Commodities)
+2026-12-09 12:40:24 ET snapshot: 24 active new series, 50 markets, 0 priced, 0 with a 5c+ gap
+2026-12-09 14:40:22 ET new series KXATLHOME: Atlanta home values (Financials)
+2026-12-09 14:40:22 ET new series KXBOSHOME: Boston home values (Financials)
+2026-12-09 14:40:22 ET new series KXBRENTHIGHY: Brent crude annual high (Commodities)
+2026-12-09 14:40:22 ET new series KXBRENTLOWY: Brent crude annual low (Commodities)
+2026-12-09 14:40:22 ET new series KXCLTHOME: Charlotte home values (Financials)
+2026-12-09 14:40:22 ET new series KXCOPPERHIGHY: Copper annual high (Commodities)
+2026-12-09 14:40:22 ET new series KXCOPPERLOWY: Copper annual low (Commodities)
+2026-12-09 14:40:22 ET new series KXDCHOME: Washington, DC home values (Financials)
+2026-12-09 14:40:22 ET new series KXDENHOME: Denver home values (Financials)
+2026-12-09 14:40:22 ET new series KXDETHOME: Detroit home values (Financials)
+2026-12-09 14:40:22 ET new series KXGOLDHIGHY: Gold annual high (Commodities)
+2026-12-09 14:40:22 ET new series KXGOLDLOWY: Gold annual low (Commodities)
+2026-12-09 14:40:22 ET new series KXLVHOME: Las Vegas home values (Financials)
+2026-12-09 14:40:22 ET new series KXNATGASHIGHY: Natural gas annual high (Commodities)
+2026-12-09 14:40:22 ET new series KXNATGASLOWY: Natural gas annual low (Commodities)
+2026-12-09 14:40:22 ET new series KXPALLADIUMHIGHY: Palladium annual high (Commodities)
+2026-12-09 14:40:22 ET new series KXPALLADIUMLOWY: Palladium annual low (Commodities)
+2026-12-09 14:40:22 ET new series KXPLATINUMHIGHY: Platinum annual high (Commodities)
+2026-12-09 14:40:22 ET new series KXPLATINUMLOWY: Platinum annual low (Commodities)
+2026-12-09 14:40:22 ET new series KXSAHOME: San Antonio home values (Financials)
+2026-12-09 14:40:22 ET new series KXSFHOME: San Francisco home values (Financials)
+2026-12-09 14:40:22 ET new series KXSILVERHIGHY: Silver annual high (Commodities)
+2026-12-09 14:40:22 ET new series KXSILVERLOWY: Silver annual low (Commodities)
+2026-12-09 14:40:22 ET new series KXTPAHOME: Tampa home values (Financials)
+2026-12-09 14:40:22 ET new series KXWTIHIGHY: WTI crude annual high (Commodities)
+2026-12-09 14:40:22 ET new series KXWTILOWY: WTI crude annual low (Commodities)
+2026-12-09 14:40:35 ET snapshot: 50 active new series, 48 markets, 0 priced, 0 with a 5c+ gap
+2026-12-09 16:40:40 ET snapshot: 50 active new series, 48 markets, 0 priced, 0 with a 5c+ gap
+2026-12-09 18:40:20 ET new series KXAKSTATEHOME: Alaska home values (Financials)
+2026-12-09 18:40:20 ET new series KXALSTATEHOME: Alabama home values (Financials)
+2026-12-09 18:40:20 ET new series KXARSTATEHOME: Arkansas home values (Financials)
+2026-12-09 18:40:20 ET new series KXAZSTATEHOME: Arizona home values (Financials)
+2026-12-09 18:40:20 ET new series KXCASTATEHOME: California home values (Financials)
+2026-12-09 18:40:20 ET new series KXCOSTATEHOME: Colorado home values (Financials)
+2026-12-09 18:40:20 ET new series KXCTSTATEHOME: Connecticut home values (Financials)
+2026-12-09 18:40:20 ET new series KXDESTATEHOME: Delaware home values (Financials)
+2026-12-09 18:40:20 ET new series KXFLSTATEHOME: Florida home values (Financials)
+2026-12-09 18:40:20 ET new series KXGASTATEHOME: Georgia home values (Financials)
+2026-12-09 18:40:20 ET new series KXHISTATEHOME: Hawaii home values (Financials)
+2026-12-09 18:40:20 ET new series KXIASTATEHOME: Iowa home values (Financials)
+2026-12-09 18:40:20 ET new series KXIDSTATEHOME: Idaho home values (Financials)
+2026-12-09 18:40:20 ET new series KXILSTATEHOME: Illinois home values (Financials)
+2026-12-09 18:40:20 ET new series KXINSTATEHOME: Indiana home values (Financials)
+2026-12-09 18:40:20 ET new series KXKSSTATEHOME: Kansas home values (Financials)
+2026-12-09 18:40:20 ET new series KXKYSTATEHOME: Kentucky home values (Financials)
+2026-12-09 18:40:20 ET new series KXLASTATEHOME: Louisiana home values (Financials)
+2026-12-09 18:40:20 ET new series KXMASTATEHOME: Massachusetts home values (Financials)
+2026-12-09 18:40:20 ET new series KXMDSTATEHOME: Maryland home values (Financials)
+2026-12-09 18:40:20 ET new series KXMESTATEHOME: Maine home values (Financials)
+2026-12-09 18:40:20 ET new series KXMISTATEHOME: Michigan home values (Financials)
+2026-12-09 18:40:20 ET new series KXMNSTATEHOME: Minnesota home values (Financials)
+2026-12-09 18:40:20 ET new series KXMOSTATEHOME: Missouri home values (Financials)
+2026-12-09 18:40:20 ET new series KXMSSTATEHOME: Mississippi home values (Financials)
+2026-12-09 18:40:20 ET new series KXMTSTATEHOME: Montana home values (Financials)
+2026-12-09 18:40:20 ET new series KXNCSTATEHOME: North Carolina home values (Financials)
+2026-12-09 18:40:20 ET new series KXNDSTATEHOME: North Dakota home values (Financials)
+2026-12-09 18:40:20 ET new series KXNESTATEHOME: Nebraska home values (Financials)
+2026-12-09 18:40:20 ET new series KXNHSTATEHOME: New Hampshire home values (Financials)
+2026-12-09 18:40:20 ET new series KXNJSTATEHOME: New Jersey home values (Financials)
+2026-12-09 18:40:20 ET new series KXNMSTATEHOME: New Mexico home values (Financials)
+2026-12-09 18:40:20 ET new series KXNVSTATEHOME: Nevada home values (Financials)
+2026-12-09 18:40:20 ET new series KXNYSTATEHOME: New York state home values (Financials)
+2026-12-09 18:40:20 ET new series KXOHSTATEHOME: Ohio home values (Financials)
+2026-12-09 18:40:20 ET new series KXOKSTATEHOME: Oklahoma home values (Financials)
+2026-12-09 18:40:20 ET new series KXORSTATEHOME: Oregon home values (Financials)
+2026-12-09 18:40:20 ET new series KXPASTATEHOME: Pennsylvania home values (Financials)
+2026-12-09 18:40:20 ET new series KXRISTATEHOME: Rhode Island home values (Financials)
+2026-12-09 18:40:20 ET new series KXSCSTATEHOME: South Carolina home values (Financials)
+2026-12-09 18:40:20 ET new series KXSDSTATEHOME: South Dakota home values (Financials)
+2026-12-09 18:40:20 ET new series KXTNSTATEHOME: Tennessee home values (Financials)
+2026-12-09 18:40:20 ET new series KXTXSTATEHOME: Texas home values (Financials)
+2026-12-09 18:40:20 ET new series KXUTSTATEHOME: Utah home values (Financials)
+2026-12-09 18:40:20 ET new series KXVASTATEHOME: Virginia home values (Financials)
+2026-12-09 18:40:20 ET new series KXVTSTATEHOME: Vermont home values (Financials)
+2026-12-09 18:40:20 ET new series KXWASTATEHOME: Washington state home values (Financials)
+2026-12-09 18:40:20 ET new series KXWHENPYTHWTI: When will WTI oil rise above a price? (Commodities)
+2026-12-09 18:40:20 ET new series KXWHENSILVER: When will silver rise above a price? (Commodities)
+2026-12-09 18:40:20 ET new series KXWISTATEHOME: Wisconsin home values (Financials)
+2026-12-09 18:40:20 ET new series KXWVSTATEHOME: West Virginia home values (Financials)
+2026-12-09 18:40:20 ET new series KXWYSTATEHOME: Wyoming home values (Financials)
+2026-12-09 18:40:55 ET snapshot: 102 active new series, 170 markets, 128 priced, 0 with a 5c+ gap
+2026-12-09 20:40:49 ET snapshot: 102 active new series, 170 markets, 128 priced, 0 with a 5c+ gap
+2026-12-09 22:40:59 ET snapshot: 102 active new series, 220 markets, 128 priced, 75 with a 5c+ gap
+2026-12-10 00:40:55 ET snapshot: 102 active new series, 220 markets, 128 priced, 75 with a 5c+ gap
+2026-12-10 02:40:55 ET snapshot: 102 active new series, 220 markets, 128 priced, 71 with a 5c+ gap
+2026-12-10 04:41:08 ET snapshot: 102 active new series, 220 markets, 128 priced, 0 with a 5c+ gap
+2026-12-10 06:41:03 ET snapshot: 102 active new series, 226 markets, 128 priced, 66 with a 5c+ gap
+2026-12-10 08:41:41 ET snapshot: 102 active new series, 229 markets, 128 priced, 66 with a 5c+ gap
+2026-12-10 10:41:06 ET snapshot: 102 active new series, 233 markets, 128 priced, 67 with a 5c+ gap
+2026-12-10 12:40:20 ET new series KXBTCRALLY10: Bitcoin daily breakout above +10% (Crypto)
+2026-12-10 12:40:20 ET new series KXBTCRALLY2: Bitcoin daily breakout above +2% (Crypto)
+2026-12-10 12:40:20 ET new series KXBTCRALLY5: Bitcoin daily breakout above +5% (Crypto)
+2026-12-10 12:40:20 ET new series KXKIMI: Kimi Model Release (Financials)
+2026-12-10 12:40:57 ET snapshot: 106 active new series, 236 markets, 128 priced, 68 with a 5c+ gap
+2026-12-10 14:40:14 ET new series KXETHTHRESHOLD: Ethereum daily thresholds (Crypto)
+2026-12-10 14:40:51 ET snapshot: 107 active new series, 247 markets, 128 priced, 67 with a 5c+ gap
+2026-12-10 16:40:23 ET new series KXUSAHOME: United States home values (Financials)
+2026-12-10 16:40:23 ET new series KXUSAHOMEA: United States year-end home values (Financials)
+2026-12-10 16:41:13 ET snapshot: 109 active new series, 502 markets, 128 priced, 65 with a 5c+ gap
+2026-12-10 18:41:19 ET snapshot: 109 active new series, 502 markets, 128 priced, 60 with a 5c+ gap
+2026-12-10 20:40:30 ET new series KXETH1200VS1700: Will ETH hit $1,200 before $1,700? (Crypto)
+2026-12-10 20:40:30 ET new series KXETH1300VS1600: Will ETH hit $1,300 before $1,600? (Crypto)
+2026-12-10 20:40:30 ET new series KXETH1400VS1500: Will ETH hit $1,400 before $1,500? (Crypto)
+2026-12-10 20:40:30 ET new series KXNDAQLATITUDE: Nasdaq Latitude first live trade (Financials)
+2026-12-10 20:40:30 ET new series KXSOL45VS70: Will SOL hit $45 before $70? (Crypto)
+2026-12-10 20:40:30 ET new series KXSOL50VS65: Will SOL hit $50 before $65? (Crypto)
+2026-12-10 20:40:30 ET new series KXSOL55VS60: Will SOL hit $55 before $60? (Crypto)
+2026-12-10 20:41:39 ET snapshot: 116 active new series, 508 markets, 128 priced, 57 with a 5c+ gap
+2026-12-10 22:40:23 ET new series KXBTC401K: Fortune 500 Bitcoin 401(k) option (Crypto)
+2026-12-10 22:41:12 ET snapshot: 117 active new series, 514 markets, 128 priced, 58 with a 5c+ gap
+2026-12-11 00:41:19 ET snapshot: 117 active new series, 518 markets, 131 priced, 56 with a 5c+ gap
+2026-12-11 02:41:25 ET snapshot: 117 active new series, 527 markets, 131 priced, 59 with a 5c+ gap
+2026-12-11 04:41:34 ET snapshot: 117 active new series, 527 markets, 131 priced, 59 with a 5c+ gap
+2026-12-11 06:41:14 ET snapshot: 117 active new series, 527 markets, 131 priced, 58 with a 5c+ gap
+2026-12-11 08:41:20 ET snapshot: 117 active new series, 527 markets, 131 priced, 57 with a 5c+ gap
+2026-12-11 10:41:08 ET snapshot: 117 active new series, 579 markets, 131 priced, 52 with a 5c+ gap
+2026-12-11 12:41:38 ET snapshot: 117 active new series, 579 markets, 131 priced, 48 with a 5c+ gap
+2026-12-11 14:41:09 ET snapshot: 117 active new series, 582 markets, 131 priced, 52 with a 5c+ gap
+2026-12-11 16:41:24 ET snapshot: 117 active new series, 591 markets, 131 priced, 51 with a 5c+ gap
+2026-12-11 18:41:07 ET snapshot: 117 active new series, 597 markets, 131 priced, 52 with a 5c+ gap
+2026-12-11 20:41:07 ET snapshot: 117 active new series, 603 markets, 131 priced, 50 with a 5c+ gap
+2026-12-11 22:41:10 ET snapshot: 117 active new series, 609 markets, 131 priced, 52 with a 5c+ gap
+2026-12-12 00:41:44 ET snapshot: 117 active new series, 618 markets, 131 priced, 53 with a 5c+ gap
+2026-12-12 02:41:22 ET snapshot: 117 active new series, 630 markets, 131 priced, 52 with a 5c+ gap
+2026-12-12 04:41:21 ET snapshot: 117 active new series, 654 markets, 131 priced, 53 with a 5c+ gap
+2026-12-12 06:41:28 ET snapshot: 117 active new series, 654 markets, 131 priced, 54 with a 5c+ gap
+2026-12-12 08:41:29 ET snapshot: 117 active new series, 669 markets, 131 priced, 53 with a 5c+ gap
+2026-12-12 10:41:08 ET snapshot: 117 active new series, 678 markets, 131 priced, 53 with a 5c+ gap
+2026-12-12 12:41:49 ET snapshot: 117 active new series, 681 markets, 131 priced, 54 with a 5c+ gap
