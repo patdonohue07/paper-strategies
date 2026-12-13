@@ -166,10 +166,11 @@ def tdist_cdf(z):
 
 
 def is_barrier(m):
-    """One-touch contract: the rules say it resolves if the level is reached at any point, or the event is a MAX / MIN ladder."""
-    if re.search(r"at any point|at least once|any time|\breach(es)?\b|\bhits?\b", m.get("rules_primary") or "", re.I):
+    """One-touch contract: the rules say it resolves if the level is reached at any point, or the event is a MAX / MIN / HIGH / LOW ladder
+    (prereg addendum 2, 2026-12-13: Kalshi's "any one-minute closing price" wording and the HIGH / LOW tickers)."""
+    if re.search(r"at any point|at least once|any time|any (one|1)[- ]minute|\breach(es)?\b|\bhits?\b", m.get("rules_primary") or "", re.I):
         return True
-    return bool(re.search(r"MAX|MIN", (m.get("event_ticker") or "").split("-")[0]))
+    return bool(re.search(r"MAX|MIN|(HIGH|LOW)[MWDY]?$", (m.get("event_ticker") or "").split("-")[0]))
 
 
 def price(m, S, sig, now, crypto):
@@ -279,6 +280,8 @@ def selftest():
     assert price(dict(m, floor_strike=90.0), 100.0, 0.02, now, False) > 0.99
     mb = dict(m, rules_primary="above $110 at any point before", floor_strike=110.0); pb = price(mb, 100.0, 0.02, now, False)
     assert 0 < pb < 0.05 and is_barrier(mb)
+    mt = dict(m, rules_primary="If any one-minute closing price for gold published by Pyth - Gold is strictly above $110 per ounce after 5:20 PM ET", floor_strike=110.0)
+    assert is_barrier(mt) and price(mt, 100.0, 0.02, now, False) == pb and is_barrier(dict(m, event_ticker="KXGOLDLOWM-31DEC26")) and not is_barrier(m)
     print("selftest OK")
 
 
