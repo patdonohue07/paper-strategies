@@ -15,11 +15,8 @@ jobs only read public data.
 | opt-fwd | weekdays 15:40 | C125-FWD options survivors on real Alpaca option quotes (log only, no orders): A SPY 10-delta put-write w/ MA200 + TP50 (decides at 40), B rich-IV short strangles (decides at 100) |
 | perp-forward-test | daily 10:37 | FWD-C10 Binance perp breakdown short forward test (2026-11-21 data fix: a day Binance had not yet published is retried until it is more than 3 days old; this repairs 2026-10-28, which was missing for every symbol and delayed later signals by 24 h; the rule is unchanged) |
 | ftmo-fwd | weekdays 16:20 | C210-FWD rebalancing + RTY morning trend on FTMO 2-Step 100K rules: daily paper log from Yahoo bars (no orders, no account; decides at 250 sessions) |
-| c237-listings | hourly :05 (5-min cycles) | C237 Kalshi new-listing snapshots 60-90 min after open, listings to 2026-12-13 (public data, no keys, no orders) |
 | c238-noon | daily 10:55-12:00 ET | C238 Kalshi + Polymarket order-book tops for the noon-ET crypto contracts, settlement days to 2026-12-15 (public data, no keys, no orders) |
-| c239-hourly | hourly :56-:00 ET | C239 Kalshi hourly crypto ladders + Coinbase spot in the last ~2.5 min before each close, closes to 2026-12-07 00:00 ET (public data, no keys, no orders) |
 | c251-gold | weekdays 12:59-16:01 ET | C251 Kalshi daily gold/silver/copper ladders, top of book every minute, settlement days to 2026-12-31 (public data, no keys, no orders) |
-| c253-ticks | weekdays 13:30-14:30 ET | C253 second-by-second order books of near-money Kalshi gold/silver/copper and BTC strikes, with Binance PAXG and Coinbase BTC, to 2026-12-04 (public data, no keys, no orders) |
 | c269f-hlcarry | hourly :02 | C269F forward paper test of funding carry on Hyperliquid builder perps (niche dexes vs xyz control, random-side control), to 2027-02-18 (public data, no keys, no orders) |
 | c267-niche | Mondays 11:00 ET | C267 weekly niche-market pipeline: new (<= 90-day) small-book Kalshi series priced (lognormal / barrier, Treasury par yields) and logged; flags on live order books; settled flags scored against the best-of-N random gate (public data, no keys, no orders) |
 | c275f-power | hourly :30 | C275F forward paper test of the C275 weekly power pricer: live order books of Kalshi weekly ERCOT / PJM / MISO hub-price contracts, scored offline with the frozen pricer, to 2027-01-22 (public data, no keys, no orders) |
@@ -42,7 +39,7 @@ jobs only read public data.
 
 ## Scheduler
 GitHub's own cron is throttled on this repo (about 2 runs per 14 hours), so `scheduler` (ci/scheduler.py) keeps one run
-alive for about 5h45m, starts each job with `gh workflow run` at its slot (kalshi every 10 min, hl :07, doge-fv :03, opt-fwd 15:40, ftmo-fwd 16:20, c237 :05, c238 10:55, c239 :56, c251 12:55, c253 13:25, perp 10:37,
+alive for about 5h45m, starts each job with `gh workflow run` at its slot (kalshi every 10 min, hl :07, doge-fv :03, opt-fwd 15:40, ftmo-fwd 16:20, c238 10:55, c251 12:55, perp 10:37,
 bili-entry 08:40 and 09:02 dry=false, vix 08:50, bili-halfday 12:15 and 12:32 dry=false, funds-close 15:15 and 15:32 dry=false, health 16:30, futures-shadow 18:20
 weekdays), then starts its successor and exits. Before each start it checks the Actions API so a slot is never started
 twice; a missed slot is started late only within its grace window. A second scheduler exits at once if one is already
@@ -51,5 +48,6 @@ backup; they are time-gated and once-per-day guarded, so a stray cron run does n
 Stop the chain: create `ci/SCHEDULER_OFF` on main (takes effect within 10 minutes) or disable the scheduler workflow.
 
 Each job keeps its data on its own `state-*` branch (funds, kalshi, hl, fwd, fut, vix, health, dogefv, optfwd, ftmofwd, c237, c238, c239, c251, c253). Logs: open that branch on GitHub.
+Retired from the schedule 2026-12-13, data kept on their branches: c237-listings (C237 failed), c239-hourly (window ended 2026-12-07), c253-ticks (ended 2026-12-04).
 Secrets used: `APACKEYID`, `APCSECRET` (bond fund + BILI account), `APACKEYID2`, `APACSECRET2` (portable alpha).
 Jobs do nothing until `ci/ENABLED` exists on main. Pre-registrations live in the Investing Thesis project.
