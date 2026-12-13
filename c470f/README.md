@@ -13,5 +13,9 @@ trade); C267 skipped it as a "reference mismatch". Public data only (Kalshi, Yah
   - EWMA vol x 1.2, or implied vol x 0.7 for equity indexes;
   - 1% reference allowance.
 - Every open market's live book and P(YES) go to snapshots/<YYYY-MM>.jsonl; unpriceable series are logged with p = null.
+- **Addendum 2 (2026-12-13, bug fix):** 16 monthly metal and energy series ("any one-minute closing price" above / below a level) were priced as
+  end-of-month digitals until this fix; they are one-touch contracts. The scorer recomputes their earlier P from the stored inputs, and scores a market
+  only after its full term, because touched markets settle early.
+  Decision moved from 2026-12-29 to 2027-01-02, after those series expire (approved by Pat 2026-12-13).
 - PASS (theta 5c) needs: >= 60 settled trades from >= 5 series, t >= 2 by series and above a random-side null, both halves positive,
   model Brier < mid.
