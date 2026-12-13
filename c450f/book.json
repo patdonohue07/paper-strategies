@@ -73,7 +73,27 @@
     "guard": 4800.0,
     "pay_gap": 0,
     "cushion": 0.0
-   }
+   },
+   "rebuy_days": [
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165,
+    180,
+    195,
+    210,
+    225,
+    240,
+    255
+   ],
+   "lock_target": true
   },
   {
    "id": "E02",
@@ -139,7 +159,20 @@
     "guard": 3600.0,
     "pay_gap": 0,
     "cushion": 0.0
-   }
+   },
+   "rebuy_days": [
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150
+   ],
+   "lock_target": true
   },
   {
    "id": "E03",
@@ -230,7 +263,24 @@
      1.125,
      1.125
     ]
-   }
+   },
+   "rebuy_days": [
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165,
+    180,
+    195,
+    210
+   ],
+   "lock_target": true
   },
   {
    "id": "E04",
@@ -312,7 +362,24 @@
     "cushion": 0.0,
     "cm": 1.0,
     "guard": null
-   }
+   },
+   "rebuy_days": [
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165,
+    180,
+    195,
+    210
+   ],
+   "lock_target": true
   },
   {
    "id": "E05",
@@ -398,7 +465,21 @@
     "cushion": 0.0,
     "cm": 1.0,
     "guard": null
-   }
+   },
+   "rebuy_days": [
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165
+   ],
+   "lock_target": true
   },
   {
    "id": "E06",
@@ -489,7 +570,21 @@
     "cushion": 0.0,
     "cm": 1.0,
     "guard": null
-   }
+   },
+   "rebuy_days": [
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165
+   ],
+   "lock_target": true
   },
   {
    "id": "E07",
@@ -565,7 +660,11 @@
     "cushion": 0.0,
     "cm": 1.0,
     "guard": null
-   }
+   },
+   "rebuy_days": [
+    15
+   ],
+   "lock_target": true
   },
   {
    "id": "E08",
@@ -664,7 +763,22 @@
      1.25,
      1.0
     ]
-   }
+   },
+   "rebuy_days": [
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165,
+    180
+   ],
+   "lock_target": true
   },
   {
    "id": "E09",
@@ -732,7 +846,9 @@
     "cushion": 0.5,
     "cm": 1.0,
     "guard": null
-   }
+   },
+   "rebuy_days": [],
+   "lock_target": true
   },
   {
    "id": "E10",
@@ -807,7 +923,11 @@
     "phase_mult": [
      0.75
     ]
-   }
+   },
+   "rebuy_days": [
+    15
+   ],
+   "lock_target": true
   },
   {
    "id": "E11",
@@ -884,7 +1004,9 @@
     "cushion": 1.5,
     "cm": 1.0,
     "guard": null
-   }
+   },
+   "rebuy_days": [],
+   "lock_target": true
   },
   {
    "id": "E12",
@@ -950,7 +1072,17 @@
     "guard": null,
     "pay_gap": 0,
     "cushion": 0.0
-   }
+   },
+   "rebuy_days": [
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105
+   ],
+   "lock_target": false
   },
   {
    "id": "E13",
@@ -1025,7 +1157,13 @@
     "guard": null,
     "pay_gap": 0,
     "cushion": 0.0
-   }
+   },
+   "rebuy_days": [
+    15,
+    30,
+    45
+   ],
+   "lock_target": false
   },
   {
    "id": "E14",
@@ -1096,7 +1234,9 @@
     "guard": null,
     "pay_gap": 0,
     "cushion": 0.0
-   }
+   },
+   "rebuy_days": [],
+   "lock_target": false
   },
   {
    "id": "E15",
@@ -1163,7 +1303,9 @@
     "guard": null,
     "pay_gap": 0,
     "cushion": 0.0
-   }
+   },
+   "rebuy_days": [],
+   "lock_target": false
   },
   {
    "id": "E16",
@@ -1228,7 +1370,13 @@
     "guard": null,
     "pay_gap": 0,
     "cushion": 0.0
-   }
+   },
+   "rebuy_days": [
+    15,
+    30,
+    45
+   ],
+   "lock_target": false
   },
   {
    "id": "E17",
@@ -1302,7 +1450,9 @@
     "guard": null,
     "pay_gap": 0,
     "cushion": 0.0
-   }
+   },
+   "rebuy_days": [],
+   "lock_target": false
   },
   {
    "id": "E18",
@@ -1377,7 +1527,9 @@
     "guard": null,
     "pay_gap": 0,
     "cushion": 0.0
-   }
+   },
+   "rebuy_days": [],
+   "lock_target": false
   }
  ],
  "amendments": [
@@ -1388,6 +1540,27 @@
    "change": "FundedNext Futures Flex 100K count 5 -> 3 (firm caps copied accounts at $300K combined); BluSky Orbit 50K count 1 -> 3 (3 funded accounts allowed)",
    "source": "research_lab reports/c464 (claude/c464-preregistration.md)",
    "effect": "counts only multiply entry paths in book totals; every entry path and account state is unchanged. book.csv rows before 2026-12-07 used the old counts."
+  },
+  {
+   "id": "A2",
+   "date": "2026-12-13",
+   "approved_by": "Pat (\"add it to the final book\", 2026-12-13)",
+   "change": "two account rules: close an evaluation at its target; re-buy ended accounts every 15 days on frozen days while book cash to date >= 0",
+   "source": "research_lab reports/c483 (claude/c483-preregistration.md), reports/c482",
+   "effect": "applied from rules.effective; state before it is untouched. The book without the rules continues from the same state in state.json acc_base and book_base.csv."
   }
- ]
+ ],
+ "rules": {
+  "effective": "2026-12-14",
+  "rebuy_every": 15,
+  "hair": 0.97,
+  "gate": "book cash to date (payouts and refunds minus fees, all accounts) >= 0 before the day starts",
+  "source": "research_lab reports/c483/gate.json (value tables: mean of five 2021-26 windows, buy if worth > 2 x fee by day 360)"
+ },
+ "research_with_rules": {
+  "honest_loyo": 118782,
+  "median": 29175,
+  "p10": -38944,
+  "source": "research_lab reports/c483 (2021-26, held-out value tables); compare with research.honest_loyo 104096 and its median 21291"
+ }
 }

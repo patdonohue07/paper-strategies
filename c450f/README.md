@@ -14,16 +14,27 @@
   - **BluSky Orbit 50K, 1 -> 3:** BluSky allows 3 funded accounts.
   - **Source:** research_lab reports/c464.
   - **Effect:** counts only multiply each entry's single path in the book totals, so no account state or path changes. `book.csv` rows before 2026-12-07 used the old counts.
+- **A2 (2026-12-13, approved by Pat), from the first day on or after `rules.effective` in `book.json`:**
+  - **Close at target:** a crypto or CFD evaluation is closed at the first hourly close that reaches its target. It is skipped on stop or daily-limit days,
+    before the minimum days, when the day would break a best-day rule, and above CFT's $10K daily cap. Futures accounts are unchanged.
+  - **Re-buy:** every 15 days, an ended account is bought again with the same setup on its frozen `rebuy_days`, but only while book cash to date
+    (payouts minus fees) is at least zero. An account that ended by reaching its maximum payouts is not re-bought.
+  - **Research expectation:** $118,782 mean and $29,175 median, against $104,096 and $21,291 without the rules (held-out, 2021-26).
+  - **Evidence status:** the payout gate was added after the first C482 results, so this is a candidate rule set, not a registered pass.
+  - **Comparison:** the book without the rules keeps running from the same state: `book_base.csv`, and `acc_base` in `state.json`.
+  - **Source:** research_lab reports/c482 and reports/c483.
 
 ## Protocol
 - **Window:** every account starts one attempt on **2026-12-01** and is followed for 365 UTC days to 2027-11-30.
-- **Breaches:** a breach ends the account, as in research (one attempt).
+- **Breaches:** a breach ends the account (one attempt). From amendment A2 it may be re-bought; `book_base.csv` keeps the one-attempt book.
 - **The test number:** book cash at **day 360** (fees paid, payouts received). It goes in `book.csv` as `book_cash_day360`, compared with
   the research mean, median and spread.
 - **Schedule:** `.github/workflows/c450f-book.yml`, daily 09:40 and 21:30 ET via `ci/scheduler.py`. State on branch `state-c450f`:
   - `streams.csv`: each entry's daily P&L, intraday low and daily-loss offset;
   - `accounts.csv`: each entry's stage, balance and cash;
   - `book.csv`: book cash, funded and ended accounts, payouts;
+  - `best_close.csv`: best hourly-close P&L of each crypto / CFD evaluation, used by close-at-target (from A2);
+  - `book_base.csv`: the same book without the A2 rules;
   - `state.json`.
 
 ## The book (`book.json`, one entry per account type; copies follow the same path)

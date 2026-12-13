@@ -31,9 +31,13 @@ this book uses:
 - qualifying days (min_day_thr / min_day_cost, win_days_first / win_thr_first / win_cost_first);
 - pay_gap, cushion, max_pays, cap_forfeit (HyroTrader);
 - one attempt.
+Amendment A2 (RULES in book.json, from its effective date; research_lab reports/c483):
+- close at target: an evaluation day is booked at the target when 0.97 x the day's best hourly-close P&L reaches it (crypto / CFD entries);
+- re-buy: every 15 days an ended account is bought again on the entry's frozen re-buy days, only while book cash to date >= 0.
+  The book without the two rules keeps running from the same state in S["acc_base"] -> book_base.csv.
 Usage: python3 book_logger.py [STATE_DIR] | python3 book_logger.py --backtest START END OUT.csv
 """
-import csv, importlib.util, json, math, os, sys, urllib.request
+import copy, csv, importlib.util, json, math, os, sys, urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -55,6 +59,7 @@ START = date.fromisoformat(os.environ.get("C450F_START", "2026-12-01")); END = S
 US4 = ["^GSPC", "^NDX", "^RUT", "^DJI"]; US3 = ["^GSPC", "^NDX", "^DJI"]; TD_IDX = ["^GSPC", "^NDX", "^RUT"]
 MICRO = {"^GSPC": (5.0, 0.25), "^NDX": (2.0, 0.25), "^RUT": (5.0, 0.10), "^DJI": (0.5, 1.0)}   # point value $, tick (MES MNQ M2K MYM)
 FUTP = {"^GSPC": "ES=F", "^NDX": "NQ=F", "^RUT": "RTY=F"}; COMM, MAXC, MAX_ATT = 0.70, 50, 1
+RULES = BOOK.get("rules") or {}; EFF = date.fromisoformat(os.environ.get("C450F_EFF") or RULES.get("effective", "9999-12-31"))
 Z24 = ([0.0] * 24, [0.0] * 24, [0.0] * 24)
 
 
@@ -239,9 +244,14 @@ def mix_stream(U, PP, ru, vt, g):
     return E, E != 0, Lo, ""
 
 
-def sized(S, s, cost=0.0, off=None):
-    """(E, A, Lo, note, off) in account $ at size s, minus a cost booked that day."""
-    return (S[0] * s - cost, S[1], min(S[2] * s - cost, 0.0), S[3], off)
+def sized(S, s, cost=0.0, off=None, best=0.0):
+    """(E, A, Lo, note, off, best hourly-close P&L) in account $ at size s, minus a cost booked that day."""
+    return (S[0] * s - cost, S[1], min(S[2] * s - cost, 0.0), S[3], off, best * s - cost)
+
+
+def best_close(U, CR, ru, vc):
+    """highest combined P&L at an hourly close of the UTC day (amendment A2; hourly closes only, never intrahour highs)."""
+    return max(ru * U[0][h] + vc * CR[0][h] for h in range(24))
 
 
 def capk(e_cap, r, vc):
@@ -253,7 +263,7 @@ def capk(e_cap, r, vc):
 
 
 def entry_streams(e, r, X):
-    """(evaluation stream, funded stream or None) of one entry on day d; a stream = (P&L, active, intraday low, note, dll offset)."""
+    """(evaluation stream, funded stream or None) of one entry on day d; a stream = (P&L, active, intraday low, note, dll offset[, best hourly close])."""
     st = e["stream"]; k = st["kind"]; d = r["date"]
     if k == "fut3d":
         o = X["TD"][st["risk"]].get(d)
@@ -268,19 +278,20 @@ def entry_streams(e, r, X):
     s = st["size"]
     if k == "perp":
         P = add3(*[r["cr"][c][1] for c in base.CRY]); S = base.perp_stream(P, st["vt"], 0.0); S = (S[0] * s, S[1], S[2] * s, S[3])
+        best = st["vt"] * max(P[0]) * s
         if not st.get("day_cap"):
-            return (S[0], S[1], S[2], S[3], None), None
+            return (S[0], S[1], S[2], S[3], None, best), None
         out = []
         for j, m in enumerate(st["stage_mult"]):
             c_, u_ = X["PT"][e["id"]][j]; cst = c_.get(d, 0.0); cut = u_.get(d, 0.0)
-            out.append((min(S[0] - cst - cut, st["day_cap"] / m), S[1], min(S[2] - cst, 0.0), S[3], None))
+            out.append((min(S[0] - cst - cut, st["day_cap"] / m), S[1], min(S[2] - cst, 0.0), S[3], None, best - cst))
         return out[0], out[1]
     if k == "mix":
         P = add3(*[r["cr"][c][1] for c in base.CRY]); S = mix_stream(r["U4"], P, st["ru"], st["vt"], st["g"])
         off = None
         if st.get("offset"):
             off = min(X["OC2"].get(d, (0.0, 0.0))[0], 0.0) * st["offset"]["vc"] * s
-        return sized(S, s, 0.0, off), None
+        return sized(S, s, 0.0, off, best_close(r["U4"], P, st["ru"], st["vt"])), None
     U = r[st["us"]]; coins = ["BTC-USD"] if st["crypto"] == "BTC" else base.CRY
     CR = add3(*[r["cr"][c][0] for c in coins])
     if k == "cfd":
@@ -292,7 +303,7 @@ def entry_streams(e, r, X):
             cost = (uo[1] * st["ru"] + co[1] * st["vc"] * kc) * s if o["type"] == "realize" else 0.0
         elif o and o["type"] == "open_neg":
             off = min(X["OC2"].get(d, (0.0, 0.0))[0], 0.0) * st["vc"] * kc * s
-        return sized(S, s, cost, off), None
+        return sized(S, s, cost, off, best_close(U, scale3(CR, kc), st["ru"], st["vc"] * 1000)), None
     # cfd_fp: FunderPro Swing caps per stage, realise-at-reset offsets (the engine takes min(evaluation, funded))
     uo = X["RUS4"].get(d, (0.0, 0.0, 0.0)); co = X["RC2"].get(d, (0.0, 0.0))
     crn = st["vc"] * 1000.0 * (abs(r["pos"]["BTC-USD"]) + abs(r["pos"]["ETH-USD"])) / 100000.0; usn = st["ru"] * uo[2] / 100000.0
@@ -301,7 +312,7 @@ def entry_streams(e, r, X):
     Se = base.cfd_stream(U, scale3(CR, ke_c), st["ru"], st["vc"], st["g"], r["oh"]); Sf = base.cfd_stream(scale3(U, kf_u), scale3(CR, kf_c), st["ru"], st["vc"], st["g"], r["oh"])
     off_e = (uo[0] * st["ru"] + co[0] * st["vc"] * ke_c) * s; off_f = (uo[0] * st["ru"] * kf_u + co[0] * st["vc"] * kf_c) * s
     cost_e = (uo[1] * st["ru"] + co[1] * st["vc"] * ke_c) * s; cost_f = (uo[1] * st["ru"] * kf_u + co[1] * st["vc"] * kf_c) * s; off = min(off_e, off_f)
-    return sized(Se, s, cost_e, off), sized(Sf, s, cost_f, off)
+    return sized(Se, s, cost_e, off, best_close(U, scale3(CR, ke_c), st["ru"], st["vc"] * 1000)), sized(Sf, s, cost_f, off)
 
 
 # ---------------------------------------------------------------- account engine (c390f step + research C440-C447 keys)
@@ -321,7 +332,34 @@ def new_account(e):
                 fees=fee, payouts=0.0, attempts=1, dead=False, restart=False, first_fund=None, first_pay=None, n=0, cash360=None)
 
 
-def step(a, e, S, Sf=None, t=None):
+def lock_at_target(a, e, r, k, S, stopped):
+    """amendment A2: the amount still needed to pass if the bot closed everything at the first hourly close at the target today, else None.
+    Not on a stop or daily-limit day, not before the minimum days, not if today would become the best day under a consistency rule, and
+    not above a firm's daily profit cap (research_lab code/c482/audit/a2_sim.c)."""
+    if not e.get("lock_target") or len(S) < 6 or stopped or not S[0] > min(S[2], 0.0) or a["td"] + 1 < r["mind"]:
+        return None
+    ln = (max(r["tgt"], a["best"] / r["cons"]) if r["cons"] > 0 else r["tgt"]) - a["bal"]; cap = e["stream"].get("day_cap") or INF
+    if ln <= 0 or RULES["hair"] * S[5] * k < ln or (r["cons"] > 0 and ln > a["best"]) or ln > cap:
+        return None
+    return ln
+
+
+def rebuy(acc, day):
+    """amendment A2, before day index `day` (0 = START) is stepped: buy ended accounts again with the same setup on the entry's frozen re-buy
+    days, only if the whole book's cash to date is >= 0 and the account did not end by its maximum payouts. Returns {entry: event}."""
+    out = {}
+    if day <= 0 or day >= HORIZON or day % RULES["rebuy_every"] or sum(ENT[i]["count"] * acc[i]["cash"] for i in ENT) < 0:
+        return out
+    for i, e in ENT.items():
+        a = acc[i]; mp = e["plan"]["funded"].get("max_pays")
+        if day in e.get("rebuy_days", ()) and (a["dead"] or a["restart"]) and not (mp and a["npay"] >= mp):
+            fee = float(e["plan"]["fee"])
+            a.update(st=0, bal=0.0, hw=0.0, td=0, best=0.0, age=0, since=0, wins=0, cyc=0.0, cbest=0.0, npay=0, refd=False, fz=False, wq=0, restart=False, dead=False)
+            a["cash"] -= fee; a["fees"] += fee; a["attempts"] += 1; out[i] = f"bought again (purchase {a['attempts']}, fee ${fee:,.2f})"
+    return out
+
+
+def step(a, e, S, Sf=None, t=None, rules_on=False):
     """advance one account by one calendar day. S / Sf = (P&L, active, intraday low, note, dll offset) for the challenge / funded stage.
     Returns (day P&L booked to the balance, events)."""
     plan = e["plan"]; F = plan["funded"]; R = rules(plan); nph = len(plan["phases"]); fee = float(plan["fee"]); ev = []; E_ = e["engine"]
@@ -335,8 +373,8 @@ def step(a, e, S, Sf=None, t=None):
     X = Sf if (fu and Sf is not None) else S; pnl = X[0] * k; low = min(X[2], 0.0) * k; off = X[4] if len(X) > 4 else None
     if X[3] and not dead:
         ev.append(f"{X[3]} (stream)")
-    g = E_.get("guard")
-    if g is not None and low < -g:
+    g = E_.get("guard"); stopped = g is not None and low < -g
+    if stopped:
         pnl = low = -g; ev.append(f"personal stop -${g:,.0f}")
     r = R[a["st"]]; d_l = r["dll"] + (0.0 if off is None or r["dll"] == INF else max(off * k, -r["dll"]))
     hit = low < -d_l; hard = hit and not r["soft"]
@@ -350,6 +388,10 @@ def step(a, e, S, Sf=None, t=None):
     br = hard or (a["bal"] + low <= floor)
     if br and not dead:
         ev.append(f"BREACH ({'daily' if hard else 'max'} loss) in {'funded' if fu else 'phase ' + str(a['st'] + 1)}")
+    if rules_on and not br and not dead and not fu:
+        ln = lock_at_target(a, e, r, k, S, stopped or hit)
+        if ln is not None:
+            ev.append(f"closed at the target (day would have ended ${pnl:,.2f})"); pnl = ln + 1e-6
     if not br:
         a["bal"] += pnl
     a["hw"] = max(a["hw"], a["bal"]); ok = (not br) and not dead
@@ -532,8 +574,26 @@ def backtest(a, b, path):
             w.writerow(row)
 
 
-def book_cash(S, key="cash"):
-    return round(sum(ENT[i]["count"] * (S["acc"][i][key] if S["acc"][i][key] is not None else S["acc"][i]["cash"]) for i in ENT), 2)
+BOOK_HEAD = ["date", "day", "book_cash", "book_cash_day360", "funded_accounts", "ended_accounts", "payouts_to_date"]
+
+
+def book_cash(acc, key="cash"):
+    return round(sum(ENT[i]["count"] * (acc[i][key] if acc[i][key] is not None else acc[i]["cash"]) for i in ENT), 2)
+
+
+def book_row(d, day, acc):
+    nf = sum(ENT[i]["count"] for i in ENT if stage(acc[i], ENT[i]) == "funded"); ne = sum(ENT[i]["count"] for i in ENT if acc[i]["dead"])
+    po = round(sum(ENT[i]["count"] * acc[i]["payouts"] for i in ENT), 2)
+    return [d.isoformat(), day, book_cash(acc), book_cash(acc, "cash360") if day >= HORIZON else "", nf, ne, po]
+
+
+def append(path, head, row):
+    new = not os.path.exists(path)
+    with open(path, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(head)
+        w.writerow(row)
 
 
 def main(stdir):
@@ -557,23 +617,35 @@ def main(stdir):
         if new[fa]:
             w2.writerow(["date", "day", "entry", "key", "count", "stage", "day_pnl", "balance", "cash_to_date", "events"])
         if new[fb]:
-            w3.writerow(["date", "day", "book_cash", "book_cash_day360", "funded_accounts", "ended_accounts", "payouts_to_date"])
+            w3.writerow(BOOK_HEAD)
         for r in rows:
             d = r["date"]
             w1.writerow([d.isoformat()] + [x for i in ids for x in (round(r["E"][i][0][0], 2), round(r["E"][i][0][2], 2), "" if r["E"][i][0][4] is None else round(r["E"][i][0][4], 2),
                                                                      "" if r["E"][i][1] is None else round(r["E"][i][1][0], 2), "" if r["E"][i][1] is None else round(r["E"][i][1][2], 2))]
                         + [round(r["pos"]["BTC-USD"], 4), round(r["pos"]["ETH-USD"], 4), round(r["fund"]["BTC-USD"], 8), round(r["fund"]["ETH-USD"], 8), "; ".join(r["events"])])
+            on = d >= EFF; bought = {}
+            if on:
+                if "acc_base" not in S:                                         # the book without the two rules, from the same state
+                    S["acc_base"] = copy.deepcopy(S["acc"]); S["rules_from"] = d.isoformat()
+                bought = rebuy(S["acc"], S["day"])
+                for i in ids:
+                    b = S["acc_base"][i]; step(b, ENT[i], *r["E"][i], t=d)
+                    if S["day"] + 1 == HORIZON:
+                        b["cash360"] = b["cash"]
+                append(os.path.join(stdir, "book_base.csv"), BOOK_HEAD, book_row(d, S["day"] + 1, S["acc_base"]))
+                lk = [i for i in ids if ENT[i].get("lock_target")]
+                append(os.path.join(stdir, "best_close.csv"), ["date"] + lk, [d.isoformat()] + [round(r["E"][i][0][5], 2) for i in lk])
             for i in ids:
-                a = S["acc"][i]; Sx, Sf = r["E"][i]; pnl, ev = step(a, ENT[i], Sx, Sf, t=d)
+                a = S["acc"][i]; Sx, Sf = r["E"][i]; pnl, ev = step(a, ENT[i], Sx, Sf, t=d, rules_on=on)
+                if i in bought:
+                    ev.insert(0, bought[i])
                 if S["day"] + 1 == HORIZON:
                     a["cash360"] = a["cash"]
                 w2.writerow([d.isoformat(), S["day"], i, ENT[i]["key"], ENT[i]["count"], stage(a, ENT[i]), round(pnl, 2), round(a["bal"], 2), round(a["cash"], 2), "; ".join(ev)])
             S["day"] += 1
-            nf = sum(ENT[i]["count"] for i in ids if stage(S["acc"][i], ENT[i]) == "funded"); ne = sum(ENT[i]["count"] for i in ids if S["acc"][i]["dead"])
-            po = round(sum(ENT[i]["count"] * S["acc"][i]["payouts"] for i in ids), 2)
-            w3.writerow([d.isoformat(), S["day"], book_cash(S), book_cash(S, "cash360") if S["day"] >= HORIZON else "", nf, ne, po])
-            print(d, f"day {S['day']} book cash ${book_cash(S):,.0f} funded {nf} ended {ne} payouts ${po:,.0f}", "; ".join(r["events"]), flush=True)
-    S["last"] = rows[-1]["date"].isoformat(); S["book_cash"] = book_cash(S)
+            row = book_row(d, S["day"], S["acc"]); w3.writerow(row); nf, ne, po = row[4:]
+            print(d, f"day {S['day']} book cash ${row[2]:,.0f} funded {nf} ended {ne} payouts ${po:,.0f}", "; ".join(r["events"]), flush=True)
+    S["last"] = rows[-1]["date"].isoformat(); S["book_cash"] = book_cash(S["acc"])
     json.dump(S, open(sp, "w"), indent=1)
     if why:
         print(why)
