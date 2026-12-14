@@ -13,4 +13,5 @@ run e restore x $T/d5; run h restore x $T/d6; echo other > $T/d6/f; run h save x
 run i restore x $T/d7; echo lost > $T/d7/f; U=$T/missing.git; git --git-dir=$T/i/state-x.git remote set-url origin $T/missing.git; run i save x $T/d7; ok "push failure is reported" $?/$(show f) 1/other; U=
 run j restore x $T/d8; run j save x $T/d8; ok "save with no changes" $?/$(show f) 0/other
 run k restore y $T/d9; run k save y $T/d9; ok "empty new job" $? 0
+run l restore x $T/d10; echo blocked > $T/d10/f; mkdir -p $T/l/state-x.git/refs/heads; for n in main master; do : > $T/l/state-x.git/refs/heads/$n.lock; done; run l save x $T/d10; ok "failed commit is reported" $?/$(show f) 1/other
 rm -rf "$T"; [ $F = 0 ] && echo "ALL PASS" || { echo "FAILED"; exit 1; }
