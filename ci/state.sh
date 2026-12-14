@@ -32,8 +32,13 @@ elif [ "$ACT" = save ]; then
   [ -s "$MARK" ] || die "not restored in this job; refusing to overwrite the saved data"
   BASE=$(cat "$MARK"); [ "$BASE" = none ] && LEASE="" || LEASE=$BASE
   g add -A .
-  g -c user.name="paper-bot" -c user.email="paper-bot@users.noreply.github.com" commit -q -m "state $(date -u +%FT%TZ)" || true
-  NEW=$(git --git-dir="$S" rev-parse -q --verify HEAD) || { echo "nothing to save for state-$NAME"; exit 0; }
+  TREE=$(git --git-dir="$S" write-tree) || die "could not pack this run's data; it was NOT stored"
+  OLD=$(git --git-dir="$S" rev-parse -q --verify "HEAD^{tree}" || true)
+  if [ -z "$OLD" ] && [ "$BASE" = none ] && [ -z "$(git --git-dir="$S" ls-files | head -1)" ]; then echo "nothing to save for state-$NAME"; exit 0; fi
+  if [ "$TREE" != "$OLD" ]; then
+    g -c user.name="paper-bot" -c user.email="paper-bot@users.noreply.github.com" commit -q --allow-empty -m "state $(date -u +%FT%TZ)" || die "commit failed; this run's data was NOT stored"
+  fi
+  NEW=$(git --git-dir="$S" rev-parse -q --verify HEAD) || die "commit failed; this run's data was NOT stored"
   for i in 1 2 3 4; do
     git --git-dir="$S" push -q --force-with-lease="$REF:$LEASE" origin "HEAD:$REF" 2>/dev/null || true
     NOW=$(remote_head) || NOW=unknown
