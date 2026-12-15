@@ -1,0 +1,39 @@
+name: shop-monitor
+# Paper Strategies shop + YouTube checks every 30 min (started by ci/scheduler.py at :05 and :35 ET), so they keep
+# running while the Mac sleeps. Public endpoints only, no secrets. A failing check opens one "Shop monitor alert"
+# issue (GitHub emails the owner); later runs update its body quietly and close it once everything passes.
+# The shop server restarts its own containers (ci/server/ps-watchdog.sh, every 2 min); this is the outside view.
+on:
+  workflow_dispatch:
+permissions: {contents: read, issues: write}
+concurrency: {group: shop-monitor, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", TITLE: "Shop monitor alert"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: ci, sparse-checkout-cone-mode: true}
+      - id: check
+        continue-on-error: true
+        run: python3 ci/shop_monitor.py shop-monitor.json
+      - name: Open, update or close the alert issue
+        if: always()
+        run: |
+          status=$(python3 -c "import json;print(json.load(open('shop-monitor.json'))['status'])" 2>/dev/null || echo fail)
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number,title \
+                --jq ".[] | select(.title == \"$TITLE\") | .number" | head -1)
+          { cat shop-monitor.md 2>/dev/null || echo "The monitor script crashed."; echo
+            echo "[Run log]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"; } > body.md
+          if [ "$status" = "fail" ]; then
+            if [ -z "$num" ]; then gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file body.md
+            else gh issue edit "$num" --repo "$GITHUB_REPOSITORY" --body-file body.md; fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --repo "$GITHUB_REPOSITORY" --comment "Recovered: every check passes again. $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: shop-monitor, path: "shop-monitor.*", retention-days: 7}
+      - if: steps.check.outcome == 'failure'
+        run: exit 1
