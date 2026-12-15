@@ -1,0 +1,7 @@
+/var/log/ps-watchdog.log {
+  weekly
+  rotate 8
+  compress
+  missingok
+  notifempty
+}
