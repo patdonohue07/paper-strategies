@@ -26,9 +26,11 @@ def fake(health=None, pages=None, yt=None, slow=0.1):
     def fetch(url, method="GET", timeout=20):
         if url.endswith("/health"):
             return (200, json.dumps(health).encode(), slow) if health != "down" else (0, b"", 20)
-        for p in m.PRODUCTS:
+        for p in list(m.PRODUCTS) + ["prop-cost-check"]:
             if url.endswith("/" + p):
                 return pages.get(p, (200, FORM, slow))
+        if url.rstrip("/").endswith(("donohuecapital.com", "secondprinthomes", "resetreceipt", "beyondthepremium")):
+            return pages.get("hub", (200, b"<html>hub</html>", slow))
         if "youtube.com" in url:
             brand = next(b for b, c in m.CHANNELS.items() if c in url)
             return 200, feed(yt.get(brand, 3)), 0.2
@@ -85,3 +87,14 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
             print("ok", name)
+
+
+def test_published_offers_and_brand_pages_are_checked():
+    h = {"ok": True, "mode": "live", "available": list(m.PRODUCTS) + ["prop-cost-check"]}
+    lv = levels(m.run(fetch=fake(health=h), cert_days=lambda h: 80, now=NOW))
+    assert lv["/prop-cost-check page"] == "ok" and lv["/resetreceipt page"] == "ok" and lv["/ page"] == "ok"
+    lv = levels(m.run(fetch=fake(health=h, pages={"prop-cost-check": (200, b"<html>gone</html>", 0.1)}),
+                      cert_days=lambda h: 80, now=NOW))
+    assert lv["/prop-cost-check page"] == "fail"
+    lv = levels(m.run(fetch=fake(health=h, pages={"hub": (502, b"", 0.1)}), cert_days=lambda h: 80, now=NOW))
+    assert lv["/resetreceipt page"] == "fail"
