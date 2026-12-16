@@ -80,7 +80,12 @@ def run(fetch=fetch, cert_days=cert_days, now=None):
         else:
             out.append(check("shop health", "warn" if secs > SLOW_S else "ok",
                              f"live, {len(PRODUCTS)} products, {secs:.1f} s"))
-    for p in PRODUCTS:
+    offers = [k for k in (health.get("available") or []) if k not in PRODUCTS] if isinstance(health, dict) else []
+    for page in ("", "secondprinthomes", "resetreceipt", "beyondthepremium"):
+        status, _, secs = fetch(f"https://{SHOP}/{page}")
+        out.append(check(f"/{page} page", "ok" if status == 200 and secs <= SLOW_S else "warn" if status == 200 else "fail",
+                         f"HTTP {status or 'unreachable'}, {secs:.1f} s"))
+    for p in PRODUCTS + tuple(offers):
         status, body, secs = fetch(f"https://{SHOP}/{p}")
         if status != 200:
             out.append(check(f"/{p} page", "fail", f"HTTP {status or 'unreachable'}"))
