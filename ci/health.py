@@ -94,6 +94,8 @@ for name, f, targ_rows in (("Bond fund + BILI (APACKEYID)", "~/.alpaca_paper", l
         for o in os_:
             L.append(f"| {et(o['submitted_at']):%H:%M:%S} | {o['symbol']} | {o['side']} | {o['qty']} | {o['filled_qty']} | {o.get('filled_avg_price') or ''} | {o['type']}/{o['time_in_force']} | {o['status']} | {et(o['filled_at']):%H:%M:%S} |" if o.get("filled_at") else
                      f"| {et(o['submitted_at']):%H:%M:%S} | {o['symbol']} | {o['side']} | {o['qty']} | {o['filled_qty']} | | {o['type']}/{o['time_in_force']} | {o['status']} | |")
+            if str(o.get("client_order_id") or "").startswith("desk-"):
+                continue   # Alpaca Desk demo (~/code/alpaca-desk) shares account 1; it tracks its own orders, so they are listed, not judged here
             if o["status"] in ("rejected", "expired", "canceled") or (o["status"] == "filled" and o["filled_qty"] != o["qty"]):
                 errors.append(f"{name}: order {o['symbol']} {o['side']} {o['qty']} {o['status']} (filled {o['filled_qty']})")
             elif o["status"] not in ("filled",) and now.hour >= 16:
