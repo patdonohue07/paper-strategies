@@ -1,0 +1,172 @@
+Forward test, perp breakdown short (frozen rule, paper only). Updated 2026-12-18 15:03. Data through 2026-12-17 UTC.
+Signals since 2026-10-01: 512 (memes 65, alts 447); open 359; top-trader ratio still pending 0
+
+CLOSED trades (returns before funding):
+  KEPT (ratio > 2.238):     n 49, mean -12.88%, t -0.96, wins 43%
+  dropped:                  n 104, mean +1.26%, t 0.14, wins 58%
+  kept + jump EV > 0:       n 45, mean -13.95%, t -0.92, wins 42%
+  memes kept:               n 6, mean -3.43%, t -0.10, wins 50%
+  alts kept:                n 43, mean -14.20%, t -1.29, wins 42%
+
+Verdict when KEPT reaches 100 closed trades: mean > 0 with t > 2.0 and kept > dropped. Until then nothing is decided.
+
+REPORT-ONLY SPLIT (added 2026-11-03; does not change the verdict). Stock/ETF perps classified by price in equity_perps.json:
+  KEPT crypto only:         n 42, mean -20.21%, t -1.90, wins 36%
+  dropped crypto only:      n 100, mean +4.72%, t 0.44, wins 58%
+  KEPT stock/ETF perps:     n 7, mean +31.10%, t 1.67, wins 86%
+  open kept marks, crypto:  n 123, mean mark +11.5%
+  open kept marks, stocks:  n 27, mean mark +4.1%
+
+OPEN kept positions (mark = short P&L at last close):
+  1000000MOGUSDT   2026-12-11 23:00 entry 0.05285  mark -5.9%
+  1000CATUSDT      2026-12-04 22:00 entry 0.001052  mark -5.6%
+  1000CHEEMSUSDT   2026-11-20 15:00 entry 0.0002797  mark +12.4%
+  1000SATSUSDT     2026-12-05 01:00 entry 5.43e-06  mark -9.9%
+  2ZUSDT           2026-11-20 03:00 entry 0.01611  mark +18.2%
+  AAOIUSDT         2026-11-20 19:00 entry 33.13  mark -7.4%  [stock/ETF]
+  AEVOUSDT         2026-12-05 12:00 entry 0.01172  mark -20.5%
+  AGLDUSDT         2026-12-04 23:00 entry 0.1045  mark +4.0%
+  AIAUSDT          2026-12-03 12:00 entry 0.03779  mark +2.6%
+  AIXBTUSDT        2026-11-20 15:00 entry 0.01148  mark +7.9%
+  AKEUSDT          2026-12-11 23:00 entry 0.0006011  mark +4.3%
+  ALABUSDT         2026-11-02 18:00 entry 235.57  mark +2.2%  [stock/ETF]
+  ALPINEUSDT       2026-12-05 00:00 entry 0.1866  mark -11.1%
+  API3USDT         2026-10-30 03:00 entry 0.2289  mark +34.9%
+  APRUSDT          2026-12-11 22:00 entry 0.02124  mark +9.6%
+  ARMUSDT          2026-11-05 05:00 entry 184.52  mark -1.1%  [stock/ETF]
+  ARPAUSDT         2026-12-05 12:00 entry 0.006029  mark -9.9%
+  ASTSUSDT         2026-10-22 08:00 entry 38.96  mark +34.7%  [stock/ETF]
+  AXLUSDT          2026-11-05 15:00 entry 0.03787  mark +31.1%
+  AXTIUSDT         2026-11-03 19:00 entry 51.33  mark +27.6%  [stock/ETF]
+  BANDUSDT         2026-11-14 20:00 entry 0.1435  mark +15.4%
+  BASUSDT          2026-10-30 00:00 entry 0.014791  mark +29.3%
+  BEATUSDT         2026-11-24 09:00 entry 0.06887  mark +36.8%
+  BEUSDT           2026-11-05 14:00 entry 169.19  mark -21.5%  [stock/ETF]
+  BICOUSDT         2026-11-20 14:00 entry 0.01078  mark +34.4%
+  BIGTIMEUSDT      2026-11-08 21:00 entry 0.005246  mark +20.2%
+  BLUAIUSDT        2026-11-14 20:00 entry 0.005821  mark -1.1%
+  BMNRUSDT         2026-11-20 15:00 entry 14.03  mark +14.4%  [stock/ETF]
+  BNBUSDT          2026-12-04 23:00 entry 430.98  mark -1.1%
+  BNTUSDT          2026-12-05 00:00 entry 0.1771  mark -2.9%
+  BRETTUSDT        2026-11-08 16:00 entry 0.003683  mark +32.4%
+  C98USDT          2026-11-05 15:00 entry 0.01135  mark +39.1%
+  CATIUSDT         2026-10-29 20:00 entry 0.04065  mark +15.5%
+  CELRUSDT         2026-12-04 23:00 entry 0.001509  mark -1.5%
+  CETUSUSDT        2026-12-04 23:00 entry 0.01261  mark -2.1%
+  CHILLGUYUSDT     2026-10-30 00:00 entry 0.008398  mark +17.0%
+  CHRUSDT          2026-11-14 20:00 entry 0.01214  mark +7.7%
+  COAIUSDT         2026-11-21 03:00 entry 0.1617  mark -7.4%
+  COHRUSDT         2026-10-22 23:00 entry 204.5  mark -35.4%  [stock/ETF]
+  COOKIEUSDT       2026-10-29 20:00 entry 0.008153  mark +27.1%
+  CRDOUSDT         2026-11-08 23:00 entry 119.28  mark +13.8%  [stock/ETF]
+  CRWVUSDT         2026-10-22 17:00 entry 55.42  mark +10.2%  [stock/ETF]
+  CTSIUSDT         2026-12-04 23:00 entry 0.01577  mark -8.8%
+  CVCUSDT          2026-12-15 13:00 entry 0.01056  mark -1.7%
+  CYSUSDT          2026-11-22 22:00 entry 0.04095  mark +12.1%
+  DELLUSDT         2026-11-05 12:00 entry 351.05  mark +5.2%  [stock/ETF]
+  DEXEUSDT         2026-11-14 20:00 entry 1.054  mark +16.2%
+  DOGEUSDT         2026-12-05 00:00 entry 0.04561  mark -0.1%
+  DOGSUSDT         2026-11-20 20:00 entry 2.418e-05  mark +12.2%
+  DOLOUSDT         2026-12-05 12:00 entry 0.0134  mark -9.4%
+  DRIFTUSDT        2026-12-14 22:00 entry 0.00618  mark +5.8%
+  DYDXUSDT         2026-11-14 20:00 entry 0.0754  mark +28.5%
+  DYMUSDT          2026-11-14 20:00 entry 0.01193  mark +33.3%
+  ENJUSDT          2026-12-05 00:00 entry 0.01477  mark -6.6%
+  ESPORTSUSDT      2026-11-08 14:00 entry 0.01037  mark +30.5%
+  ETHWUSDT         2026-11-20 19:00 entry 0.1563  mark +18.0%
+  EVAAUSDT         2026-12-11 18:00 entry 0.7227  mark +28.9%
+  FIDAUSDT         2026-12-05 12:00 entry 0.00949  mark -14.1%
+  FLUXUSDT         2026-11-14 21:00 entry 0.04494  mark +14.5%
+  GALAUSDT         2026-10-30 00:00 entry 0.001601  mark +31.4%
+  GOATUSDT         2026-11-13 05:00 entry 0.01178  mark +17.8%
+  GPROUSDT         2026-11-11 19:00 entry 0.692  mark +31.9%  [stock/ETF]
+  GUNUSDT          2026-10-23 22:00 entry 0.002042  mark +48.9%
+  HEIUSDT          2026-12-04 22:00 entry 0.05519  mark +48.1%
+  HMSTRUSDT        2026-12-04 22:00 entry 8.77e-05  mark -8.8%
+  ILVUSDT          2026-12-04 23:00 entry 1.844  mark -6.4%
+  INTCUSDT         2026-10-29 21:00 entry 72.61  mark +21.3%  [stock/ETF]
+  INXUSDT          2026-12-05 09:00 entry 0.00278  mark -7.2%
+  IONQUSDT         2026-11-05 15:00 entry 25.34  mark -25.8%  [stock/ETF]
+  IOUSDT           2026-11-08 19:00 entry 0.1155  mark +38.8%
+  IRENUSDT         2026-12-07 14:00 entry 13.28  mark +3.5%  [stock/ETF]
+  IRYSUSDT         2026-10-28 14:00 entry 0.02308  mark +47.4%
+  JCTUSDT          2026-12-11 22:00 entry 0.000896  mark +12.8%
+  KOMAUSDT         2026-11-15 06:00 entry 0.01219  mark +21.5%
+  KORUUSDT         2026-11-27 12:00 entry 5.968  mark -6.7%  [stock/ETF]
+  KSMUSDT          2026-11-08 22:00 entry 3.063  mark +32.1%
+  LAYERUSDT        2026-11-20 15:00 entry 0.041  mark +14.7%
+  LINEAUSDT        2026-11-14 20:00 entry 0.001787  mark +7.0%
+  LITEUSDT         2026-11-03 16:00 entry 675.44  mark -0.0%  [stock/ETF]
+  LQTYUSDT         2026-11-20 15:00 entry 0.1273  mark +11.7%
+  LRCXUSDT         2026-11-05 15:00 entry 191.72  mark -0.8%  [stock/ETF]
+  LTCUSDT          2026-12-04 23:00 entry 33.64  mark -22.0%
+  LUMIAUSDT        2026-12-11 22:00 entry 0.03919  mark +12.8%
+  MANTAUSDT        2026-11-14 07:00 entry 0.0446  mark +36.5%
+  MANTRAUSDT       2026-11-14 03:00 entry 0.002565  mark +51.4%
+  MAVIAUSDT        2026-12-04 22:00 entry 0.016  mark -2.8%
+  MAVUSDT          2026-11-09 07:00 entry 0.007144  mark +23.5%
+  MELANIAUSDT      2026-11-05 15:00 entry 0.06055  mark +27.3%
+  MOODENGUSDT      2026-11-14 20:00 entry 0.02639  mark +11.9%
+  MOVEUSDT         2026-10-29 03:00 entry 0.006435  mark +43.1%
+  MRVLUSDT         2026-11-02 18:00 entry 175.4  mark +2.6%  [stock/ETF]
+  MTLUSDT          2026-12-05 00:00 entry 0.1593  mark -10.7%
+  MYXUSDT          2026-12-15 02:00 entry 0.0283  mark -0.5%
+  NAORISUSDT       2026-12-05 12:00 entry 0.02149  mark +13.1%
+  NBISUSDT         2026-10-26 03:00 entry 152.44  mark +35.5%  [stock/ETF]
+  NOWUSDT          2026-11-17 14:00 entry 95.81  mark +17.5%  [stock/ETF]
+  NVDAUSDT         2026-11-20 19:00 entry 129.32  mark -4.1%  [stock/ETF]
+  OGUSDT           2026-12-04 22:00 entry 1.307  mark -22.1%
+  OKLOUSDT         2026-11-03 16:00 entry 23.24  mark +15.1%  [stock/ETF]
+  ONTUSDT          2026-12-05 01:00 entry 0.02729  mark -12.5%
+  OPNUSDT          2026-11-05 15:00 entry 0.03745  mark +37.0%
+  PLAYUSDT         2026-11-16 10:00 entry 0.00707  mark +23.0%
+  POLYXUSDT        2026-12-05 01:00 entry 0.01964  mark -9.1%
+  POPCATUSDT       2026-11-14 16:00 entry 0.02894  mark +17.9%
+  PUNDIXUSDT       2026-12-05 01:00 entry 0.05953  mark -7.4%
+  QUSDT            2026-11-02 22:00 entry 0.02908  mark +16.4%
+  RAVEUSDT         2026-12-04 22:00 entry 0.0746  mark +20.3%
+  RDDTUSDT         2026-10-30 14:00 entry 96.03  mark -1.9%  [stock/ETF]
+  RECALLUSDT       2026-10-30 18:00 entry 0.02936  mark +52.0%
+  RIFUSDT          2026-11-14 20:00 entry 0.04841  mark +23.0%
+  RKLBUSDT         2026-11-05 15:00 entry 44.56  mark -24.6%  [stock/ETF]
+  RONINUSDT        2026-11-09 07:00 entry 0.04412  mark +34.0%
+  RVNUSDT          2026-11-20 20:00 entry 0.000925  mark +37.8%
+  SAGAUSDT         2026-12-04 23:00 entry 0.01015  mark -22.6%
+  SANTOSUSDT       2026-12-05 12:00 entry 0.241  mark -14.1%
+  SAPIENUSDT       2026-11-14 17:00 entry 0.03891  mark -9.4%
+  SFPUSDT          2026-12-04 23:00 entry 0.1282  mark -15.8%
+  SIRENUSDT        2026-10-19 08:00 entry 0.02281  mark +54.4%
+  SKLUSDT          2026-12-03 09:00 entry 0.002428  mark +5.6%
+  SKRUSDT          2026-11-14 04:00 entry 0.009549  mark +10.0%
+  SLXUSDT          2026-11-05 15:00 entry 0.03669  mark +42.4%
+  SNXUSDT          2026-11-09 07:00 entry 0.1525  mark +26.1%
+  SOXLUSDT         2026-12-02 13:00 entry 42.65  mark +2.7%  [stock/ETF]
+  SQDUSDT          2026-11-09 07:00 entry 0.0161  mark +40.7%
+  STARUSDT         2026-12-04 21:00 entry 0.02531  mark -26.0%
+  STBLUSDT         2026-11-14 21:00 entry 0.01935  mark +17.6%
+  STOUSDT          2026-11-24 18:00 entry 0.01982  mark +20.6%
+  SUIUSDT          2026-11-21 05:00 entry 0.5959  mark +6.3%
+  TACUSDT          2026-12-04 22:00 entry 0.000801  mark -12.1%
+  TAKEUSDT         2026-12-07 13:00 entry 0.0394  mark -46.4%
+  TLMUSDT          2026-12-05 01:00 entry 0.000684  mark -2.9%
+  TNSRUSDT         2026-11-20 15:00 entry 0.01974  mark +28.6%
+  TOSHIUSDT        2026-11-14 20:00 entry 7.46e-05  mark +14.9%
+  TOWNSUSDT        2026-12-15 12:00 entry 0.000636  mark +3.6%
+  TQQQUSDT         2026-11-05 20:00 entry 50.56  mark +0.9%  [stock/ETF]
+  TRIAUSDT         2026-10-24 21:00 entry 0.002574  mark +10.8%
+  TSTUSDT          2026-11-20 15:00 entry 0.00946  mark -3.4%
+  TURBOUSDT        2026-11-20 15:00 entry 0.0005341  mark +12.9%
+  TUTUSDT          2026-11-20 15:00 entry 0.01211  mark +17.4%
+  TWTUSDT          2026-12-04 21:00 entry 0.2416  mark -4.7%
+  UAIUSDT          2026-11-21 15:00 entry 0.03119  mark +10.1%
+  UMAUSDT          2026-11-20 20:00 entry 0.2333  mark +10.5%
+  USUSDT           2026-12-05 17:00 entry 0.00207  mark -2.8%
+  WETUSDT          2026-11-13 04:00 entry 0.04359  mark +28.9%
+  XAIUSDT          2026-11-05 15:00 entry 0.006091  mark +30.6%
+  XANUSDT          2026-11-20 04:00 entry 0.007173  mark -21.0%
+  XNYUSDT          2026-11-14 20:00 entry 0.004249  mark +12.7%
+  XVGUSDT          2026-11-19 16:00 entry 0.001592  mark -2.1%
+  YBUSDT           2026-11-07 12:00 entry 0.05158  mark -15.0%
+  ZORAUSDT         2026-11-14 20:00 entry 0.004282  mark +20.8%
+
+Unclassified new listings (information only): 157 signals
