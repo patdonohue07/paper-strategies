@@ -1,0 +1,10 @@
+{
+ "updated": "2026-12-18T17:15:32-05:00",
+ "model_vintage": "2026-11-30",
+ "target_month": "2026-12",
+ "markets": 161,
+ "priced": 120,
+ "quoted": 149,
+ "edges_5c_before_fee": 13,
+ "runs": 22
+}

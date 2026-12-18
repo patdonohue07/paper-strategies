@@ -1,0 +1,26 @@
+2026-12-08 09:15:32 ET new Zillow vintage 2026-10-31 (stored None); refitting
+2026-12-08 09:15:43 ET model 2026-10 stored: 16 cities, rho -0.0047
+2026-12-08 09:15:50 ET snapshot: 122 markets, 77 priced, 33 with a 5c+ gap, 7s
+2026-12-08 17:15:47 ET snapshot: 122 markets, 77 priced, 33 with a 5c+ gap, 13s
+2026-12-09 09:15:28 ET snapshot: 122 markets, 77 priced, 32 with a 5c+ gap, 7s
+2026-12-09 17:15:28 ET snapshot: 137 markets, 92 priced, 40 with a 5c+ gap, 11s
+2026-12-10 09:15:52 ET snapshot: 207 markets, 92 priced, 41 with a 5c+ gap, 22s
+2026-12-10 17:15:26 ET snapshot: 238 markets, 107 priced, 40 with a 5c+ gap, 13s
+2026-12-11 09:15:52 ET snapshot: 247 markets, 113 priced, 51 with a 5c+ gap, 18s
+2026-12-11 17:15:30 ET snapshot: 247 markets, 113 priced, 49 with a 5c+ gap, 14s
+2026-12-12 09:15:43 ET snapshot: 301 markets, 137 priced, 64 with a 5c+ gap, 17s
+2026-12-12 17:15:33 ET snapshot: 310 markets, 140 priced, 44 with a 5c+ gap, 22s
+2026-12-13 09:15:40 ET snapshot: 316 markets, 146 priced, 37 with a 5c+ gap, 22s
+2026-12-13 17:15:39 ET snapshot: 316 markets, 146 priced, 38 with a 5c+ gap, 19s
+2026-12-14 09:15:48 ET snapshot: 316 markets, 146 priced, 38 with a 5c+ gap, 24s
+2026-12-14 17:15:43 ET snapshot: 319 markets, 146 priced, 37 with a 5c+ gap, 16s
+2026-12-15 09:15:50 ET snapshot: 322 markets, 146 priced, 29 with a 5c+ gap, 34s
+2026-12-15 17:16:06 ET snapshot: 322 markets, 146 priced, 31 with a 5c+ gap, 37s
+2026-12-16 09:15:30 ET new Zillow vintage 2026-11-30 (stored 2026-10-31); refitting
+2026-12-16 09:15:39 ET model 2026-11 stored: 16 cities, rho -0.0047
+2026-12-16 09:15:57 ET snapshot: 322 markets, 114 priced, 9 with a 5c+ gap, 18s
+2026-12-16 17:15:37 ET snapshot: 328 markets, 120 priced, 20 with a 5c+ gap, 18s
+2026-12-17 09:15:40 ET snapshot: 161 markets, 120 priced, 13 with a 5c+ gap, 9s
+2026-12-17 17:15:30 ET snapshot: 161 markets, 120 priced, 15 with a 5c+ gap, 10s
+2026-12-18 09:15:43 ET snapshot: 161 markets, 120 priced, 15 with a 5c+ gap, 18s
+2026-12-18 17:15:49 ET snapshot: 161 markets, 120 priced, 13 with a 5c+ gap, 17s
