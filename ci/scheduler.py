@@ -49,6 +49,7 @@ JOBS = [
     ("c468f-zillow.yml", ["09:15", "17:15"], ALL, {}, 120),   # C468F Zillow pricing model vs Kalshi city home-value ladders, to 2027-07-31
     ("c486f-vixdip.yml", ["17:45"], WEEKDAYS, {}, 120),   # C486F three-down x inverted VIX curve, forward log from 2026-12-18
     ("c492f-accruals.yml", ["18:30"], WEEKDAYS, {}, 120),   # C492F accruals long-short, monthly, forward log from the 2026-12 month-end
+    ("c500f-earnmove.yml", ["18:45"], WEEKDAYS, {}, 120),   # C500F follow QQQ first 15-min move after mega-cap earnings, from 2026-12-19
     ("shop-monitor.yml", [f"{h:02d}:{m:02d}" for h in range(24) for m in (5, 35)], ALL, {}, 20),   # Paper Strategies shop + YouTube, public checks, issue on failure
     ("c470f-newlistings.yml", ["00:40", "02:40", "04:40", "06:40", "08:40", "10:40", "12:40", "14:40", "16:40", "18:40", "20:40", "22:40"], ALL, {}, 60),   # C470F new Kalshi price-linked series priced for 14 days, to 2027-06-30
 ]
