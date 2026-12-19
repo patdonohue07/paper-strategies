@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="Inter,Helvetica,Arial,sans-serif">
+<rect width="900" height="330" fill="#0a0a0a"/>
+<text x="40" y="44" fill="#F59E0B" font-size="13" font-weight="600" letter-spacing="1.5">C-SERIES RESEARCH LEDGER</text>
+<text x="40" y="80" fill="#fafafa" font-size="30" font-weight="600">466 preregistered tests · 33 passed · 265 failed</text>
+<rect x="40.0" y="100" width="466.3" height="26" fill="#F43F5E"/>
+<rect x="506.3" y="100" width="58.1" height="26" fill="#10B981"/>
+<rect x="564.4" y="100" width="28.2" height="26" fill="#F59E0B"/>
+<rect x="592.5" y="100" width="44.0" height="26" fill="#64748B"/>
+<rect x="636.5" y="100" width="223.5" height="26" fill="#334155"/>
+<rect x="40" y="140" width="10" height="10" fill="#F43F5E"/><text x="55" y="150" fill="#a3a3a3" font-size="12">Fail 265</text>
+<rect x="205" y="140" width="10" height="10" fill="#10B981"/><text x="220" y="150" fill="#a3a3a3" font-size="12">Pass 33</text>
+<rect x="370" y="140" width="10" height="10" fill="#F59E0B"/><text x="385" y="150" fill="#a3a3a3" font-size="12">Inconclusive 16</text>
+<rect x="535" y="140" width="10" height="10" fill="#64748B"/><text x="550" y="150" fill="#a3a3a3" font-size="12">Info 25</text>
+<rect x="700" y="140" width="10" height="10" fill="#334155"/><text x="715" y="150" fill="#a3a3a3" font-size="12">No Single Verdict 127</text>
+<polyline fill="none" stroke="#F59E0B" stroke-width="2" points="40.0,299.7 50.2,298.5 60.5,296.1 70.8,295.9 81.0,295.9 91.2,295.9 101.5,295.9 111.8,295.9 122.0,295.9 132.2,295.9 142.5,295.9 152.8,295.6 163.0,295.6 173.2,295.6 183.5,295.6 193.8,295.6 204.0,295.6 214.2,295.6 224.5,295.6 234.8,295.6 245.0,295.6 255.2,295.6 265.5,295.6 275.8,295.6 286.0,295.6 296.2,295.6 306.5,295.6 316.8,295.6 327.0,295.6 337.2,295.6 347.5,295.6 357.8,295.6 368.0,295.6 378.2,293.5 388.5,290.2 398.8,271.1 409.0,265.9 419.2,263.1 429.5,260.5 439.8,254.8 450.0,252.0 460.2,248.4 470.5,240.1 480.8,230.1 491.0,227.5 501.2,227.5 511.5,227.2 521.8,227.0 532.0,227.0 542.2,221.5 552.5,217.2 562.8,215.9 573.0,213.8 583.2,213.5 593.5,203.5 603.8,200.6 614.0,200.1 624.2,198.8 634.5,197.0 644.8,192.4 655.0,190.3 665.2,190.3 675.5,189.3 685.8,188.8 696.0,188.5 706.2,187.7 716.5,187.7 726.8,187.7 737.0,187.7 747.2,186.5 757.5,185.7 767.8,184.1 778.0,184.1 788.2,184.1 798.5,183.4 808.8,182.1 819.0,182.1 829.2,182.1 839.5,182.1 849.8,182.1 860.0,180.0"/>
+<line x1="40" y1="300" x2="860" y2="300" stroke="#262626"/>
+<text x="40" y="320" fill="#737373" font-size="12">Sep 29, 2026</text><text x="860" y="320" fill="#737373" font-size="12" text-anchor="end">Dec 18, 2026</text>
+<text x="40" y="176" fill="#737373" font-size="12">Tests registered over time</text></svg>

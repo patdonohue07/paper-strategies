@@ -1,0 +1,467 @@
+id,registered,family,test,verdict,stat
+C9,2026-11-01,crypto-perp,breakdown short kept if top-trader ratio>2.238 (memes),INCONCLUSIVE,
+C10,2026-11-02,crypto-perp,C9 rule unchanged on 598 non-meme alts,PASS,t 2.40
+C11-C16,2026-11-02,crypto-perp,concentration/tweaks/sizing/barrier/jump models,FAIL,
+C17,2026-11-02,crypto-cross,crowded breakdown count -> BTC/ETH/DOGE,FAIL,t 0.44
+C18,2026-11-02,crypto-cross,meme breadth,FAIL,
+C19,2026-11-02,crypto-cross,DOGE after meme crash,FAIL,
+C20,2026-11-02,crypto-cross,short-horizon links L1-L3,FAIL,
+C21,2026-11-02,cross-asset,crypto->COIN/HOOD/MSTR; OTM puts etc.,FAIL,
+C22,2026-11-02,crypto-hyperliquid,trapped longs from wallet data,FAIL,
+C23,2026-11-02,crypto-perp,C10 with daily entries,INFO,t 2.72
+C24,2026-11-02,crypto-perp,moonshot filters,FAIL,
+C25-H1..H6,2026-11-03,us-tradeable,overnight/TOM/timed VRP/PEAD/momentum/carry,FAIL,
+C26-R1,2026-11-03,earnings,PEAD on R1000 ex-S&P,INCONCLUSIVE,t 2.06
+C26-R2R3,2026-11-03,index,SPY intraday mom / overnight true opens,FAIL,t -2.5/0.84
+C27,2026-11-03,earnings,PEAD Russell 2000 ex both universes,INFO,
+C27b,2026-11-03,earnings,OSAP EarningsSurprise LS,FAIL,t 1.72
+C28-H1..H6,2026-11-03,anomaly-zoo,zoo survivors/factor mom/lottery/crowding/daily FM,FAIL,t 1.46
+C29,2026-11-03,anomaly-zoo,hold anomalies in high-vol regimes,FAIL,t 0.99
+C30a,2026-11-03 03:05,crypto-microstructure,fade the hour before funding settlement,FAIL,NW t -8.6
+C30b,2026-11-03 03:05,crypto-microstructure,payers' direction in the hour after settlement,FAIL,NW t 6.71 gross / 0.61 net
+C31a,2026-11-03 03:50,equity-insider,officer/director open-market buys >=$100k -> 60d,FAIL,NW t -0.41
+C31b,2026-11-03 03:50,equity-insider,cluster buys (2+ insiders/30d) -> 60d,FAIL,NW t -1.85
+C32a,2026-11-03 04:10,fx-positioning,contrarian to COT speculator z (cross-section 8 ccy),FAIL,NW t -0.84
+C32b,2026-11-03 04:10,fx-positioning,time-series contrarian when |z|>1.5,FAIL,NW t -0.41
+C33,2026-11-03 03:25,crypto-forced-flow,trade against crowd after Binance funding-interval cut to 1h,FAIL,t 0.47
+C34a,2026-11-03 04:25,rates-supply,short auctioned UST tenor 5d before auction,PASS,NW t 2.87 (placebo-adj 3.39)
+C34b,2026-11-03 04:25,rates-supply,long after auction 3d,FAIL,t 0.39
+C35,2026-11-03 04:45,rates-supply,frozen C34 rule on UK gilt auctions,PASS,NW t 3.16 (placebo-adj 3.42)
+C36,2026-11-03 05:20,rates-supply,frozen rule long end Canada,INCONCLUSIVE,NW t 1.64 (placebo-adj 2.31)
+C37,2026-11-03 05:45,rates-supply,frozen rule long-end TIPS auctions,INCONCLUSIVE,NW t 1.44
+C38a,2026-11-03 05:55,cross-asset-flow,month-end stock/bond rebalancing (fade month-to-date winner last 4 days),FAIL,NW t 3.24
+C39a,2026-11-03 03:15,equity-insider,small-cap officer/director buys >=$100k -> 60d (Polygon),FAIL,t -0.79
+C39b,2026-11-03 03:15,equity-insider,small-cap insider clusters -> 60d,FAIL,t 0.02
+C40,2026-11-03 03:20,rates-supply,frozen auction rule on Australian tenders,FAIL,
+C41,2026-11-03 03:25,crypto-orderflow,fade daily taker imbalance (long heavy-sell decile/short heavy-buy),FAIL,NW t -2.50
+C42,2026-11-03 03:40,equity-flow,FINRA abnormal short-volume ratio weekly long-short,FAIL,NW t -5.83 net
+C43,2026-11-03 03:45,rates-flow,long 10y+30y last 4 trading days of month (index extension),PASS,NW t 3.38 (placebo-adj 4.26)
+C44,2026-11-03 03:50,rates-flow,frozen C43 rule on UK gilts,PASS,NW t 3.00 (placebo-adj 3.49)
+C45,2026-11-03 03:55,rates-flow,frozen C43 rule on Canada,PASS,NW t 4.12 (placebo-adj 4.35)
+C46a,2026-11-03 04:15,rates-flow,frozen month-end rule on Japan JGBs,FAIL,NW t -0.35
+C46b,2026-11-03 04:15,rates-flow,frozen month-end rule on German Bunds,FAIL,NW t 1.34 (placebo-adj 1.78)
+C47a,2026-11-03 04:30,equity-options-flow,long market in monthly OPEX week (dealer hedging),FAIL,NW t -1.66
+C47b,2026-11-03 04:30,equity-options-flow,short week after OPEX,FAIL,NW t -0.26
+C48,2026-11-03 03:28,rates-flow,frozen month-end rule on TIPS,PASS,NW t 3.16
+C49,2026-11-03 03:28,fx-flow,month-end equity-hedge rebalancing (fade USD after US equity rally),FAIL,NW t 1.83
+C50,2026-11-03 03:36,crypto-segmentation,trade Binance BTC/ETH in direction of abnormal Coinbase premium (24h),FAIL,NW t 1.09
+C51,2026-11-03 03:46,rates-supply,post-auction direction from dealer takedown share (3d),FAIL,NW t 0.92
+C52,2026-11-03 03:52,rates-flow,month-end extension in IG corporates 15y+ (placebo-adj),FAIL,NW t -0.42
+C53,2026-11-03 03:59,equity-event,long market on FOMC statement day (pre-FOMC drift),FAIL,t 0.63
+C54,2026-11-03 03:38,rates-flow,frozen month-end rule on Australia 10y,PASS,NW t 2.38 (placebo-adj 2.71)
+C55,2026-11-03 03:52,rates-flow,short long end first 3 days of month (reversal of month-end rally),FAIL,NW t 0.71
+C56,2026-11-03 03:44,crypto-calendar,fade BTC weekend moves >=3% into Monday CME session,FAIL,t -0.45
+C57,2026-11-03 03:47,model-belief,Markowitz with bond/equity drift by calendar state estimated US 1990-2008,FAIL,NW t 0.84
+C58-B1,2026-11-03 03:49,model-belief,Markowitz with bond drift belief sized from UK gilts (ME +5.5bp/d; PRE -2.4bp/d),PASS,NW t 4.07
+C58-B3,2026-11-03 03:52,model-belief,BS digital with month-end equity drift belief on Kalshi S&P brackets,FAIL,t 0.07
+C58-B4,2026-11-03 03:56,model-belief,BS higher vol belief on FOMC days (tail brackets underpriced),FAIL,t 0.14
+C59,2026-11-03 03:57,model-belief,bond calendar drift belief vs Kalshi 10y yield ladders (final),FAIL,t 0.21
+C59-interim,2026-11-03 03:57,model-belief,bond calendar drift belief vs Kalshi 10y yield ladders (KXTNOTED),INFO,t 1.98 (PRE 2.16)
+C60,2026-11-03 04:33,model-belief,BS vol belief: lower weekend vol -> stronger longshot/favourite bias in Kalshi BTC/ETH daily,FAIL,t 3.67
+C60b,2026-11-03 04:44,model-belief,frozen C60 weekend-vol belief on Kalshi DOGE daily,FAIL,t 2.68
+C60c,2026-11-03 04:48,model-belief,weekend-vol belief on Kalshi crypto range markets (modal bucket underpriced on weekends),FAIL,t 3.72
+C60d,2026-11-03 04:20,model-belief,weekend-vol mechanism: Kalshi crypto mispricing on weekday US market holidays,INCONCLUSIVE,t 1.44
+C61,2026-11-03 04:27,implementation,bond calendar rules on TLT/IEF closes vs CMT,PASS,corr 0.98
+C62,2026-11-03 05:02,equity-forced-flow,fade big-move days close->next open (leveraged ETF rebalancing),FAIL,t -1.24
+C63,2026-11-03 05:05,equity-calendar,pre-holiday effect post-publication,FAIL,t 1.18
+C64,2026-11-03 05:13,rates-flow,frozen month-end rule on corporate bond ETFs (VCLT/IGLB/LQD),FAIL,t 0.13
+C65,2026-11-03 05:22,model-belief,Markowitz with inflation-regime covariance (breakeven proxy; 2003-13 estimate),FAIL,t -0.44
+C65b,2026-11-03 08:47,model-belief,Markowitz with CPI-regime covariance (>3% YoY; est. 1962-1999),PASS,NW t 3.84
+C66,2026-11-03 08:52,live-paper,weekend paper maker on Kalshi crypto (C60 belief),INCONCLUSIVE,
+C67,2026-11-03 15:03,auction concession,JGB long-end auction concession (frozen C34 rule; 1031 auction weeks),PASS,NW t=3.63 (halves +0.071/+0.143; 30y t3.66; 20y t2.51; 10y t0.95; fake-date placebos all negative)
+C68,2026-11-03 15:19,auction concession,JGB concession larger when offering above trailing median (20y+30y),FAIL,bootstrap p=0.81
+C69,2026-11-03 15:24,auction concession,JGB 20/30y auctions cheapen US 30y (outside US auction windows),FAIL,NW t=-1.95 (both halves negative; placebos also negative)
+C70,2026-11-03 15:33,auction concession,prior-auction heavy dealer takedown -> bigger US concession (10/20/30y),FAIL,bootstrap p=0.64 (halves flip sign)
+C70b,2026-11-03 15:33,auction concession,Germany Bund auction concession (fourth market for C67),FAIL,
+C71,2026-11-03 15:45,prediction-market longshot,Kalshi daily high-temp longshot (buy NO taker on 3-15c; 7 cities incl. legacy HIGH* tickers),FAIL,t=-11.18 (0/11 series positive; maker -$0.030 t-6.96)
+C72,2026-11-03 15:52,belief-GBM variance drag,short both legs of 25 leveraged ETF pairs monthly (L^2 sigma^2 drag),FAIL,NW t=-0.55 (3/25 pairs positive)
+C73,2026-11-03 16:03,event supply,IPO lockup expiry short (L-5..L+2 vs SPY; IPO proxy from Polygon first-listing),INCONCLUSIVE,t=-0.33
+C73b,2026-11-03 16:08,event supply,IPO lockup expiry short with EDGAR 424B4 IPO list (same rule as C73),FAIL,t=-1.42 (half1 -5.26% half2 +0.08%; 49% underperform SPY)
+C74,2026-11-03 16:14,belief-GBM split drift,overnight-only holding of top-100 dollar-volume names (MOC buy / MOO sell; 4bp RT),FAIL,NW t=0.69
+C75,2026-11-03 15:55,prediction-market longshot,Polymarket daily-temperature longshot (buy NO on 3-15c; 1c half-spread),FAIL,t=0.10 (2c spread t -2.24; longshots win 6.4% vs 7.6c price)
+C75b,2026-11-03 18:57,prediction-market longshot,Kalshi daily-high 15-30c brackets overpriced (from C75 calibration; buy NO taker),FAIL,t=-11.77
+C76,2026-11-03 20:53,bond calendar implementation,bond calendar as DV01-neutral curve spreads (auction vs 10y/5y; month-end 30y vs 5y),FAIL,NW t=-2.09 (A1 +0.044 t0.91; A2 +0.033 t1.16; M -0.248 t-3.01)
+C77,2026-11-03 22:16,belief-GBM drift (VWAP),close-vs-VWAP next-day reversal (top 500; MOC entry on the same close),INFO,NW t=2.74
+C77b,2026-11-03 22:27,belief-GBM drift (VWAP),15:45 price vs 09:30-15:45 VWAP then MOC (tradeable form of C77),FAIL,t=0.40 (gross +0.259% t1.77; break-even 6.5bp/side/leg)
+C77c,2026-11-04 00:35,belief-GBM drift (VWAP),15:55 price vs VWAP; trade at 15:57 continuous market; exit 15:57 next day (bar t>2.4),FAIL,t=0.78 (gross +0.312% t2.18; break-even 7.8bp)
+C78-1,2026-11-04 01:10,bond portfolio,Baa duration-hedged excess return (credit premium),PASS,NW t=2.05
+C78-2,2026-11-04 01:10,bond portfolio,low-risk anomaly: Aaa hedged levered to Baa vol (club financing),FAIL,NW t=-3.13
+C78-3,2026-11-04 01:10,bond portfolio,bond-calendar-timed Treasury hedge on hedged Baa (x1.25 auctions / x0.75 month-end),INFO,t=3.93
+C78-4,2026-11-04 01:10,bond portfolio,spread-value timing of hedged Baa (above trailing 10y median),FAIL,bootstrap p=0.147
+C78-5,2026-11-04 01:10,bond portfolio,leverage 1-4x on hedged Baa + calendar hedge; club financing; margin sim,FAIL,
+C78-6,2026-11-04 01:10,bond portfolio,ETF form: LQD/VCIT/VCSH/VCLT/HYG hedged with IEF/TLT/SHY,INFO,
+C79-1,2026-11-04 01:12,bond portfolio,fallen-angel premium: hedged ANGL minus hedged HYG,FAIL,weekly NW t=1.10 (halves +2.70% / -0.48%)
+C79-2,2026-11-04 01:12,bond portfolio,short credit (VCSH hedged) levered to VCLT-hedged vol vs VCLT hedged (club financing),FAIL,t=-2.26
+C79-3,2026-11-04 01:12,bond portfolio,investable hedged IG (VCIT/LQD on IEF) with calendar-timed hedge,INFO,Sharpe 0.43->0.60 / 0.31->0.45
+C80,2026-11-04 01:25,credit flow calendar,HY turn-of-month coupon reinvestment (hedged HYG first 3 days vs placebo),FAIL,NW t=1.29 (bar 2.4)
+C81,2026-11-04 01:25,credit flow calendar,muni summer reinvestment (hedged MUB Jun-Aug vs other months),FAIL,bootstrap p=0.62 (4/11 summers)
+C82,2026-11-04 01:30,bond calendar extension,Treasury refunding coupon-date reinvestment (long 10y+30y 3 days into Feb/May/Aug/Nov 15th; placebo-adj),FAIL,NW t=1.25 (disc +0.155% t1.59)
+C83,2026-11-04 02:00,bond calendar implementation,bond calendar in TLT/IEF ETF form (dividend-adjusted) 2016-2026,FAIL,weekly t=1.85 corrected (1.39 frozen)
+C84,2026-11-04 02:20,bond calendar implementation,auction leg in on-the-run Treasury ETFs (UTEN/UTWY/UTHY; tenor-matched),FAIL,t=0.33
+C85,2026-11-04 02:15,bond calendar implementation,month-end leg in other Treasury ETFs (avg VGLT/TLH/GOVT/TIP; C43 rule),PASS,NW t=2.31 (halves t2.00/t1.46; placebo-adj t3.18)
+C86,2026-11-04 03:15,bond calendar implementation,month-end leg in unseen corporate ETFs (avg SPLB/IGLB/SPIB/VCIT),PASS,NW t=2.51 (halves t3.61/t0.71; placebo t2.97)
+C87,2026-11-04 03:15,bond calendar mechanism,non-quarter month-ends beat quarter-ends (window dressing offsets index extension),FAIL,Welch t=1.93 (bar 2.24)
+C88,2026-11-04 12:00,combination / portable alpha,100% equity plus 50% month-end 10y Treasury overlay (last 4 trading days) beats equity alone,PASS,NW t=4.03
+C89,2026-11-04 13:05,prediction-mkt / weekend gap,Kalshi weekend S&P prices predict the Monday gap (A) and the Monday open-to-close move (B),FAIL,B holdout t=0.14 (discovery t=0.64)
+C91,2026-11-05 17:25,bond calendar implementation,month-end long in actual TU/FV/TY/US futures (FND >= 10 days roll rule),PASS,TY t=3.50 US t=2.69 (2002-2021); placebo |t|<1.3
+C92,2026-11-05 17:35,futures roll flow,short front/next calendar spread from FND-8 to FND-2 (roll pressure),FAIL,t=-0.41
+C93,2026-11-05 17:35,bond calendar implementation,auction leg short in actual TY/US futures (A-6 to A-1),FAIL,t=-0.22 / 0.11 (2002-21)
+C94,2026-11-05 17:35,credit month-end,LQD/HYG long last 4 sessions on total-return series; TY-hedged,PASS,HYG t=2.91; LQD t=0.92
+C95,2026-11-05 17:50,equity calendar,stocks earn more in the last 4 sessions of the month than on normal days,PASS,t=2.43 (1926-2006)
+C95b,2026-11-05 18:00,equity calendar,shift equity to 150% in the last 4 sessions and 89% otherwise (same 100% average),FAIL,NW t=1.90 (bar 2.0)
+C96,2026-11-05 18:15,bond calendar construction,equal-risk five-country month-end overlay (US/UK/CA/AU/TIPS) beats US alone,FAIL,combined t=1.93
+C97,2026-11-05 18:15,overlay sizing,choose overlay size k in {0.5 0.75 1.0} by Sharpe with drawdown limit,PASS,2015-2026 k=1.0 Sharpe 0.77->0.90 DD -23.1% vs -24.9%
+C98,2026-11-05 18:15,regime switch,drop the bond overlay when CPI YoY (2-month lag) >= 3%,FAIL,overlay hi-inflation +0.016% vs lo +0.046%
+C99,2026-11-05 18:15,auction concession abroad,UK gilt and JGB pre-auction short since 2022,INFO,UK REJECTED / JGB PASS
+C100,2026-11-05 18:15,forecast forward test,VIX-augmented log-HAR beats baseline on next-day SPY variance (QLIKE),INCONCLUSIVE,decision at 250 scored days
+C101,2026-11-06 21:10,data-infra,Step 0 intraday inventory + sealed holdout caches (2026-08-01..10-31),INFO,n/a
+C102,2026-11-06 21:30,intraday-macro-0830,08:30 release move (NFP/CPI/PPI/RS/claims) continues or reverses to 09:30-10:30; TLT move predicts SPY,FAIL,t 1.03; 0/300 BH survivors
+C103,2026-11-06 21:25,equity-event,FOMC 14:00 bar move continuation/reversal 15-105m own+cross-asset (SPY QQQ TLT IEF) + press-conf reversal,INCONCLUSIVE,t 2.01 (BH 0/28)
+C104,2026-11-06 21:25,intraday auction,10y/30y auction-day intraday concession/post-result/relief/quality/cross-asset at 15m,FAIL,t 1.90 gross; BH 0/36 positive
+C105,2026-11-06 21:25,intraday-close-flows,15:00-15:45 (and whole-day/LETF/15:50 imbalance) move predicts 15:46-15:59 in SPY/QQQ/IWM/TLT,FAIL,t -6.1 net; 0/24 BH positive
+C106,2026-11-06 21:25,15m lead-lag,"broad leader 15m bar predicts niche follower next-bar (sectors, IWM, IEF/SHY, COIN/MSTR, SLV, HYG/LQD, 200 illiquid vs 200 liquid stocks); raw and residual",FAIL,0/224 net>0; resid gross = shuffled-leader placebo
+C107,2026-11-06 21:24,crypto-microstructure,payers' direction in the hour after funding settlement for extreme-rate coins (Q5 |r8|>0.058%),FAIL,holdout t 1.01 / 0.54 net (gross t 2.77 / 5.09); 14/240 BH survivors in search
+C108,2026-11-06 21:22,intraday-ORB,ORB SPY/QQQ: U-shaped intraday vol stops vs constant vol stops (and vs zero),FAIL,t -1.05; 0/45 BH
+C109,2026-11-06 21:25,crypto-equity-link,"24/7 BTC vs session-bound ETFs: pre-market gap fair value, intraday BTC residual catch-up, overnight BTC -> QQQ/IWM/TQQQ, funding state, SPY -> BTC",FAIL,0/63 BH positive; best gross t 1.28
+C110,2026-11-06 21:23,belief-GBM OU spread,15m spread residual is OU within day (hl<8 filter) vs ABM null on 22 ETF pairs,FAIL,t -13.15; 0/102 net>0
+C111-R1,2026-11-07,cross-market probability scan,"every source event (|z|>1 move in 816 stocks, 110 IV/VRP/skew, VIX term, 28 FRED, 55 French) shifts next-day P(direction / residual direction / >1 implied-sigma",FAIL,0 survivors D/R; Mb 1 disc 0 val
+C111-R2,2026-11-07,crypto-equity daily link,BTC/ETH day and overnight (16:00->09:00 ET) moves shift next-day P for 816 stocks; equity/vol/rates states shift BTC/ETH 17:00->17:00,FAIL,0 discovery survivors (n>=100 and n>=60 runs)
+C111-R3,2026-11-07,CFTC positioning -> stocks,weekly change in spec/commercial net positioning (79 futures markets) shifts next-week P for 816 stocks,FAIL,0 discovery survivors
+C111-R4,2026-11-07,international rates -> US,same-day JGB (known before US open) and prior-day gilt curve moves shift US next-session P,FAIL,0 discovery survivors
+C111-R5,2026-11-07,cross-market probability aggregation,"ridge model combining all 1,234 sources into one probability per target (D, R, Mb) vs SPX-only benchmark",FAIL,holdout t 0.41; full-bench t 0.39 (val 2.19)
+C112-A1,2026-11-07,crypto cross-coin probability,daily |z|>1 return/funding/volume events in 265 Binance perps shift next-day P(direction / residual vs BTC / >1 sigma move) of every other perp,FAIL,0 validation survivors
+C112-A2,2026-11-07,crypto broad->niche hourly,1h move of top-20 perps shifts next-hour P(direction / residual vs BTC) of 265 perps,FAIL,0 net positive at 24-42bp RT
+C112-B1,2026-11-07,Kalshi crypto vs GBM digital,"Binance-perp GBM digital N(d2) vs Kalshi KXBTCD/KXETHD/KXDOGED mid; taker when |model-quote|>10c, 2-6h before close, next-hour fill",INFO,holdout t 1.33 (val 3.29); DOGE t 2.30
+C112-B2,2026-11-07,Kalshi vs Polymarket weather,same city/date/bracket: venue disagreement >5c predicts each venue's resolution; buy cheaper venue,FAIL,t <= 1.41
+C113,2026-11-07,Kalshi crypto vs GBM (replication),frozen C112-B1 rule on unseen KXSHIBAD 2024-11..2026-09 and KXDOGED 2024-11..12,FAIL,t 0.32 / -0.76
+C114,2026-11-07,Kalshi crypto ranges vs GBM,GBM range probability vs KXBTC/KXETH/KXDOGE buckets; taker when |model-quote|>10c; next-hour fill,INFO,holdout t 1.65 / 2.26 (val 2.24 / 1.81)
+C115,2026-11-07,Kalshi S&P vs realized-vol GBM,SPY 1-min realized-vol GBM vs KXINX 16:00 brackets,FAIL,t -2.5 to -4.7
+C116,2026-11-07,Kalshi vs Polymarket sports,same game-winner: venue gap and 5-min lead-lag,FAIL,n/a
+C117,2026-11-07,Kalshi crypto ranges vs GBM (replication),YES-only GBM rule (model-ask>10c) on unseen KXSHIBA ranges + KXDOGE ranges 2024; both-sides C114 rule secondary,INFO,t 1.54 / 2.11
+C118,2026-11-07,memecoin cross-coin daily,BTC/ETH/top-30 meme daily moves shift next-day P(up/pump/crash) of 369 memes,FAIL,0 survivors
+C119,2026-11-07,new DEX tokens hourly,"BTC/ETH/SOL/top-10 token hourly moves shift next-hour P of 1,176 new tokens",FAIL,n/a
+C120,2026-11-07,Kalshi crypto vs GBM: stress + exits,"stress tests (fees, slippage, delay, vol model, window, band, bootstrap, monthly, capacity) and SL/TP grid on the Kalshi-vs-GBM rule",INFO,DOGE t 2.67 (boot P<=0 0.006); CLEAN t -1.11
+C120-DOGE-OCT,2026-11-07,Kalshi DOGE vs GBM: clean October,frozen hold-to-settle rule on KXDOGED+KXDOGE closes 2026-10-01..11-01 with freshly downloaded Binance DOGEUSDT 1h,INCONCLUSIVE,t 2.52 on 3 day-clusters (not meaningful)
+C120-FWD,2026-11-07,live-paper,"Kalshi DOGE (KXDOGED+KXDOGE) vs GBM fair value, frozen C120 rule, forward paper scoring (log only)",INFO,decision at 150 settled paper trades (net t >= 2)
+C122,2026-11-07,rates -> sector,UK 30y gilt selloff (z>1) day t -> US regional bank basket residual vs SPX open-close t+1,FAIL,t +0.40
+C123,2026-11-07,crypto-microstructure,C107 POST1 extreme-funding trade with maker entry (trade-through fills) + taker exit,FAIL,t 3.81 / 0.77
+C124,2026-11-07,prediction-market maker,"Kalshi crypto ladders: rest YES bid at GBM pm-e / offer at pm+e, hourly re-quote 2-12h before close, through-fill from trade prints, hold to settlement",FAIL,t -2.07 / -2.27 / -1.29
+C125,2026-11-08,options (cross-market),"20 families / 105,765 modeled options variants (dip calls, VIX term, skew, VRP, earnings, IV rel value, crypto/rates/credit/CFTC/Kalshi links, stochastic model",INFO,see summary
+C125-F01,2026-11-08,options,SPX dip -> calls/short puts,FAIL,
+C125-F07,2026-11-08,options (IV rel value),short strangles on names rich vs sector peers,PASS,cost2 t 3.9 lag1 t 3.1
+C125-F13,2026-11-08,options (stochastic),GBM/MJD/FHS/GARCH physical prob vs smile implied prob -> spreads/flies,FAIL,lag1 t ~0
+C125-F20,2026-11-08,options (basic),put-write / covered calls / collars / TA rules,PASS,hold t 3.8-14.6
+C125-FWD,2026-11-08,live-paper,C125 strong survivors on real Alpaca option quotes: A SPY 10d put-write MA200 TP50; B rich-IV-vs-sector short 25d strangles (log only),INFO,"A decides at 40 settled, B at 100 (net t >= 2, bid/ask fills)"
+C126,2026-11-08,portfolio,"$1M imaginary book of all paper strategies (PA 300k, bond fund 200k, BILI 100k, options A 150k, options B 100k, perp 50k, futures+Kalshi 100k), past year",INFO,
+C126b,2026-11-08,portfolio,"Variant of C126: only portable alpha, BILI parity, options A and B, $250k each (linear rescale of C126 daily P&L)",INFO,
+C127,2026-11-08,portfolio,C126 $1M portfolio (same 7 sleeves/sizing) started 2022-01-03; secondary C126b 4x$250k mix,INFO,
+C127b,2026-11-08,portfolio,"C126b four-sleeve mix ($250k each) at 2x leverage, financing T-bill+1% (stress 6.25%)",INFO,
+C128,2026-11-08,prediction-mkt (cross-market),"5 families / 50,620 Kalshi+Polymarket variants (crypto ladders, S&P brackets, 10y ladders, weather, events/sports): model gaps, cross-market, no-arb, flow, basi",INFO,holdout raw t >= 2 under fee x2 and +1h
+C129,2026-11-09,,first futures-oriented research checkpoint,NO SINGLE VERDICT,"| SPY long after prior decline >=1%, 10:00-15:45 ET | +36.84 bp; 28 trades; BH q 0.352 | +12.15 bp; 24 trades; monthly t"
+C131,2026-11-09,,actual-contract futures research checkpoint,NO SINGLE VERDICT,"The best-looking validation-only row was C131_026: NQ long after a prior-session decline of at least 1%, $500 stop, 10:0"
+C132,2026-11-09,,stochastic-model futures batch,FAIL,"The lowest-q descriptive row was C132_f05_1570: RTY, trend/volatility proxy, 10:00 ET entry, 60-minute maximum hold, nom"
+C133,2026-11-09,,C133 frozen account replay report,NO SINGLE VERDICT,
+C134,2026-11-09,,micro sizing and the edge hurdle for Topstep 50K payouts,NO SINGLE VERDICT,
+C135,2026-11-09,,five high-frequency mechanism families vs the C134 prop hurdle,NO SINGLE VERDICT,
+C136,2026-11-09,,prop-built strategies from a controlled-diffusion model of the Topstep 50K,NO SINGLE VERDICT,
+C137,2026-11-09,,overnight Globex session drift under Topstep 50K rules,NO SINGLE VERDICT,
+C138,2026-11-09,,implied-volatility regimes as filters for intraday Topstep trades,NO SINGLE VERDICT,
+C139,2026-11-09,,Kalshi S&P daily-close ladder as an ES/NQ intraday signal,NO SINGLE VERDICT,
+C140,2026-11-09,,single preregistered test of the Kalshi noon fade,FAIL,
+C141,2026-11-09,,stacked session-long sleeves under Topstep 50K rules (10 haiku agents),NO SINGLE VERDICT,
+C142,2026-11-09,,"21,000 stochastic / futures-specific variants under Topstep rules",NO SINGLE VERDICT,
+C143,2026-11-09,,intraday VWAP / liquidity-level / Bollinger rules under Topstep rules,NO SINGLE VERDICT,
+C144,2026-11-10,,"news signals (earnings-surprise breadth, news sentiment, policy uncertainty)",NO SINGLE VERDICT,
+C145,2026-11-10,,"pooled intraday predictability model (5-minute grid), ES/NQ/RTY",NO SINGLE VERDICT,
+C146,2026-11-10,,"""combine the best ones"": discovery-top stack, validated once",FAIL,"Stack (sum of R per day, 736 sessions): mean -0.069R/day, t -2.16; -0.095 at doubled"
+C147,2026-11-10,,"the validated bond calendar effects, measured in ZN/ZB futures sessions",NO SINGLE VERDICT,
+C148,2026-11-10,,stock-bond rebalancing pressure (threshold and calendar signals),NO SINGLE VERDICT,
+C149,2026-11-10,,"one-shot replication of the rebalancing-pressure effect, 2020–Oct 2026",FAIL,
+C150,2026-11-10,,validated multi-day edges under prop structures that allow multi-day holds,NO SINGLE VERDICT,
+C151,2026-11-10,,"short-horizon model on a 1-minute grid (NQ primary), final-period test",NO SINGLE VERDICT,
+C152,2026-11-10,,"passive (limit) entry for the short-horizon signal, trade-through fills",FAIL,
+C153,2026-11-10,,overnight NQ long (one-shot 2020–26) and Topstep economics of the small real edges,FAIL,
+C154,2026-11-10,,"daily combined model (all daily state variables in one ridge), walk-forward",NO SINGLE VERDICT,
+C155,2026-11-10,,"overnight pooled predictability model (Globex 18:00–09:25 ET), NQ and ES",NO SINGLE VERDICT,
+C156,2026-11-10,,options timing with futures-derived signals (futures -> options),FAIL,
+C157,2026-11-10,,tests around the rich-IV short strangle (C125 F07_02095),NO SINGLE VERDICT,| Raw peer ratio (not demeaned) | +195 | +169 (t 0.6) | -157 |
+C161,2026-11-10,,"new futures markets, one-session trades under Topstep 50K",NO SINGLE VERDICT,"416 trades, t 1.15)."
+C162,2026-11-10,,rich-IV strangle repriced with the real IV term structure,NO SINGLE VERDICT,
+C163,2026-11-10,,intraday drift after economic-release surprises (Topstep 50K),NO SINGLE VERDICT,"| FADE | −0.16 | +0.07 | RTY tier1 30 min: +0.37R net, t 2.96, but only 16 trades (gate needs 40) |"
+C164,2026-11-10,,selling the earnings implied move when it is rich vs history,NO SINGLE VERDICT,
+C165,2026-11-10,,do exit rules create an edge?,NO SINGLE VERDICT,
+C166,2026-11-10,,"intraday overreaction fade (VWAP deviation), refined one variable at a time",NO SINGLE VERDICT,"Discovery 2015–19: best net t 0.55 (NQ A0.25 th1.5 EXCL BE3, +0.033R). Zero-cost means average about 0 for every root an"
+C167,2026-11-10,,refinements to the rich-IV strangle (diagnostic; all periods previously opened),NO SINGLE VERDICT,
+C168,2026-11-10,,Bloomberg-survey model vs Kalshi US economic-release brackets,NO SINGLE VERDICT,
+C169,2026-11-10,,do edges persist for months? (walk-forward rule selection) + 1-minute signal library,NO SINGLE VERDICT,
+C170,2026-11-10,,"15-minute reversal by regime (VIX, Fed cycle, curve), interleaved-year split",NO SINGLE VERDICT,
+C171,2026-11-10,,"high-volatility and rate-cut reversal rules, tested once on even years",FAIL,
+C172,2026-11-10,,"1–5 minute reversal with limit-order (maker) entry, for a Topstep account",NO SINGLE VERDICT,
+C173,2026-11-10,,"15 linked-data futures strategies for Topstep (two-agent debate, judge picks 15)",NO SINGLE VERDICT,
+C174,2026-11-10,,frequent intraday trading (2–9 trades a day) with linked cross-asset context,NO SINGLE VERDICT,
+C175,2026-11-10,,"classic indicators intraday (EMA cross, RSI, MACD, Bollinger) with filters, stops and take-profits",NO SINGLE VERDICT,"Best cells (all trend-following when VIX ≥ 20): RTY EMA 20/50 follow, 5-min, +0.40R (t 2.24, 54 trades); NQ Bollinger"
+C176,2026-11-10,,"optimize in discovery, then test (C175 indicator grid)",NO SINGLE VERDICT,
+C177,2026-11-10,,Topstep 50K simulation of the RTY morning EMA 20/50 trend rule,NO SINGLE VERDICT,
+C178,2026-11-10,,Kalshi-vs-survey gap → ZN through the release (C173 judge test #1),NO SINGLE VERDICT,"51 ZN trades: −0.008R per trade (t −0.06), costs x2 −0.11R, win 43%. By release: claims +0.005 (25), core CPI +0.43 (12)"
+C179,2026-11-11,,Kalshi temperature ladders → natural gas (C173 judge test #8),FAIL,
+C180,2026-11-11,,Topstep 50K Monte Carlo of the C179 Kalshi-weather natural-gas signal,NO SINGLE VERDICT,
+C181,2026-11-11,,tweaks to the Kalshi-weather NG signal (diagnostic; C179 data already seen),NO SINGLE VERDICT,
+C182,2026-11-11,,NOAA-normals baseline (A) and forecast change (B) for the Kalshi-weather NG signal,NO SINGLE VERDICT,
+C183,2026-11-11,,Weather → natural gas: minute replay and prop-account economics,NO SINGLE VERDICT,"C179 reproduces exactly: 132 trades, +0.05453R, t=0.866 for its original bracket; unstopped gross +0.14626 ATR, t=2.480."
+C184,2026-11-11,,forecast cloud cover / solar radiation in solar-heavy regions → natural gas,FAIL,
+C185,2026-11-11,,Payout-first optimization of the weather/NG strategy,NO SINGLE VERDICT,
+C186,2026-11-11,,"held-out test of ""fade the forecast"" (predicted power burn → short gas), 2019–2023",FAIL,
+C187,2026-11-11,,Kalshi natural gas daily brackets vs futures-implied odds (discovery; test not run),NO SINGLE VERDICT,"Futures lean (descriptive): Kalshi-implied median vs open, ±0.25σ → long/short MNG open→settle, 2.5-ATR stop: 34 trades "
+C188,2026-11-11,,Kalshi daily WTI brackets vs crude futures (discovery; test not run),NO SINGLE VERDICT,
+C189,2026-11-11,,"Kalshi daily gold / silver / copper / natural gas, pooled, vs futures (discovery; test not run)",NO SINGLE VERDICT,
+C190,2026-11-11,,"20 ideas from the two-agent debate (2 haiku proposers, haiku judge), preregistered and tested",NO SINGLE VERDICT,
+C191,2026-11-11,,Natural gas: separate challenge-stage and payout-stage structure,NO SINGLE VERDICT,
+C192,2026-11-11,,Combining the ideas that held up into one prop-firm portfolio,FAIL,
+C193,2026-11-11,,Improving weather → natural gas with linked variables,NO SINGLE VERDICT,
+C194,2026-11-11,,VIX (VXN) volatility-targeted sizing for the challenge and funded stages,FAIL,
+C195,2026-11-11,,Previous findings as filters on each other,FAIL,"Streams (per micro after costs, discovery mean / t): NQ 15-min reversal −$2.53 (t −5.8, 3,131 trades); ZN month-end 09:3"
+C196,2026-11-11,,C195 filters and C194 VIX sizing rerun with recent discovery (2022–24 → test 2025–Oct 2026),FAIL,
+C197,2026-11-11,,"Rolling quarterly re-pick (""recent winners keep working"")",FAIL,out of sample was RTY morning EMA in the month-end window (+$20.5 on 16 trades / +$19.2 on 59) — the same cell that scor
+C198,2026-11-11,,3- and 6-month look-back re-pick (C195 cells + C190 ideas J1–J13),FAIL,
+C199,2026-11-11,,Topstep simulation of the C198 look-back re-pick variants (descriptive),NO SINGLE VERDICT,
+C200,2026-11-11,,"Hindsight winners on Topstep (IN-SAMPLE, descriptive)",NO SINGLE VERDICT,
+C201,2026-11-11,,"Rolling PCA daily model: trade every day, refit monthly on recent data",NO SINGLE VERDICT,
+C202,2026-11-11,,C201 PCA model with 3- and 6-month windows,NO SINGLE VERDICT,
+C203,2026-11-11,,One-time test of the 3-month-window NQ PCA family (from C202),FAIL,
+C204,2026-11-11,,Prop firm structures compared (zero-edge day-trade stream),NO SINGLE VERDICT,
+C205,2026-11-11,,"Edges that held up, in prop-usable form",FAIL,
+C206,2026-11-11,,"Attacking costs on the 5-minute reversal (minis, limit entries)",FAIL,
+C207,2026-11-11,,Our best strategies under FTMO 2-Step rules (descriptive),NO SINGLE VERDICT,
+C208,2026-11-11,,"Last two months, Monte Carlo, and size/filter optimization (rebalancing + RTY trend on FTMO 2-Step 100K)",NO SINGLE VERDICT,
+C209,2026-11-11,,"Optimizing for FTMO's structure, chosen on recent data only (walk-forward)",FAIL,
+C211,2026-11-11,,Rebalancing tests rerun with the cost bug fixed,FAIL,
+C213,2026-11-11,,"Kalshi inefficiency scanner, v1 (public data, no trading)",NO SINGLE VERDICT,
+C214,2026-11-11,,"do Kalshi ladders lag real-time feeds? (scanner v2, Lesniak-style test)",NO SINGLE VERDICT,"| feed, edge >= 5pt | 16 | 4 | +0.18 (t 0.97) | crypto 7 trades all lost (ETH -0.16, BTC -0.30) |"
+C215,2026-11-11,,Longshot bias in settled Kalshi markets,FAIL,"| Fade longshots (buy NO when YES bid ≤ 10¢) | −1.15¢/contract, t −4.24 (n 6,100) | +0.64¢, t 3.34 (n 12,103) |"
+C216,2026-11-11,,"""Touch by period end"" vs end-of-period ladders (one snapshot, 2026-11-11 23:21 UTC)",NO SINGLE VERDICT,
+C217,2026-11-11,,Late-day temperature highs vs Kalshi daily-high ladders,FAIL,"| 3 PM local | −5.4¢/contract, t −9.9 (3,932 trades) | −2.1¢, t −3.1 (2,950) |"
+C218,2026-11-11,,Lesniak-style timing on stored Kalshi crypto ladders,FAIL,"| 10 points (primary) | −1.9¢/contract, t −0.76 (418 trades) | −0.35¢, t −0.14 (331) |"
+C219,2026-11-15,,"stale quotes on Kalshi crypto ""above"" ladders (minute-scale taker test) - FAIL",FAIL,
+C222,2026-11-11,,"range brackets vs ""above"" ladders (C214 data)",NO SINGLE VERDICT,
+C224,2026-11-14,,"Kalshi vs Polymarket noon-ET crypto ""above"" contracts (Nov 12-14, 2026) - FAIL",FAIL,
+C225,2026-11-12,,"Kalshi hourly crypto ladders, 3 months of minute history (BTC/ETH/SOL, 2026-08-12..11-11)",FAIL,
+C226,2026-11-12,,SOL paper maker: in-sample replay (Oct 1 - Nov 11 2026) — the maker lead does not survive real fills,NO SINGLE VERDICT,"(-2.6c no fee); mean -$9.44 per event, day-clustered t -9.8. Every week negative (-$552 .. -$1,937)."
+C227,2026-11-12,,Kalshi daily high-temperature markets: FAIL (both hypotheses),FAIL,
+C228,2026-11-17,,Kalshi hourly crypto: does the final-minute price respect the 60-second averaging? - FAIL (near miss),FAIL,"PASS needs n >= 30, mean > 0 with t >= 2 and both halves positive: t = 1.94 -> FAIL."
+C229,2026-11-12,,fundamental momentum added to the C202 short-window PCA model: FAIL on the test,FAIL,
+C230,2026-11-12,,fundamental momentum as a filter on other strategies and markets: FAIL (0 of 20 selected cells pass),FAIL,
+C231,2026-11-12,,C231 / C232 — Kalshi-wide calibration and new-listing mispricing (results),FAIL,
+C233,2026-11-12,,CME Bitcoin weekend gap fade: FAIL (preregistered stop at discovery),FAIL,
+C234,2026-11-12,,BTC weekend gap with rolling 3/6-month re-selection: FAIL (narrowly),FAIL,
+C235,2026-11-12,,fundamental-momentum filters with rolling 3/6-month re-selection: FAIL (0 of 28),FAIL,
+C236,2026-11-12,,"low-turnover premia book (bond month-end + stock/bond rebalancing, multi-day holds): FAIL",FAIL,
+C237,2026-12-13,,fading favourites in new Kalshi listings — FAILED,FAIL,
+C240,2026-11-17,,late-window trend on 15-minute BTC up/down contracts — FAIL,FAIL,
+C241,2026-11-17,,how Kalshi's daily metals ladders are priced (descriptive reverse-engineering),NO SINGLE VERDICT,
+C242,2026-11-17,,"Kalshi metals ladders ""too wide near the close"" — FAIL",FAIL,
+C244,2026-11-17,,"Polymarket hourly crypto up/down, final minutes vs Binance — passed the preregistered bar, but it is a data-timing artifact",FAIL,"Preregistered result: 1,156 trades, +9.5c per trade, t 6.17 (by date); halves +10.8c / +8.3c; all four coins positive (t"
+C245,2026-11-17,,"how Kalshi's hourly crypto ladders are priced (descriptive; C219 scan, Nov 11-14 2026)",NO SINGLE VERDICT,
+C246,2026-11-17,,reverse-engineering the volatility input of Kalshi's hourly crypto ladders (discovery Aug 12-Sep 30 2026),NO SINGLE VERDICT,
+C247,2026-11-17,,trading the SOL vol-input gap (TEST Oct 1-Nov 11 2026) — FAIL,FAIL,
+C248,2026-11-17,,"pricing-engine extraction across Kalshi commodity and rate ladders (discovery windows, descriptive)",NO SINGLE VERDICT,
+C249,2026-11-17,,trading the slow center of Kalshi gold/silver/copper/10y ladders — FAIL,FAIL,
+C250,2026-11-17,,Kalshi S&P daily-close ladder vs ES — pricing-engine check (descriptive; no trade test run),NO SINGLE VERDICT,
+C252,2026-11-17,,Polymarket daily-high temperature markets — do they price out brackets the observations have ruled out? (descriptive),NO SINGLE VERDICT,
+C254,2026-11-17,,Kalshi US gas-price markets vs a pump-price pass-through model — FAIL,FAIL,
+C255,2026-11-17,,FTMO 2-Step rules checked against the simulator (descriptive; read from ftmo.com on 2026-11-17),NO SINGLE VERDICT,
+C256,2026-11-17,,FX month-end hedge-rebalancing flow (Melvin & Prins mechanism) — FAIL,FAIL,
+C257,2026-11-17,,"Polymarket liquidity rewards — reward income vs competition (descriptive live snapshot, 2026-11-17 ~22:00 ET)",NO SINGLE VERDICT,
+C258,2026-11-17,,do Polymarket liquidity rewards beat the cost of being filled? (historical on-chain fills) — NO on the preregistered rule; mixed by market,NO SINGLE VERDICT,
+C259,2026-11-17,,Kalshi crypto one-touch markets priced as barrier options — FAIL (near miss after a look-ahead fix),FAIL,
+C260,2026-11-17,,C263: random-forest filters (preregistered claude/c260-c263-preregistration.md; harness and prereg hashed before any fit),FAIL,
+C265,2026-11-17,,"random-forest pricing of Kalshi niche contracts, rolling monthly refits, tested Aug-Nov 2026 — FAIL in every family",FAIL,
+C266,2026-11-17,,"does selecting Sharpes ""outside the random-backtest bell curve"" pick strategies that keep working? (methodology test)",NO SINGLE VERDICT,"| RAW: top 10 by Sharpe | -0.28 bp/day (t -0.63), 46% months up | -0.93 bp/day (t -1.97) |"
+C268,2026-11-18,,the FTMO 2-Step plan — which trading shape maximises cash per attempt? — NOT ADOPTED,NO SINGLE VERDICT,
+C269,2026-11-18,,Hyperliquid builder-deployed (HIP-3) perps — premium convergence and funding carry — FAIL by a hair (carry),FAIL,
+C270,2026-11-18,,Kalshi weekly jobless claims — INCONCLUSIVE (too few test events),INCONCLUSIVE,"Trades: plain 1 h before +14.4c (9 trades, 4 events, t 3.3); plain 24 h +5.4c (13 trades, t 1.4); forests -12c to +5c. N"
+C271,2026-11-18,,"Kalshi TSA screening markets (weekly KXTSAW, new daily KXTSAD) — FAIL (few trades; models slightly better calibrated than the market)",FAIL,
+C272,2026-11-18,,Kalshi Fed press-conference mention markets priced from transcript base rates — FAIL,FAIL,
+C273,2026-11-18,,Hyperliquid pre-IPO perps vs Polymarket IPO market-cap ladders (descriptive; no settlement exists yet),NO SINGLE VERDICT,
+C274,2026-11-18,,"Kalshi ""#1 on the Netflix US Top 10 TV chart"" markets — FAIL (market far better informed)",FAIL,
+C275,2026-11-18,,Kalshi weekly power-price contracts vs a partial-week pricer — FAIL,FAIL,"40 trades, mean +$0.017/contract, t 0.27 by event (gate 1.06), 2 of 4 weeks positive -> FAIL. No variant of 12 reaches t"
+C276,2026-11-18,,maker quoting in Kalshi weekly power contracts with the C275 pricer — FAIL,FAIL,"Primary (PLAIN_91, margin 5c, maker fee): 199 fills, mean −1.1c/contract, t −0.33 by event -> FAIL. Strictly-through fil"
+C277,2026-11-18,,event-vol pricer: Kalshi S&P daily-close ranges on FOMC days vs VIX1D — FAIL,FAIL,"Primary (EVENT, 5c edge, FOMC days): 21 trades, −11.4c/contract, t −2.29 by day (gate 2.72) -> FAIL (also < 30 trades). "
+C278,2026-11-18,,Kalshi CPI MoM markets vs the Cleveland Fed nowcast — FAIL,FAIL,"Primary (PLAIN24, 5c edge): 69 trades, −2.7c/contract, t −0.76 by event (gate 1.77) -> FAIL. Recent (Oct 2026 CPI, the o"
+C279,2026-11-18,,"home-value pricer (Kalshi monthly Zillow ZHVI contracts) — FROZEN, forward test pending",NO SINGLE VERDICT,
+C280,2026-11-18,,funding carry on other long-tail perp venues (out-of-venue replication of C269) — FAIL on both venues,FAIL,
+C281,2026-11-18,,stock perps after market closures: fade the closed-hours move into the reopening — primary FAIL; one variant beats the best-of-18 gate,FAIL,"Primary (enter 09:00 ET on the reopening day, exit 10:00, |W| >= 1%): 1,972 trades, −0.13%, t −0.63 (gate 1.63) -> FAIL."
+C282,2026-11-18,,premium convergence on Hyperliquid's main dex (C269 S1 replication) — FAIL (the opposite holds),FAIL,"Primary (|premium| >= 0.5%, fade, 8 h): 531 trades, −0.53%/trade, t −1.26 (gate 1.82), 1/4 recent months positive -> FAI"
+C283,2026-11-18,,weekend snap-back on futures-linked perps (FAIL),FAIL,
+C284,2026-11-18,,"cross-venue gap reversion, Lighter vs Hyperliquid stock perps (formal PASS; judged an artifact, not tradable)",FAIL,
+C285,2026-11-19,,stock-perp premium fade while the stock market is open (FAIL),FAIL,
+C286,2026-11-19,,Kalshi earnings-call mention markets: longshot bias? (FAIL — the market is calibrated),FAIL,"Primary (YES mid 0.05–0.30 six hours before the call; buy NO at the ask; taker fee): 448 trades, 115 calls, −3.4¢/contra"
+C287,2026-11-19,,"same-asset crypto ETF pairs, price-ratio reversion at the close: FAIL",FAIL,"184 trades, mean -0.035%, t -13.7 (t is large only because the P&L is almost exactly minus the cost and barely varies)."
+C288,2026-11-19,,Kalshi daily 5 PM BTC/ETH rungs priced from the Deribit smile: FAIL,FAIL,"58 trades on 23 days, +9.7c per contract, t 2.56. It fails on three counts: the trade count (needs 200), the best-of-6"
+C289,2026-11-19,,Kalshi sum-of-outcomes arbitrage scan (2026-11-19 ~20:00 ET): none found,NO SINGLE VERDICT,
+C290,2026-11-20,,"bond ETF premium/discount to NAV: FAIL. The gap closes through NAV, not the price",FAIL,"251 trades, −0.030% per trade, t −7.9; gross −0.004%, cost 0.027%. 0 of Jul-Oct 2026 positive. VWAP −0.030%. Without JNK"
+C291,2026-11-20,,"stale NAV in Vanguard Admiral bond funds (ETF signal, mutual fund trade): FAIL",FAIL,"32 trades, +0.004% per trade, t 0.19 (gate 1.27). Positive in 3 of 6 months. Fails at 2x cost (−0.010%) and under rollin"
+C292,2026-11-20,,"stale NAV in Vanguard EM / international / MBS bond index funds: PASS (prereg rule), small",PASS,"| A: VWOB alone | +0.084%, t 3.85 (33 trades) | > 0 |"
+C293,2026-11-20,,"VWOB vs EMB, ETF-only reversal to the last NAV: FAIL (screen)",FAIL,
+C294,2026-11-20,,short EM bond ETFs after strong late up-days: FAIL,FAIL,"| Context, 2016-01 to 2024-04 | −0.065% (1,135 trades, t −1.83) | > 0 |"
+C295,2026-11-20,,Kalshi CPI ladders vs the Cleveland Fed nowcast: FAIL,FAIL,"| Context (102 earlier events) | +2.8¢ (470 trades, t 1.48) | > 0 |"
+C296,2026-11-20,,stale NAV in Vanguard international stock index funds: PASS (prereg rule),PASS,| B (30-day limit): trades / mean | 34 / +0.037% (t 0.91) | ≥ 15 / > 0 |
+C297,2026-11-20,,late-day momentum from leveraged-ETF rebalancing (SPY/QQQ/IWM): FAIL,FAIL,"| Context 2016-Apr 2026 | +0.003% (4,408 trades, t 0.41) | > 0 |"
+C298,2026-11-21,,"crypto perp funded-account challenges at zero edge (FAIL, every plan)",FAIL,
+C299,2026-11-22,,"random-forest prop-firm strategies (challenge + payout), NQ/FTMO and BTC/ETH perps (CFT, HyroTrader) - FAIL",FAIL,"Primary (W6): 2,009 OOS trades 2016-01..2026-10, +0.027R (t 1.03, needed 2); beats all 20 N1 and N2 on mean R, but not o"
+C300,2026-11-22,,"cross-sectional commodity + FX premia held a week (23 CME futures, 2013-07..2026-10) - FAIL",FAIL,"Selector (trailing 3 months, 7 rules incl. RF): -8.6 bp/week net, Sharpe -0.31, t -1.12 (695 weeks); 2x costs -16.5 bp. "
+C301,2026-11-22,,"weekly cross-sectional alt-perp books (top 60 Binance USD-M, OOS 2026-03..10) - FAIL",FAIL,"Fixed: LOWVOL +95 bp/wk (Sharpe 0.92, t 0.75; max-of-8 random 95th pct 2.37); REV1W -17, MOM1W -11, MOM4W -45, ATTN_REV "
+C302,2026-11-22,,daily cross-sectional alt-perp reversal books (OOS 2026-03-02..10-30) - FAIL,FAIL,"Selector (W3): -12.1 bp/day (Sharpe -3.1, t -2.52, 243 days); W6 -10.0 bp. 2x costs -18 bp. Null A 95th pct -0.88."
+C303,2026-11-22,,"dealer-gamma (SqueezeMetrics GEX) regimes for intraday NQ/ES, FTMO 2-Step - FAIL",FAIL,"Selector (3-month): -0.124R/trade (t -3.1, 718 trades); 6-month -0.059R. Gamma-placebo p95 -0.021R; random-direction p95"
+C304,2026-11-22,,"DIX timing of the S&P 500, held ~20 days, FTMO Swing - FAIL (after a look-ahead fix)",FAIL,
+C305,2026-11-22,,"Binance positioning (OI, long/short ratios, taker flow) in the alt-perp cross-section - FAIL",FAIL,"Selector W3 Sharpe -1.70 (t -1.38, -6.1 bp/day), W6 -2.04. Null A p95 0.56; max-fixed p95 1.90; permuted-label RF -1.4.."
+C306,2026-11-22,,real-funding carry in the alt-perp cross-section (weekly) - FAIL,FAIL,"Selector W3: Sharpe -0.71 (t -0.58), -22.5 bp/wk, Aug-Oct -69 bp/wk; W6 Sharpe 1.04. Null A p95 1.61 (W3); max-of-6 fixe"
+C307,2026-11-22,,liquidation-cascade reversal on BTC/ETH perps (5-minute open interest) - FAIL,FAIL,
+C308,2026-11-22,,Coinbase premium -> BTC/ETH perp direction - FAIL (one post-hoc pattern sent to C310),FAIL,
+C309,2026-11-22,,confirmation of real-funding carry (C306 F1/F4) on 2022-2025 alt perps - FAIL,FAIL,"Null (max of 2 AR(1) books) p95 Sharpe 0.58. F1: G1, G2 fail. F4: G1 fails (t 1.34 < 2.24); G2, G3, G4 pass; G5 Hyro One"
+C310,2026-11-22,,out-of-asset confirmation of the C308 Coinbase-premium FOLLOW 24h rule on 12 alts - FAIL (pattern does not replicate),FAIL,
+C311,2026-11-22,,"daily time-series momentum / trend on BTC+ETH perps - FAIL (fixed rules positive, selector destroys them)",FAIL,"Selector W6 Sharpe -0.21 (t -0.51), last 6 months negative; W3 +0.21. Null A (Markov random signs, matched switching) se"
+C312,2026-11-22,,"calibration of the crypto prop engine (CR.simulate2, CR.PLANS) - descriptive, no market data",NO SINGLE VERDICT,
+C313,2026-11-22,,out-of-asset confirmation of C311 T7 BLEND trend on 12 alt perps - FAIL,FAIL,"BLEND (12 coins, equal risk): Sharpe 0.33, t 0.73, halves +144 / +59 bp/day-unit, 2x costs positive; by year 2022 0.51, "
+C314,2026-11-22,,"funding-settlement trades on alt perps (2021-12..2025-11) - FAIL (G4); edge decays to zero, confirmed gone in C315",FAIL,
+C315,2026-11-22,,recent-window confirmation of the C314 funding-settlement rule (2025-12-29..2026-10) - FAIL,FAIL,
+C316,2026-11-22,,"walk-forward (6/3-month) confluence stacking, NQ/ES day trades with SL/TP - FAIL",FAIL,
+C317,2026-11-22,,"frozen confluence stacks (discovery 2015-20, test 2021-26), NQ/ES/RTY - FAIL",FAIL,
+C318,2026-11-22,,"cost-neutral confluence measure + gamma confluences, frozen 2015-20 -> test 2021-26 - FAIL (NQ stack C passes 4/5)",FAIL,
+C319,2026-11-22,,pooled NQ+ES+RTY shared-weight confluence stacks - FAIL,FAIL,
+C320,2026-11-22,,"daily swing confluence stacks on US indices (close-based, SL/TP) - FAIL on G5 only (stack A)",FAIL,
+C321,2026-11-22,,frozen C320 stack A on 7 non-US indices + FTMO sizing - FAIL,FAIL,
+C322,2026-11-22,,"FTMO sizing for C320 stack A, US indices only, chosen on pre-2021 starts - FAIL (narrowly)",FAIL,
+C323,2026-11-22,,frozen C320 stack A on 9 sector SPDRs (1999-2026) - FAIL,FAIL,
+C324,2026-11-22,,daily swing confluence stacks on 14 crypto perps - FAIL,FAIL,"Prereg claude/c324-preregistration.md. Discovery 2021-23 mean R +0.21 (A) / +0.17 (C); test 2024-26: A +0.023 R (t 0.27,"
+C325,2026-11-22,,level-reaction confluences added to the pooled intraday stacks - FAIL,FAIL,
+C326,2026-11-22,,"C326 (descriptive, in-sample combination): FTMO 2-Step book = frozen C320 stack A (US indices) + C311 T7 BLEND (BTC/ETH)",NO SINGLE VERDICT,
+C327,2026-11-22,,"out-of-sample (2016-2020) test of the C326 combo book - PASS (preregistered gates), with verified FTMO costs (Amendment 1)",PASS,
+C329,2026-11-22,,adding trend legs on other FTMO CFD markets to the C327 book - FAIL (no leg qualifies),FAIL,
+C330,2026-11-22,,walk-forward optimisation of the C327 book - FAIL (optimisation does not generalise); parameter ensemble kept as the robust form,FAIL,
+C331,2026-11-22,,"C331 (descriptive): detailed FTMO 2-Step $100K simulation of the frozen C327 book, weekly starts 2016-01..2025-10",NO SINGLE VERDICT,
+C332,2026-11-22,,FTMO 2-Step Monte Carlo optimisation of the frozen C327 book (execution settings only; signals unchanged),NO SINGLE VERDICT,
+C333,2026-11-22,,"trade-rule tuning of the C327 book via FTMO Monte Carlo (dev 2021-11..2025-11, holdout = past year) - tuning overfits; final = current US rule + crypto ensemble",NO SINGLE VERDICT,
+C335,2026-11-22,,"per-asset-class daily confluence stacks (C320 method, fresh 2000-14 discovery) - FX INVALID (data defect), COMMOD FAIL, INTL FAIL",FAIL,
+C336,2026-11-22,,C336 (descriptive): same frozen C333/C334F book under FTMO 2-Step vs FundedNext Stellar 2-Step rules - FundedNext better in every window,NO SINGLE VERDICT,
+C337,2026-11-22,,"C337 (descriptive, realism check): true intraday worst point of the frozen book vs the 1.5x approximation - approximation was slightly harsh",NO SINGLE VERDICT,
+C338,2026-11-22,,the frozen C334F book on every prop-account type with readable rules - CFD >> crypto-perp >> futures,NO SINGLE VERDICT,
+C339,2026-11-22,,strategy x prop-account matrix (160 pairs) - different accounts want different strategies,NO SINGLE VERDICT,"2022-25, Sharpe 0.68, t 1.34); BTC/ETH trend was picked in C311 on 2021-26 (clean check 2016-20 in C327); 160 pairs -> s"
+C340,2026-11-23,,C332-style Monte Carlo optimisation of the crypto-perp book on each crypto-perp prop plan (exact intraday lows),NO SINGLE VERDICT,
+C341,2026-11-23,,"time-aware optimisation - net cash per trader-year (restart after failure, payouts until breach, at most 3 attempts)",NO SINGLE VERDICT,
+C342,2026-11-23,,"per-phase sizing + personal daily stop, trader-year (3 attempts), evaluated on TWO-SIDED intraday paths",NO SINGLE VERDICT,
+C343,2026-11-23,,C343 FINAL: best strategy per prop account - past-year P&L and full metrics,NO SINGLE VERDICT,
+C344,2026-11-23,,"the ""true best"" under firm-acceptable risk caps, with an honest leave-one-year-out (LOYO) estimate",NO SINGLE VERDICT,
+C345,2026-11-23,,"running multiple prop accounts (final capped C344 setups), with firm rules on multi-accounts",NO SINGLE VERDICT,
+C346,2026-11-23,,different strategies for the challenge and the funded (payout) stage,NO SINGLE VERDICT,
+C347,2026-11-23,,"pre-forward-test checks (old-era test, leverage, stress, verified firm rules)",NO SINGLE VERDICT,
+C349,2026-11-23,,C357: exogenous crypto data streams as additions to the C347/C348F prop book,PASS,
+C358,2026-11-23,,Monte Carlo sizing optimisation of the prop book with the C349 stablecoin stream,NO SINGLE VERDICT,
+C359,2026-11-23,,"C366 (2026-11-23, late): five more exogenous crypto families, a placebo, an out-of-asset check and a data-vintage check",FAIL,
+C386,2026-11-24,,"the C348F book on Vest Capital rules (descriptive what-if, NOT preregistered; 2026-11-24)",NO SINGLE VERDICT,
+C387,2026-11-24,,multi-firm prop expansion,NO SINGLE VERDICT,
+C390,2026-11-25,,"forward paper logger for the C387 v3.2 books, plus an audit of the running forward tests",NO SINGLE VERDICT,
+C391,2026-11-25,,C393: short-horizon prop book (fastest pass and first payout),PASS,
+C396,2026-11-25,,C396 (descriptive): actual-path replay of the v4 automated book from 2026-06-01 to 2026-10-30,NO SINGLE VERDICT,
+C397,2026-11-25,,"C397 (descriptive): start with $500 and scale the v4 automated book from payouts (code/c397_scale.py, result.json)",NO SINGLE VERDICT,
+C398,2026-11-25,,C399: bootstrapping the book from a small budget,NO SINGLE VERDICT,
+C401,2026-11-26,,"bootstrap from $1,000 with seed setups at the contract cap, 15-day re-buys and MFFU Builder",NO SINGLE VERDICT,
+C402,2026-11-26,,"all-in audit of the $1,000 plan",NO SINGLE VERDICT,
+C404,2026-11-26,,risk filters on the existing strategies,NO SINGLE VERDICT,
+C406,2026-11-26,,multi-market futures strategies for prop accounts,FAIL,
+C407,2026-11-26,,27-coin crypto-perp trend,FAIL,"P1, all 27 coins: Sharpe 0.46, t 1.15. Windows +0.31 / -0.61 / +0.54 / +0.56 / +0.76; 2020-21 +0.92. It does not beat th"
+C408,2026-11-26,,"Propr setup search (stage A, fold-honest) and bootstrap rerun",NO SINGLE VERDICT,
+C409,2026-11-27,,"the $1,000 plan, final call",NO SINGLE VERDICT,
+C410,2026-11-27,,HyroTrader Two-Step sizes added to the C409 run,NO SINGLE VERDICT,
+C411,2026-11-26,,stat arb on crypto perps,FAIL,
+C412,2026-11-27,,stat arb across futures markets,FAIL,
+C419,2026-11-27,,"the $1,000 plan and the automated book, final",NO SINGLE VERDICT,
+C421,2026-11-27,,predictive value of trader indicators,NO SINGLE VERDICT,
+C423,2026-11-27,,"the final $1,000 plan and book",NO SINGLE VERDICT,
+C425,2026-11-27,,whole-Mac data scan for cross-market predictive value,NO SINGLE VERDICT,"| X5 options IV | Bloomberg IV panel, 2012-26 | weak lead: SPX 90 / 110 skew vs next NQ t 2.71 (both halves positive), n"
+C426,2026-11-27,,GEX volatility scaling of US-index CFD legs,NO SINGLE VERDICT,
+C427,2026-11-27,,"inverse GEX scaling (post-hoc screen, 2026-11-27)",NO SINGLE VERDICT,
+C428,2026-11-27,,daily trend on international equity indexes,NO SINGLE VERDICT,
+C431,2026-11-27,,"""buy after 3 down closes"" confirmed on new data",PASS,
+C432,2026-11-27,,"""buy after 3 down closes"" as a futures prop-account stream",NO SINGLE VERDICT,
+C433,2026-11-27,,"the $1,000 plan with the C430 payout threshold and the C432 three-down futures types",NO SINGLE VERDICT,
+C434,2026-11-27,,"every combination of current components per account, chosen by leave-one-window-out",NO SINGLE VERDICT,
+C435,2026-11-27,,"why the book went from 50 accounts to 14, and the book with allowed copies",NO SINGLE VERDICT,
+C436,2026-11-27,,"the $1,000 bootstrap with copies allowed",NO SINGLE VERDICT,
+C437,2026-11-27,,"ways around overnight risk, and a 12-month re-pick of the futures setups on the fixed model",NO SINGLE VERDICT,
+C438,2026-11-27,,crypto-only setups at MyFundedPerps and Velotrade,NO SINGLE VERDICT,
+C440,2026-11-28,,"audit of the C437-C439 numbers, and maximizing every usable account",NO SINGLE VERDICT,
+C442,2026-11-28,,"C443: more firms from official pages, and a second audit (balance-referenced daily limits)",NO SINGLE VERDICT,
+C446,2026-11-28,,"C446: 16-agent audit, workarounds, and the corrected book",NO SINGLE VERDICT,
+C447,2026-11-28,,profit-split add-ons and scaling plans,NO SINGLE VERDICT,
+C448,2026-11-28,,per-account optimization until changes stop helping,NO SINGLE VERDICT,
+C449,2026-11-28,,final verification and book-level Monte Carlo,NO SINGLE VERDICT,
+C450,2026-11-28,,the open rules from C449 modelled,NO SINGLE VERDICT,
+C451,2026-11-28,,freeze of the final C450 book and the C450F forward logger,NO SINGLE VERDICT,
+C452,2026-12-02,,"latency / stale-quote edge on 15-minute BTC markets — FAIL (final, 2026-12-03)",FAIL,The primary test fails. The one-second bot made 515 trades in 284 windows and lost 3.3 cents per contract after fees (t 
+C454,2026-11-30,,"Kalshi liquidity-incentive (LIP) harvesting (started 2026-11-30) — FAILED 2026-12-07 (final: net -$0.38/market-day, t -1.58)",FAIL,
+C455,2026-11-30,,Kalshi Rotten Tomatoes markets vs a review-accumulation model,FAIL,"Result: FAIL. The model's trades lost 3.3¢ per contract (t −1.88, 321 trades, 51 test events). The market priced the out"
+C456,2026-11-30,,Buying Kalshi favorites a day before expiry,FAIL,"Result: FAIL (preregistered). Buying YES at asks of 90–99¢, 24 h before scheduled expiry, lost 47¢ per contract (t −7.96"
+C457,2026-11-30,,Trump Truth Social post-count markets vs a bursty count model,PASS,"Result: PASS (preregistered). The negative-binomial model's trades made +4.8¢ per contract (t 3.28, 555 trades, 92 event"
+C458,2026-12-01,,Trump endorsement-count markets vs the C457 count model — FAIL,FAIL,"By quarter: Q2 +4.5¢ (t 0.63), Q3 +11.6¢ (t 2.45), Q4 −9.9¢ (t −1.62). One good quarter in three is about what chance gi"
+C459,2026-12-01,,"Kalshi daily rain markets and the trace rule — FAIL, with one strong secondary",FAIL,"Overall: +2.6¢ per contract on 543 trades over 127 days, t 1.65 (the bar is 2)."
+C460,2026-12-03,,Fantasy prop plans with BTC/ETH trend and random forests — FAIL,FAIL,"TREND: dev-year Sharpe 0.0, 0.1, 1.0, 0.6; holdout 0.28 (t 0.27). Aug/Sep/Oct 2026: +4.9, -0.7, -7.4 bp/day."
+C461,2026-12-03,,strategies built for Fantasy's own rules — overturned by the C462 audit (first reported as SIGNAL PASS),FAIL,"C462 fixed simulator, held-out year: High +$279 per $25K attempt vs +$652 for the best random copies (p95)"
+C462,2026-12-03,,"audited, optimized Fantasy book — FAIL on the sealed year",FAIL,
+C463,2026-12-07,,"daily take-profit at the consistency limit (FAILED, not adopted)",FAIL,
+C464,2026-12-07,,final book rebuilt with corrected copy limits and Bulenox valued,INFO,
+C465,2026-12-07,,high-activity futures strategies for Bulenox — FAILED,FAIL,
+C466,2026-12-08,,gas-price and TSA pricing models on Kalshi niche families — FAILED,FAIL,
+C467,2026-12-07,,three tests on logged Kalshi tapes — FAILED 2026-12-07 (all three),FAIL,"The signed move after a trigger is +0.1 to +1.6c before costs (w30 th8: +1.57c, t 3.9, 15 trades) — far below the ~4.5c "
+C468,2026-12-07,,a pricing model for Kalshi's Zillow home-value markets,PASS,
+C469,2026-12-08,,pricing models for four more Kalshi niche families,PASS,
+C471,2026-12-09,,NBM temperature model vs Kalshi daily high/low markets — FAILED,FAIL,
+C472,2026-12-08,,mortgage-rate and monthly-rain pricing models vs Kalshi — FAILED,FAIL,
+C473,2026-12-09,,monthly city rain with the NBM 7-day forecast vs Kalshi KXRAIN<city>M — FAILED,FAIL,
+C474,2026-12-09,,"FOMC press-conference path, bounce entries — FAILED as preregistered",FAIL,
+C475,2026-12-09,,"event engine for 08:30 releases (CPI, jobs report, weekly claims) — FAILED",FAIL,
+C476,2026-12-09,,surprise follow-through after economic releases — FAILED,FAIL,
+C478,2026-12-09,,"simulated 0DTE SPY calls/puts, all 16 leg combinations, priced-in FOMC hikes/cuts",FAIL,
+C479,2026-12-12,,"contract-implied probabilities for stops, targets, exits, hedges and signals on the prop books",FAIL,| T4 hedge with adverse-side contracts | -6.3c on a 12c cost (t -8.2); -6.9c on 22c (t -5.5); hedged leg Sharpe 0.90 -> 
+C480,2026-12-12,,stacking uncorrelated signals into the prop books,FAIL,
+C481,2026-12-12,,sizing the crypto trend by contract-implied volatility,FAIL,
+C482,2026-12-13,,account-management rules on the C464 book,FAIL,
+C483,2026-12-13,,"the two C482 account rules added to the final book (C450F amendment A2, 2026-12-13)",INFO,
+C484,2026-12-13,,large Hyperliquid wallets' positions vs next-24h coin returns — FAILED,FAIL,
+C485,2026-12-13,,picking skilled traders in advance from public vault records — FAILED,FAIL,
+C486,2026-12-18,,"quant methods we had not used, attached to our best rules",PASS,
+C489,2026-12-18,,C489 options pricing engine (QuantLib 1.44.1),INFO,
+C490,2026-12-18,,C490 point-in-time data layer,INFO,
+C491,2026-12-18,,"C491 gross profitability (GP/A) on S&P 100, point-in-time SEC data — FAIL",FAIL,"Holdout (2019-01..2026-10, 94 mo, run once): -3.5%/yr excess after costs, t -1.18, hit 51%, null p 0.70 (random mean -0."
+C492,2026-12-18,,"C492 PIT SEC fundamentals family (prereg sha 58e4255f..., clarifications.md; holdout run once, six signals together)",PASS,
+C493,2026-12-18,,"C493 Chronos-Bolt-small as 5-day vol forecaster: FAIL (prereg sha 4baa5b28...37cc, unchanged)",FAIL,
+C496,2026-12-18,,C496 Fed press-conference word base rates vs Kalshi KXFEDMENTION — FAIL (run once 2026-12-18),FAIL,"Secondary: 214 trades (|edge|>=0.10, 99% with real quotes), P&L -1.6c/contract after fees, event-clustered t -0.73 (need"
+C497,2026-12-18,,"point-in-time S&P 500 survivorship check of C495 (accruals S1, long leg, ex Financials/Real Estate)",INCONCLUSIVE,
+BLOCKED-UNLOCKS,2026-11-03 05:40,crypto-supply,token unlock pre-supply pressure,FAIL,
+EW-PIT,2026-10-01,earnings,earnings-week premium PIT S&P,FAIL,t -3.28
+EW-R1000,2026-10,earnings,earnings-week reversal R1000x,FAIL,
+FWD-C10,2026-11-02,crypto-perp,forward paper log of C10 rule,INCONCLUSIVE,
+IV-H1,2026-09-30,equity-vol,skew quintile spread weekly,FAIL,t 2.12
+IV-H2,2026-09-30,equity-vol,IV change predicts lower returns,FAIL,t -2.22
+IV-H3,2026-09-30,equity-vol,IV minus RV,FAIL,t 0.57
+K-CAT,2026-10-01,prediction-mkt,penny-the-queue maker / NO>=95c taker by category,FAIL,t 2.21 best
+K-FV1,2026-10-01,prediction-mkt,VIX1D fair value taker,FAIL,t 0.69
+K-FV2,2026-10-01,prediction-mkt,fair value with implied center (3 variants),FAIL,t <0.3
+K-LONGSHOT,2026-09-30,prediction-mkt,buy NO on <=10c S&P brackets (taker),FAIL,t -2.87
+K-MAKER,2026-10-01,prediction-mkt,resting maker at fair value 10/15ET,FAIL,t -1.2/1.05
+K-PAPERMM,2026-10-10,prediction-mkt,live paper market making,FAIL,t 0.83
+K-SCREEN,2026-10-02,prediction-mkt,best series by discovery t,FAIL,t <0.8
+K-TICK,2026-10-01,prediction-mkt,minute-repriced maker,FAIL,t <0.8
+KX-CRYPTO,2026-11-02,prediction-mkt,maker vs longshot bias BTC/ETH daily,FAIL,t -2.99
+KX-DOGE,2026-11-02,prediction-mkt,DOGE fat-tail fair value,FAIL,t 1.21
+MEME-C1C2,2026-11-01,crypto-meme,short new meme coins 60d / basket,FAIL,t -0.83
+MEME-C3,2026-11-01,crypto-meme,short with stop/TP,FAIL,t 0.30
+MEME-C4,2026-11-01,crypto-meme,30% breakdown borrow short,FAIL,t 1.45
+MEME-C5,2026-11-01,crypto-meme,parameter sweep,FAIL,
+MEME-C6,2026-11-01,crypto-perp,40% breakdown short meme perps,INCONCLUSIVE,
+MEME-C7,2026-11-01,crypto-perp,vol-sized bundle,INCONCLUSIVE,
+MEME-C8,2026-11-01,crypto-perp,off-Binance meme perps,INCONCLUSIVE,t 2.45 (30 trades)
+REVDAY,2026-09-29,equity-overnight,long #1 vol-adj mover close->open large caps,FAIL,t 2.83
+STRADDLE,2026-10-01,equity-vol,sell straddles into earnings,FAIL,t -3.50
+VRP,2026-09-30,index-vol,short SPX variance at VIX,FAIL,t 2.65
+X1-X7,2026-10-01,cross-data,Kalshi lean/Polymarket lead/VIX ratio/earnings z/IV ramp/skew,FAIL,
+Y1-Y5,2026-10-01,calendar/index,overnight/turn-of-month/intraday mom/earnings week/S&P adds,FAIL,

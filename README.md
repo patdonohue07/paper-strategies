@@ -1,8 +1,58 @@
-# paper-strategies
+# C-Series: preregistered quant research with forward paper logs
 
-Pat Donohue's paper-only research strategies, run on GitHub Actions so they do not depend on a laptop being awake.
-No real money: every Alpaca script refuses anything but the paper endpoint, and the Kalshi, Hyperliquid and Binance
-jobs only read public data.
+![C-Series research ledger](research/img/ledger.svg)
+
+An automated research program that tries to find trading edges and, mostly, proves they aren't there. Every idea is
+registered with a frozen plan before the data is touched, scored against random-strategy nulls, checked once on a holdout
+it has never seen, and only then logged forward on live data. This repository runs those forward logs on GitHub Actions
+around the clock and publishes the full test ledger.
+
+**Paper and research only.** No real money: the Alpaca scripts refuse anything but the paper endpoint, and the Kalshi,
+Polymarket, Hyperliquid and Binance jobs read public data and place no orders.
+
+| | |
+|---|---|
+| **Tests registered** | 466 since Sept 2026 (`research/ledger.csv`): 265 failed, 33 passed, 16 inconclusive |
+| **Forward logs** | 30+ scheduled GitHub Actions jobs, each writing to its own `state-*` branch; a self-relaying scheduler (`ci/scheduler.py`) starts every job on time |
+| **Markets** | US equities and options, futures, rates, crypto perps, and Kalshi / Polymarket prediction markets |
+| **Data** | Alpaca (1-minute bars since 2016, option quotes), SEC EDGAR / XBRL, ALFRED vintages, Yahoo, Kalshi, Polymarket, Hyperliquid, Binance, Iowa Environmental Mesonet |
+| **Tools** | Python, NumPy, QuantLib, local open-weight LLMs (Ollama: Qwen3, Llama 3.1), GitHub Actions |
+
+## How a test runs
+
+1. **Preregister.** Hypothesis, data, test window, statistic and pass bar are written down and frozen before any result is seen.
+2. **Discover, then confirm.** Rules are chosen on a discovery window only; the holdout is opened once.
+3. **Beat luck, not zero.** The best strategy found is compared with the best of N random strategies searched the same way
+   (a best-of-N null), and families of tests are corrected for multiple testing (Benjamini-Hochberg).
+4. **Check the data, too.** Passes on revisable data are re-run on archived vintages; timestamps, fills and fees are
+   audited, because most "edges" here turned out to be data artifacts.
+5. **Forward test.** Survivors are frozen and logged on live data with a preregistered kill date and decision date.
+
+## Selected results
+
+Failures are the point: each one is a mistake that never reached a real account.
+
+| Test | Question | Result |
+|---|---|---|
+| C125 | Do any of 105,765 option-strategy variants (2012-19) survive placebo runs, a validation window and a one-time holdout? | A 10-delta SPX put write above the 200-day mean survived (holdout +27 bp a trade, t 14.6, modeled prices); now forward-tested on live quotes |
+| C479 | Do Kalshi's S&P close ladders forecast volatility? | Yes: better than the VIX (QLIKE 0.137 vs 0.292, Diebold-Mariano t 7.5, n 1,246). Trading on it lost money (C481), so it is used as information only |
+| C488 | Can local open-weight LLMs label financial news? | Qwen3-14B 91.0% and Llama 3.1-8B 89.7% on 600 held-out sentences, run once (majority baseline 57.5%); now labels a leak-free forward news dataset |
+| C457 | Does a count model price Kalshi's post-count brackets better than the market? | Passed in backtest (+4.8¢ a contract, t 3.28); the live forward test is below zero (-1.7¢ on 90 settled), the usual fate of a backtest pass |
+| C452 | Can a 1-second bot beat Kalshi's 15-minute BTC contracts on latency? | No: -3.3¢ a contract, t -4.06 over 515 trades; Kalshi reprices in under a second |
+| C471 | Do public weather forecasts (NBM) beat Kalshi's daily temperature markets? | No: -2.7¢ a contract across 113,000 markets; the market's Brier score is better |
+| C477 | Does a random forest on 274 macro-release events predict SPY? | No: walk-forward -4.5 bp (t -4.3), worse than shuffled labels |
+| C244 | A preregistered pass at +9.5¢ | Retimed with realistic latency it was -1.0¢: a timestamp artifact, recorded as a failure |
+
+The full list, including every failure, is in [`research/ledger.csv`](research/ledger.csv).
+
+## Repository layout
+
+- `.github/workflows/`: one workflow per forward log; `ci/`: the scheduler, health report and state helpers.
+- one folder per strategy or logger (`c457f/`, `c459f/`, `optfwd/`, `funds/`, ...): the frozen rule and its logger.
+- `state-*` branches: each job's append-only data and status (`state-health` has a daily report).
+- `research/`: the test ledger and its chart.
+
+## Forward logs and jobs
 
 | Workflow | Schedule (ET) | What it does |
 |---|---|---|
@@ -53,4 +103,4 @@ Stop the chain: create `ci/SCHEDULER_OFF` on main (takes effect within 10 minute
 Each job keeps its data on its own `state-*` branch (funds, kalshi, hl, fwd, fut, vix, health, dogefv, optfwd, ftmofwd, c237, c238, c239, c251, c253). Logs: open that branch on GitHub.
 Retired from the schedule 2026-12-13, data kept on their branches: c237-listings (C237 failed), c239-hourly (window ended 2026-12-07), c253-ticks (ended 2026-12-04).
 Secrets used: `APACKEYID`, `APCSECRET` (bond fund + BILI account), `APACKEYID2`, `APACSECRET2` (portable alpha).
-Jobs do nothing until `ci/ENABLED` exists on main. Pre-registrations live in the Investing Thesis project.
+Jobs do nothing until `ci/ENABLED` exists on main. Preregistrations are kept with the research lab; the ledger in `research/` lists every test.
