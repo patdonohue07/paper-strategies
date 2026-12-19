@@ -1,0 +1,26 @@
+{
+ "updated": "2026-12-19T08:42:37-05:00",
+ "known": 3445,
+ "tracked_total": 221,
+ "active": 221,
+ "markets": 1191,
+ "priced": 133,
+ "gaps_5c_before_fee": 40,
+ "gap_series": [
+  "KXBRENTHIGHM",
+  "KXBRENTLOWM",
+  "KXCOPPERHIGHM",
+  "KXCOPPERLOWM",
+  "KXGOLDHIGHM",
+  "KXNATGASHIGHM",
+  "KXNATGASLOWM",
+  "KXPALLADIUMHIGHM",
+  "KXPALLADIUMLOWM",
+  "KXPLATINUMHIGHM",
+  "KXPLATINUMLOWM",
+  "KXSILVERHIGHM",
+  "KXSILVERLOWM",
+  "KXWTIHIGHM",
+  "KXWTILOWM"
+ ]
+}
