@@ -32,7 +32,6 @@ JOBS = [
     ("ftmo-fwd.yml", ["16:20"], WEEKDAYS, {}, 60),
     ("health.yml", ["16:30"], WEEKDAYS, {}, 60),
     ("futures-shadow.yml", ["18:20"], WEEKDAYS, {}, 60),
-    ("c238-noon.yml", ["10:55"], ALL, {}, 30),
     ("c251-gold.yml", ["12:55"], WEEKDAYS, {}, 30),
     ("c269f-hlcarry.yml", ":02", ALL, {}, 20),
     ("c267-niche.yml", ["11:00"], (0,), {}, 120),
