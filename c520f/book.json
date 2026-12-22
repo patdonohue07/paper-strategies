@@ -1,0 +1,603 @@
+{
+ "start": "2026-12-23",
+ "horizon_days": 360,
+ "books": [
+  {
+   "budget": 3000,
+   "accounts": [
+    "E8 Pro 50K dd8 [1/1] pay4",
+    "HyroTrader Core 100K [1.33/1.33]",
+    "FTMO US 2-Step Swing 50K"
+   ],
+   "rule": {
+    "day_one_share": 1.0,
+    "keep": 0.0,
+    "last_block": 12
+   }
+  },
+  {
+   "budget": 5000,
+   "accounts": [
+    "E8 Pro 50K dd8 [1/1] pay4",
+    "HyroTrader One-Step 200K",
+    "FTMO US 2-Step Swing 100K"
+   ],
+   "rule": {
+    "day_one_share": 1.0,
+    "keep": 0.75,
+    "last_block": 12
+   }
+  }
+ ],
+ "buying_rule": {
+  "every_days": 15,
+  "payout_lag_blocks": 2
+ },
+ "close_at_target": {
+  "hair": 0.97
+ },
+ "research": {
+  "source": "C520 final Monte Carlo, 60,000 paths a book, every path on a year the list search did not see, firm failures, late payouts and an uncertain edge included, prices as in this log",
+  "chance_of_profit": {
+   "3000": 0.688,
+   "5000": 0.687
+  },
+  "chance_of_profit_no_edge": {
+   "3000": 0.527,
+   "5000": 0.523
+  }
+ },
+ "amendments": [],
+ "plans": {
+  "E8 Pro 50K dd8 [1/1] pay4": {
+   "firm": "E8",
+   "size": 50000,
+   "price_day_one": 107.16,
+   "price_list": 228,
+   "source": {
+    "kind": "trend",
+    "swing": 750.0,
+    "offset": "open",
+    "cap2": 1000.0
+   },
+   "engine": {
+    "cm": 1.0,
+    "fm": 1.0,
+    "guard": 1000.0,
+    "pay_gap": 0,
+    "cushion": 0.0
+   },
+   "plan": {
+    "fee": 107.16,
+    "phases": [
+     {
+      "target": 4000.0,
+      "mll": 4000.0,
+      "type": "static",
+      "lock": false,
+      "dll": 1250.0,
+      "soft": false,
+      "min_days": 1,
+      "cons": null
+     }
+    ],
+    "funded": {
+     "type": "static",
+     "lock": false,
+     "soft": false,
+     "mll": 4000.0,
+     "dll": 1250.0,
+     "split": 0.8,
+     "first_wait": 0,
+     "cycle": 1,
+     "min_pay": 125.0,
+     "min_cycle": 2000.0,
+     "max_frac": 0.5,
+     "floor_zero_after_pay": true
+    }
+   }
+  },
+  "HyroTrader Core 100K [1.33/1.33]": {
+   "firm": "HYRO",
+   "size": 100000,
+   "price_day_one": 314.1,
+   "price_list": 314.1,
+   "source": {
+    "kind": "trend",
+    "swing": 937.5,
+    "offset": null,
+    "cap2": null
+   },
+   "engine": {
+    "cm": 1.33,
+    "fm": 1.33,
+    "guard": 1799.9999999999998,
+    "pay_gap": 0,
+    "cushion": 0.0
+   },
+   "plan": {
+    "refund": false,
+    "phases": [
+     {
+      "target": 10000.0,
+      "mll": 5000.0,
+      "type": "static",
+      "lock": false,
+      "dll": 3000.0,
+      "soft": false,
+      "min_days": 4,
+      "cons": 0.4
+     }
+    ],
+    "funded": {
+     "type": "static",
+     "lock": false,
+     "soft": false,
+     "mll": 5000.0,
+     "dll": 3000.0,
+     "split": 0.8,
+     "first_wait": 0,
+     "cycle": 1,
+     "min_pay": 31.25,
+     "cap": 5000.0,
+     "cap_forfeit": true,
+     "min_cycle": 1500.0
+    },
+    "fee": 314.1
+   }
+  },
+  "FTMO US 2-Step Swing 50K": {
+   "firm": "FTMO",
+   "size": 50000,
+   "price_day_one": 439,
+   "price_list": 439,
+   "source": {
+    "kind": "c450f",
+    "entry": "E05",
+    "scale": 0.25
+   },
+   "engine": {
+    "fm": 1.0,
+    "pay_gap": 0,
+    "cushion": 0.0,
+    "cm": 1.0,
+    "guard": null
+   },
+   "plan": {
+    "fee": 439,
+    "monthly": false,
+    "refund": true,
+    "refund_n": 1,
+    "phases": [
+     {
+      "target": 5000.0,
+      "mll": 5000.0,
+      "type": "static",
+      "lock": false,
+      "dll": 2500.0,
+      "soft": false,
+      "min_days": 4,
+      "cons": null
+     },
+     {
+      "target": 2500.0,
+      "mll": 5000.0,
+      "type": "static",
+      "lock": false,
+      "dll": 2500.0,
+      "soft": false,
+      "min_days": 4,
+      "cons": null
+     }
+    ],
+    "funded": {
+     "type": "static",
+     "lock": false,
+     "soft": false,
+     "split": 0.8,
+     "mll": 5000.0,
+     "dll": 2500.0,
+     "first_wait": 14,
+     "cycle": 14
+    }
+   }
+  },
+  "HyroTrader One-Step 200K": {
+   "firm": "HYRO",
+   "size": 200000,
+   "price_day_one": 1169.1,
+   "price_list": 1169.1,
+   "source": {
+    "kind": "trend",
+    "swing": 3000.0,
+    "offset": null,
+    "cap2": null
+   },
+   "engine": {
+    "cm": 1.0,
+    "fm": 1.0,
+    "guard": 4800.0,
+    "pay_gap": 0,
+    "cushion": 0.0
+   },
+   "plan": {
+    "refund": true,
+    "phases": [
+     {
+      "target": 20000.0,
+      "mll": 16000.0,
+      "type": "static",
+      "lock": false,
+      "dll": 8000.0,
+      "soft": false,
+      "min_days": 3,
+      "cons": 0.4
+     }
+    ],
+    "funded": {
+     "type": "static",
+     "lock": false,
+     "soft": false,
+     "mll": 16000.0,
+     "dll": 8000.0,
+     "split": 0.8,
+     "first_wait": 0,
+     "cycle": 1,
+     "min_pay": 31.25,
+     "cap": 10000.0,
+     "cap_forfeit": true,
+     "min_cycle": 3000.0
+    },
+    "fee": 1169.1
+   }
+  },
+  "FTMO US 2-Step Swing 100K": {
+   "firm": "FTMO",
+   "size": 100000,
+   "price_day_one": 693,
+   "price_list": 693,
+   "source": {
+    "kind": "c450f",
+    "entry": "E05",
+    "scale": 0.5
+   },
+   "engine": {
+    "fm": 1.0,
+    "pay_gap": 0,
+    "cushion": 0.0,
+    "cm": 1.0,
+    "guard": null
+   },
+   "plan": {
+    "fee": 693,
+    "monthly": false,
+    "refund": true,
+    "refund_n": 1,
+    "phases": [
+     {
+      "target": 10000.0,
+      "mll": 10000.0,
+      "type": "static",
+      "lock": false,
+      "dll": 5000.0,
+      "soft": false,
+      "min_days": 4,
+      "cons": null
+     },
+     {
+      "target": 5000.0,
+      "mll": 10000.0,
+      "type": "static",
+      "lock": false,
+      "dll": 5000.0,
+      "soft": false,
+      "min_days": 4,
+      "cons": null
+     }
+    ],
+    "funded": {
+     "type": "static",
+     "lock": false,
+     "soft": false,
+     "split": 0.8,
+     "mll": 10000.0,
+     "dll": 5000.0,
+     "first_wait": 14,
+     "cycle": 14
+    }
+   }
+  }
+ },
+ "streams": {
+  "E05": {
+   "id": "E05",
+   "label": "FTMO US 2-Step 200K Swing (indices without Russell + BTC), losers closed and reopened at the reset",
+   "stream": {
+    "kind": "cfd",
+    "size": 2.0,
+    "us": "US3",
+    "crypto": "BTC",
+    "ru": 2.0,
+    "vc": 0.5,
+    "g": 4000.0,
+    "crypto_cap": {
+     "basis": "BTC",
+     "lev": 1.0
+    },
+    "offset": {
+     "type": "realize",
+     "us": "US3",
+     "crypto": "BTC"
+    }
+   },
+   "engine": {
+    "fm": 1.0,
+    "pay_gap": 0,
+    "cushion": 0.0,
+    "cm": 1.0,
+    "guard": null
+   }
+  }
+ },
+ "firm_limits": {
+  "E8": [
+   5,
+   500000,
+   1000000000000.0
+  ],
+  "FTMO": [
+   2,
+   400000,
+   1000000000000.0
+  ],
+  "HYRO": [
+   1,
+   1000000000000.0,
+   1000000000000.0
+  ]
+ },
+ "sim_range": {
+  "what": "cash after purchases on that day (day 360: final cash), the lists above on the years 2021-26 they were chosen on, no firm failures",
+  "paths": 7500,
+  "chance_of_profit": {
+   "3000": 0.729,
+   "5000": 0.735
+  },
+  "cash": {
+   "3000": {
+    "30": {
+     "5": 1598.0,
+     "10": 1701.0,
+     "25": 1912.0,
+     "50": 2140.0,
+     "75": 2140.0,
+     "90": 2140.0,
+     "95": 2140.0
+    },
+    "60": {
+     "5": 1284.0,
+     "10": 1473.0,
+     "25": 1598.0,
+     "50": 1912.0,
+     "75": 2140.0,
+     "90": 2944.0,
+     "95": 5330.0
+    },
+    "90": {
+     "5": 1056.0,
+     "10": 1159.0,
+     "25": 1598.0,
+     "50": 1912.0,
+     "75": 2348.0,
+     "90": 6119.0,
+     "95": 9546.0
+    },
+    "120": {
+     "5": 720.0,
+     "10": 1017.0,
+     "25": 1370.0,
+     "50": 1912.0,
+     "75": 3847.0,
+     "90": 9181.0,
+     "95": 13207.0
+    },
+    "150": {
+     "5": 492.0,
+     "10": 741.0,
+     "25": 1284.0,
+     "50": 2138.0,
+     "75": 5846.0,
+     "90": 11978.0,
+     "95": 16692.0
+    },
+    "180": {
+     "5": 302.0,
+     "10": 617.0,
+     "25": 1262.0,
+     "50": 2532.0,
+     "75": 7684.0,
+     "90": 14867.0,
+     "95": 20148.0
+    },
+    "210": {
+     "5": 302.0,
+     "10": 741.0,
+     "25": 1370.0,
+     "50": 3487.0,
+     "75": 9539.0,
+     "90": 17636.0,
+     "95": 23518.0
+    },
+    "240": {
+     "5": 406.0,
+     "10": 828.0,
+     "25": 1598.0,
+     "50": 4746.0,
+     "75": 11388.0,
+     "90": 20068.0,
+     "95": 26461.0
+    },
+    "270": {
+     "5": 513.0,
+     "10": 931.0,
+     "25": 1912.0,
+     "50": 5844.0,
+     "75": 12995.0,
+     "90": 22269.0,
+     "95": 28869.0
+    },
+    "300": {
+     "5": 530.0,
+     "10": 1056.0,
+     "25": 2172.0,
+     "50": 6887.0,
+     "75": 14237.0,
+     "90": 24038.0,
+     "95": 31097.0
+    },
+    "330": {
+     "5": 617.0,
+     "10": 1056.0,
+     "25": 2470.0,
+     "50": 7563.0,
+     "75": 15305.0,
+     "90": 25139.0,
+     "95": 32355.0
+    },
+    "360": {
+     "5": 617.0,
+     "10": 1127.0,
+     "25": 2703.0,
+     "50": 8120.0,
+     "75": 16079.0,
+     "90": 26455.0,
+     "95": 33557.0
+    }
+   },
+   "5000": {
+    "30": {
+     "5": 1862.0,
+     "10": 2338.0,
+     "25": 3031.0,
+     "50": 3031.0,
+     "75": 3031.0,
+     "90": 3031.0,
+     "95": 3031.0
+    },
+    "60": {
+     "5": 1634.0,
+     "10": 1634.0,
+     "25": 2338.0,
+     "50": 3031.0,
+     "75": 3031.0,
+     "90": 6043.0,
+     "95": 13311.0
+    },
+    "90": {
+     "5": 941.0,
+     "10": 1406.0,
+     "25": 1634.0,
+     "50": 2803.0,
+     "75": 3624.0,
+     "90": 14054.0,
+     "95": 21160.0
+    },
+    "120": {
+     "5": 237.0,
+     "10": 941.0,
+     "25": 1634.0,
+     "50": 2803.0,
+     "75": 8392.0,
+     "90": 20110.0,
+     "95": 28985.0
+    },
+    "150": {
+     "5": 237.0,
+     "10": 485.0,
+     "25": 1634.0,
+     "50": 3031.0,
+     "75": 13064.0,
+     "90": 26121.0,
+     "95": 36399.0
+    },
+    "180": {
+     "5": 20.0,
+     "10": 248.0,
+     "25": 1475.0,
+     "50": 4333.0,
+     "75": 16930.0,
+     "90": 32788.0,
+     "95": 43980.0
+    },
+    "210": {
+     "5": 237.0,
+     "10": 485.0,
+     "25": 1634.0,
+     "50": 7126.0,
+     "75": 21387.0,
+     "90": 38913.0,
+     "95": 50798.0
+    },
+    "240": {
+     "5": 237.0,
+     "10": 713.0,
+     "25": 2116.0,
+     "50": 10024.0,
+     "75": 25143.0,
+     "90": 44073.0,
+     "95": 57179.0
+    },
+    "270": {
+     "5": 237.0,
+     "10": 893.0,
+     "25": 2707.0,
+     "50": 12828.0,
+     "75": 28948.0,
+     "90": 49169.0,
+     "95": 63602.0
+    },
+    "300": {
+     "5": 237.0,
+     "10": 941.0,
+     "25": 3031.0,
+     "50": 14936.0,
+     "75": 32120.0,
+     "90": 52996.0,
+     "95": 68436.0
+    },
+    "330": {
+     "5": 248.0,
+     "10": 1154.0,
+     "25": 3610.0,
+     "50": 16655.0,
+     "75": 34430.0,
+     "90": 55913.0,
+     "95": 71675.0
+    },
+    "360": {
+     "5": 248.0,
+     "10": 1345.0,
+     "25": 4240.0,
+     "50": 18226.0,
+     "75": 36481.0,
+     "90": 58966.0,
+     "95": 74993.0
+    }
+   }
+  }
+ },
+ "price_overrides": {
+  "HyroTrader Core 100K [1.33/1.33]": [
+   314.1,
+   314.1
+  ],
+  "HyroTrader One-Step 200K": [
+   1169.1,
+   1169.1
+  ]
+ },
+ "borrowed": {
+  "c450f/book_logger.py": "0ff423fb5773aedc",
+  "c348f/book_logger.py": "9fd71dcd7fc86e9a"
+ }
+}
