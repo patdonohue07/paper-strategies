@@ -37,16 +37,15 @@
   "hair": 0.97
  },
  "research": {
-  "source": "C519 Monte Carlo, 60,000 paths a book, every path on a year the list search did not see, firm failures included",
+  "source": "C520 final Monte Carlo, 60,000 paths a book, every path on a year the list search did not see, firm failures, late payouts and an uncertain edge included, prices as in this log",
   "chance_of_profit": {
-   "3000": 0.683,
-   "5000": 0.677
+   "3000": 0.688,
+   "5000": 0.687
   },
   "chance_of_profit_no_edge": {
-   "3000": 0.524,
-   "5000": 0.511
-  },
-  "note": "HyroTrader at full price; the log uses prices with the firm's public 10% code"
+   "3000": 0.527,
+   "5000": 0.523
+  }
  },
  "amendments": [],
  "plans": {
@@ -596,5 +595,9 @@
    1169.1,
    1169.1
   ]
+ },
+ "borrowed": {
+  "c450f/book_logger.py": "0ff423fb5773aedc",
+  "c348f/book_logger.py": "9fd71dcd7fc86e9a"
  }
 }

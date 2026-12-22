@@ -35,8 +35,8 @@ Simulated cash (10% / 50% / 90% of paths) on the same rules:
   requested once profit since the last one reaches 4% of the account.
 - **The range** uses real days from 2021-26, the years the lists were chosen on, and has no firm failures, because a paper log cannot have them. It is a little
   kinder than reality.
-- **Research odds** of ending above the budget, on years the list search did not see and with firm failures (HyroTrader at full price): 68% for both books. With no
-  trading edge at all they are still 51-52%.
+- **Research odds** of ending above the budget, on years the list search did not see, with firm failures, late payouts and an uncertain edge: 69% for both books.
+  With no trading edge at all they are still 52-53%. The kinder runs behind the table end above the budget 73% of the time.
 
 ## Rules that are logged
 - **Trades:** the C450F code, unchanged.
@@ -47,11 +47,12 @@ Simulated cash (10% / 50% / 90% of paths) on the same rules:
   - Floor later: $3,000 book, zero. $5,000 book, 75% of the smaller of the budget and the payouts received.
   - No purchase after the 15-day block number 12 (day 181). An account that ends is bought again under the same rule.
 - **Payouts:** requested as soon as the plan allows. The money can be spent from the start of the second 15-day block after the one it was earned in, 16 to 30 days
-  later, as in the simulation.
+  later, as in the simulation. A refunded fee counts as a payout received. As in the simulation, open profit counts toward a payout.
 - **Close at target:** an evaluation is closed at its target when 97% of the day's best hourly close reaches it.
 - **Daily loss limits:** open losses at the reset take room away, open profit never adds room. This is the simulation's rule and stricter than C450F, whose raw
   number is in `streams.csv` as `E05_offset`.
-- **E8 funded:** closed profit above 2% of the account in one day is removed. A whole trade's profit counts on the day the trade is closed (strict reading).
+- **E8 funded:** closed profit above 2% of the account in one day is removed. A whole trade's profit counts on the day the trade is closed (strict reading), from the
+  trade's original entry, also when the account took the position over later. An account that already closed for the day keeps that day's result.
 - `book.json` is the only place with lists, prices, plan rules, buying rule and start date.
 
 ## Registration (frozen 2026-12-22, before the first day)
@@ -70,7 +71,7 @@ Simulated cash (10% / 50% / 90% of paths) on the same rules:
 | Monthly | every 30 days | cash against the simulated range (`summary.md`) | both books are below the 10% line at two checks in a row |
 
 - **No retuning.** Lists, sizes, prices and rules stay as they are, whatever the result. Any change, bug fixes included, is a dated amendment here and in
-  `book.json`. The job refuses to run if `book.json` changes without one.
+  `book.json`. The job refuses to run if `book.json` or the borrowed C450F / C348F code changes without one.
 
 ## Amendments
 None.
@@ -78,8 +79,8 @@ None.
 ## Files (branch `state-c520f`)
 | File | One row per | Content |
 |---|---|---|
-| `books.csv` | day and book | cash, payouts received and pending, fees paid, accounts held and funded |
-| `accounts.csv` | day and held account | phase, balance, distance to the target (funded: to the next payout request) and to the loss limit |
+| `books.csv` | day and book | cash, payouts received and pending, fees paid, accounts held and funded; day 360 has two rows, the one marked `final` counts |
+| `accounts.csv` | day and held account | phase, balance (no day result on the day an account ends), distance to the target (funded: to the next payout request) and to the loss limit |
 | `events.csv` | event | buy, pass, fail, payout request, payout received, refund, day stop, close at target |
 | `signals.csv` | day, account and market | position to hold that UTC day; index trades with entry, stop and target (both checked at the US close); the account's own stop for the day |
 | `streams.csv` | day | the day streams behind all accounts (trend at a $1,000 daily swing, C450F entry E05), so every account can be recomputed |

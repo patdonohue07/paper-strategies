@@ -24,6 +24,7 @@ for n in names:
     elif q in ("c", "c0"): src = dict(kind="trend", swing=RISK * m["plan"]["funded"]["mll"], offset=None if q == "c0" else "open" if "cap2" in m else "reset", cap2=m.get("cap2"))
     else: raise SystemExit(f"{n}: source {q} is not supported by book_logger.py")
     plans[n] = num(dict(firm=m["firm"], size=m["size"], price_day_one=m["now"], price_list=m["lst"], source=src, engine=KW[n], plan=pl))
+cfg["borrowed"] = {f: __import__("hashlib").sha256(open(os.path.join(HERE, "..", f), "rb").read()).hexdigest()[:16] for f in ("c450f/book_logger.py", "c348f/book_logger.py")}
 cfg.update(plans=plans, streams=streams, firm_limits={f: num([w.capn.get(f, 1), w.capa.get(f, 1e12), w.cape.get(f, 1e12)]) for f in sorted({p["firm"] for p in plans.values()})})
 # simulated range: real days 2021-26 in blocks of 10, edge multiplier N(.75, .5) as in C519, no firm failures (a paper log has none), 1,500 paths a year
 G = np.array([-.25, 0., .25, .5, .75, 1., 1.25]); WG = np.exp(-.5 * ((G - .25) / .5) ** 2); WG /= WG.sum(); Z = {b["budget"]: [] for b in cfg["books"]}; pol = lambda b: tuple(b["rule"][k] for k in ("day_one_share", "keep", "last_block"))

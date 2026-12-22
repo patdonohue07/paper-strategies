@@ -65,7 +65,7 @@ class Live:
             data, f5 = base.fetch()
         except Exception as e:
             raise SystemExit(f"::error::C520F: price download failed, nothing logged: {type(e).__name__}: {e}")
-        for c in base.CRY:                                                          # drop the still-forming bar of the current UTC day
+        for c in data:                                                              # drop every still-forming bar of today, the US indices at 09:40 ET too
             data[c] = {d: v for d, v in data[c].items() if d < today}
         rows, s.why = c450.compute(data, f5, {}, first, last, live_today=today, wait=True) if last >= first else ([], "")
         s.data = data; s.px = {c: dict(data[c]) for c in base.CRY}
@@ -119,7 +119,7 @@ def open_day(bk, b, t):
     """start of day t (0 = first day): every 15 days add the payouts that are due and walk the list. Returns [(slot, event, $, note)]."""
     if t % BLK:
         return []
-    q = t // BLK; ev = [(k, "payout received", y, "") for u, k, y in bk["pend"] if u <= q]
+    q = t // BLK; ev = [(k, "payout received", y, f"purchase {n}") for u, k, y, n in bk["pend"] if u <= q]
     for _, _, y, _ in ev:
         bk["cash"] += y; bk["got"] += y
     bk["pend"] = [x for x in bk["pend"] if x[0] > q]; r = b["rule"]
@@ -148,7 +148,7 @@ def close_day(bk, b, t, d, U, X):
             continue
         p = PLANS[name]; e = entry(p); c0, p0 = a["cash"], a["payouts"]; pnl, notes = c450.step(a, e, *plan_streams(p, U, X), t=d, rules_on=True); y = a["cash"] - c0
         if y > 0:
-            bk["pend"].append([t // BLK + LAG, k, y])                                # payout, and the fee refund that comes with it
+            bk["pend"].append([t // BLK + LAG, k, y, sl["n"]])                                # payout, and the fee refund that comes with it
         for x in notes:
             w = next((v for h, v in EVENT if x.startswith(h)), "note"); ev.append((k, w, a["payouts"] - p0 if w == "payout request" else y - a["payouts"] + p0 if w == "refund" else None, x))
         if a["restart"]:
@@ -200,12 +200,12 @@ def summary(S):
     o = ["# C520F: two small prop-account books, paper only", "", f"Days logged: {min(S['next'], HORIZON)} of {HORIZON} (first day {S['start']}). No orders, nothing bought.", "", "| Book | Cash | Payouts received | Payouts pending | Fees paid | Accounts held | Funded |", "|---|---|---|---|---|---|---|"]
     for b in BOOKS:
         r = book_row("", 0, b, S["books"][str(b["budget"])]); o.append(f"| ${b['budget']:,} | ${r[3]:,.2f} | ${r[4]:,.2f} | ${r[5]:,.2f} | ${r[6]:,.2f} | {r[7]} of {len(b['accounts'])} | {r[8]} |")
-    o += ["", "## Monthly comparison with the simulation", "", "Cash after that day's purchases, against the simulated 10% / 50% / 90% levels. One path cannot prove or disprove the odds.", "", "| Day | Book | Cash | Simulated 10% / 50% / 90% | Place |", "|---|---|---|---|---|"]
+    o += ["", "## Monthly comparison with the simulation", "", "Cash after that day's purchases, against the simulated 10% / 50% / 90% levels (years 2021-26, which the lists were chosen on, and no firm failures, so a little kind). One path cannot prove or disprove the odds.", "", "| Day | Book | Cash | Simulated 10% / 50% / 90% | Place |", "|---|---|---|---|---|"]
     for q in range(2, HORIZON // BLK + 1, 2):
         for b in BOOKS:
             pa, sr = S["books"][str(b["budget"])]["path"], CFG["sim_range"]["cash"][str(b["budget"])].get(str(q * BLK))
             if len(pa) > q and sr:
-                lo, mid, hi = sr["10"], sr["50"], sr["90"]; o.append(f"| {q * BLK} | ${b['budget']:,} | ${pa[q]:,.0f} | ${lo:,.0f} / ${mid:,.0f} / ${hi:,.0f} | {'below' if pa[q] < lo else 'above' if pa[q] > hi else 'inside'} |")
+                lo, mid, hi = sr["10"], sr["50"], sr["90"]; o.append(f"| {q * BLK} | ${b['budget']:,} | ${pa[q]:,.0f} | ${lo:,.0f} / ${mid:,.0f} / ${hi:,.0f} | {'below' if round(pa[q]) < lo else 'above' if round(pa[q]) > hi else 'inside'} |")
     return "\n".join(o) + "\n"
 
 
@@ -233,6 +233,9 @@ def run(stdir, feed, today):
     os.makedirs(stdir, exist_ok=True); sp = os.path.join(stdir, "state.json"); T = (today - START).days; na = len(CFG["amendments"])
     if T < 0:
         print(f"the log starts {START}"); return
+    for f, h in CFG["borrowed"].items():                                            # the C450F / C348F code used here is frozen too
+        if hashlib.sha256(open(os.path.join(HERE, "..", f), "rb").read()).hexdigest()[:16] != h:
+            raise SystemExit(f"::error::C520F: {f} changed since the registration; nothing logged (check it, then a dated amendment)")
     S = json.load(open(sp)) if os.path.exists(sp) else dict(start=str(START), config=SHA, amendments=na, next=0, opened=-1, books={str(b["budget"]): new_book(b) for b in BOOKS})
     if (S["config"], S["start"]) != (SHA, str(START)):
         if na <= S["amendments"]:
@@ -251,7 +254,7 @@ def run(stdir, feed, today):
             for b in BOOKS:
                 B = b["budget"]; bk = S["books"][str(B)]
                 for k, w, amt, note in open_day(bk, b, t):
-                    out["events"].append([iso, "00:00", t + 1, B, k + 1, b["accounts"][k], bk["slots"][k]["n"], w, "" if amt is None else round(amt, 2), note])
+                    out["events"].append([iso, "00:00", t + 1, B, k + 1, b["accounts"][k], int(note.split()[-1]), w, "" if amt is None else round(amt, 2), note])
                     print(iso, f"${B:,} book:", w, b["accounts"][k], "" if amt is None else f"${amt:,.2f}", flush=True)
                 for k, (name, sl) in enumerate(zip(b["accounts"], bk["slots"])):
                     if sl["acc"] and pos:
@@ -269,7 +272,7 @@ def run(stdir, feed, today):
             B = b["budget"]; bk = S["books"][str(B)]; rows, ev = close_day(bk, b, t, d, U, X)
             for k, a, pnl in rows:
                 p = PLANS[b["accounts"][k]]; tg, ls = distances(p, a); gone = bk["slots"][k]["acc"] is None
-                out["accounts"].append([iso, t + 1, B, k + 1, b["accounts"][k], bk["slots"][k]["n"], "ended" if gone else c450.stage(a, entry(p)), round(pnl, 2), round(a["bal"], 2), "" if gone else round(tg, 2), "" if gone else round(ls, 2), round(a["payouts"], 2)])
+                out["accounts"].append([iso, t + 1, B, k + 1, b["accounts"][k], bk["slots"][k]["n"], "ended" if gone else c450.stage(a, entry(p)), "" if gone else round(pnl, 2), round(a["bal"], 2), "" if gone else round(tg, 2), "" if gone else round(ls, 2), round(a["payouts"], 2)])
             for k, w, amt, note in ev:
                 out["events"].append([iso, "24:00", t + 1, B, k + 1, b["accounts"][k], bk["slots"][k]["n"], w, "" if amt is None else round(amt, 2), note]); print(iso, f"${B:,} book:", b["accounts"][k], note, flush=True)
             out["books"].append(book_row(iso, t + 1, b, bk))
