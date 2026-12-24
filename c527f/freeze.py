@@ -66,8 +66,8 @@ class Spy:
         arr = lambda p, *k: np.ctypeslib.as_array(ct.cast(p, ct.POINTER(ct.c_double)), k).copy(); seen.update(P=arr(P, len(RULES)), T=arr(T, core.ND, 10), T2=arr(T2, core.ND, 10)); real.sim3(n, ix, T, a, die, lag, den, P, o, m, T2, a2)
 
 
-slots._lib3 = Spy(); G = slots.prepare(core.paths("train")); sleeve = {k: core.sleeve(k) for k in {r[1] for r in rows}}; RUN = {}; ACC = []
-for r in {json.dumps(r) for r in rows}:
+slots._lib3 = Spy(); G = slots.prepare(core.paths("train")); sleeve = {k: core.sleeve(k) for k in sorted({r[1] for r in rows})}; RUN = {}; ACC = []
+for r in sorted({json.dumps(r) for r in rows}):
     a, k, z, ask, tries = json.loads(r); RUN[r] = {c: slots.run(slots.BY[a], sleeve[k], G, c, z, ask, tries, months=True) for c in ("base", "zero")}; RUN[r]["P"] = seen["P"]
 for i, r in enumerate(rows):
     a, k, z, ask, tries = r; sl = slots.BY[a]; p = sl["plan"]; q = RUN[json.dumps(r)]; n = rows[:i + 1].count(r); lev = {c: float(v) for c, v in (p.get("lev") or {}).items()}
