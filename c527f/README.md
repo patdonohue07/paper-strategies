@@ -149,12 +149,14 @@ morning run completes a day and writes the positions for the running one; they u
 caught up, and the job fails with an error when a day is still incomplete three days later.
 
 ## Known differences from the simulator
-- **Known days instead of assumptions:** hour-by-hour stops, a fixed 10-day payout, no position costs or payout requests while a market is closed all day, no failed firms, no
-  refused payouts, no haircut. The simulator's daily shifts, which set a strategy's edge on simulated paths, are not used.
+- **Known days instead of assumptions:** hour-by-hour stops, a fixed 10-day payout, no failed firms, no refused payouts, no haircut. While a market is closed all day there
+  are no payout requests, and AquaFunded's three parts are opened on trading days only. The simulator's daily shifts, which set a strategy's edge on simulated paths, are not used.
 - **Strategy days, September to November 2026, size 1:** oil, gas, silver, gold and copper equal the lab's to 0.1 basis points a day (to mid-November, where the lab's data end), currencies
   to 2.2. Coins differ by up to 5 and the index by up to 10 basis points on single days, mostly Friday and Sunday pairs that cancel, because the lab has futures minutes and this job Yahoo hours.
 - **Hours on another contract:** Yahoo's futures hours change contract on other days than its daily closes. On such days (about one in six
   for crude, gas and silver, few for the others) the day's open, high, low and close are used as one bar, noted in `tape.csv`.
+- **Same days, both engines (1 October to 17 November 2026):** 15 of the 19 accounts end in the same stage. Four do not: gas (10) reached its target before the day's dip, silver (5) has a
+  daily low on Yahoo below all its hours, gold (7) missed its stop by a hair, and oil (2) opened its three parts later because of a weekend.
 - **Taken over from the simulator:** a new account, or one that was stopped the day before, takes over the strategy's running position at no opening cost (up to about 0.1% of the
   position). Positions change at the price that decides them (index: US close, trends: settlement).
 - **Interest rates for currencies** are frozen at the last month published on 24 December 2026; the dollar rate goes on with Yahoo's 13-week bill.
