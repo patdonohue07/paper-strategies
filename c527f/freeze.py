@@ -34,7 +34,7 @@ def usd():
 # ---------------------------------------------------------------- strategies, as in lib6.py (teams/06), maxbook.py (c526) and core.py
 fut = lambda name, unit, cls, settle, extra, roll=None, open_share=1.0: dict(name=name, unit=unit, cls=cls, settle=settle, extra=extra, roll=roll, open_share=open_share)
 one = lambda n, *x: dict(k=K[n], legs={q: 1.0 / len(x) for q in x}); five = {"GC=F": "gold_trend", "SI=F": "silver_trend", "HG=F": "copper_trend", "CL=F": "oil_trend", "NG=F": "gas_trend"}
-old = os.path.join(HERE, "book.json"); start = json.load(open(old))["start"] if os.path.exists(old) else "2026-12-26"        # an edited start date is kept
+old = os.path.join(HERE, "book.json"); old = json.load(open(old)) if os.path.exists(old) else {}; start = old.get("start", "2026-12-26")      # an edited start date and the amendments are kept
 CFG = dict(start=start, horizon_days=360, payout_days=10, main_book="P", history_from="2021-12-01", hours_tolerance=0.004, borrowed={}, classes=core.CLS, slip=[5e-4, 2e-4, 2e-4, 1e-4, 4e-4, 1e-4], coin=dict(scale=0.01246875, cap=1.4), index=dict(night_long=1.5e-4),
            class_cap=dict(metal=2.0, fx=6.0, energy=1.5), parts={"XI": ["X", "I"]}, rule_names=RULES,
            futures={"CL=F": fut("crude oil", "barrels", "energy", 14, 0.0, "CL"), "BZ=F": fut("Brent oil", "barrels", "energy", 14, 0.0), "NG=F": fut("natural gas", "million BTU", "energy", 14, 4e-4, "NG"), "GC=F": fut("gold", "ounces", "metal", 13, 0.0),
@@ -81,7 +81,7 @@ for b, v in B.items():
     rng[b], stat[b] = {}, {}
     for c in ("base", "zero"):
         x = sum(np.cumsum(RUN[json.dumps(r)][c]["paid_m"] - RUN[json.dumps(r)][c]["fee_m"], 1) for r in v); rng[b][c] = [[int(round(y)) for y in np.percentile(x[:, m], (10, 50, 90))] for m in range(12)]; net = sum(RUN[json.dumps(r)][c]["net"] for r in v); assert np.abs(net - x[:, -1]).max() < 1; stat[b][c] = [round(100 * float((net > 0).mean())), round(float(np.median(net))), round(float(net.mean()))]
-CFG.update(books={b: len(v) for b, v in B.items()}, accounts=ACC, sim_range=rng, amendments=[], research=dict(account_list=os.path.relpath(path, LAB), engine="code/c527/acct3.c, slots.py", sha256={f: sha(f"{LAB}/{f}")[:16] for f in ("code/c527/acct3.c", "code/c527/slots.py", os.path.relpath(path, LAB))}, range="6,120 one-year training paths from 2021-2026"))
+CFG.update(books={b: len(v) for b, v in B.items()}, accounts=ACC, sim_range=rng, amendments=old.get("amendments", []), research=dict(account_list=os.path.relpath(path, LAB), engine="code/c527/acct3.c, slots.py", sha256={f: sha(f"{LAB}/{f}")[:16] for f in ("code/c527/acct3.c", "code/c527/slots.py", os.path.relpath(path, LAB))}, range="6,120 one-year training paths from 2021-2026"))
 flat = lambda v: json.dumps(v, ensure_ascii=False); block = lambda v: "{\n" + ",\n".join(f"  {json.dumps(k)}: {flat(x)}" for k, x in v.items()) + "\n }"
 body = ",\n".join(f' {json.dumps(k)}: ' + ("[\n" + ",\n".join("  " + flat(x) for x in v) + "\n ]" if k == "accounts" else block(v) if k in ("futures", "trends", "rates", "sim_range", "research") else flat(v)) for k, v in CFG.items())
 json.loads("{" + body + "}"); open(os.path.join(HERE, "book.json"), "w").write("{\n" + body + "\n}\n")
