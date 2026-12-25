@@ -17,31 +17,78 @@ First day 2026-12-26 (UTC), last day 2027-12-20. Checks: day 14 is 2027-01-08, d
 |---|---|---|---|---|---|
 | P | 6 | $3,644 | $4,977 | 72%, $7,692, $12,997 | 50%, $20, $3,144 |
 | P2 | 11 | $6,444 | $9,958 | 75%, $15,291, $24,533 | 56%, $2,085, $7,209 |
-| P3 | 19 | $12,776 | $26,581 | 75%, $27,157, $43,598 | 55%, $3,150, $10,197 |
+| F | 34 | $21,477 | $69,190 | 80%, $69,546, $92,386 | 64%, $21,762, $36,285 |
 
 ### Accounts
 
 | No. | Account | Strategy | Size | Asks for a payout at | Tries | List price | Sale price | Books | Haircut on payouts, measured edge / no edge |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Hyro One 200K | X | 1.33 | +1.5% | 1 | $1,299 | $1,169.10 | P, P2, P3 | 0.61 / 0.38 |
-| 2 | AquaFunded 100K | 06_oil_trend | 2 | +1.5% | 2 | $472 | $306.80 | P, P2, P3 | 0.75 / 0.75 |
-| 3 | AquaFunded 100K | 06_gas_trend | 2 | +3% | 2 | $472 | $306.80 | P, P2, P3 | 0.80 / 0.80 |
-| 4 | Aqua Elite 100K | XI | 1 | +3% | 1 | $393 | $255.45 | P, P2, P3 | 0.86 / 0.80 |
-| 5 | CFT 50K | 06_silver_trend | 3 | +3% | 2 | $389 | $311.20 | P, P2, P3 | 0.86 / 0.86 |
-| 6 | FTMO US 100K | I | 3 | +3% | 1 | $619 | $619.00 | P, P2, P3 | 0.87 / 0.59 |
-| 7 | CFT 100K | 06_gold_trend | 3 | +3% | 2 | $660 | $528.00 | P2, P3 | 0.88 / 0.88 |
-| 8 | CFT 100K | X | 2.5 | +3% | 2 | $660 | $528.00 | P2, P3 | 0.85 / 0.88 |
-| 9 | AquaFunded 100K | 06_copper_trend | 2 | +3% | 2 | $472 | $306.80 | P2, P3 | 0.70 / 0.70 |
-| 10 | CFT 50K | 06_gas_trend | 3 | +3% | 2 | $389 | $311.20 | P2, P3 | 0.88 / 0.88 |
-| 11 | FTMO US 100K | I | 3 | +3% | 1 | $619 | $619.00 | P2, P3 | 0.87 / 0.59 |
-| 12 | Propr 50K | 06_gold_trend | 3 | +1.5% | 4 | $495 | $346.50 | P3 | 0.88 / 0.88 |
-| 13 | Propr 50K | 06_copper_trend | 3 | +3% | 4 | $495 | $346.50 | P3 | 0.82 / 0.82 |
-| 14 | Propr 50K | 06_gas_trend | 2.5 | +3% | 4 | $495 | $346.50 | P3 | 0.88 / 0.88 |
-| 15 | Propr 50K | 06_oil_trend | 2.5 | +1.5% | 4 | $495 | $346.50 | P3 | 0.84 / 0.84 |
-| 16 | Velotrade 100K | X | 2.22 | +3% | 2 | $769 | $461.40 | P3 | 0.88 / 0.78 |
-| 17 | Velotrade 100K | X | 2.22 | +3% | 2 | $769 | $461.40 | P3 | 0.88 / 0.78 |
-| 18 | FunderPro 200K | 06_fx_trend_fair | 3 | +3% | 2 | $1,565 | $1,564.55 | P3 | 0.74 / 0.74 |
-| 19 | FTMO US 200K | I | 3 | +3% | 2 | $1,249 | $1,249.00 | P3 | 0.87 / 0.59 |
+| 1 | Hyro One 200K | X | 1.33 | +1.5% | 1 | $1,299 | $1,169.10 | P | 0.61 / 0.38 |
+| 2 | AquaFunded 100K | 06_oil_trend | 2 | +1.5% | 2 | $472 | $306.80 | P | 0.75 / 0.75 |
+| 3 | AquaFunded 100K | 06_gas_trend | 2 | +3% | 2 | $472 | $306.80 | P | 0.80 / 0.80 |
+| 4 | Aqua Elite 100K | XI | 1 | +3% | 1 | $393 | $255.45 | P | 0.86 / 0.80 |
+| 5 | CFT 50K | 06_silver_trend | 3 | +3% | 2 | $389 | $311.20 | P | 0.86 / 0.86 |
+| 6 | FTMO US 100K | I | 3 | +3% | 1 | $619 | $619.00 | P | 0.87 / 0.59 |
+| 7 | CFT 100K | 06_gold_trend | 3 | +3% | 2 | $660 | $528.00 | P2 | 0.88 / 0.88 |
+| 8 | CFT 100K | X | 2.5 | +3% | 2 | $660 | $528.00 | P2 | 0.85 / 0.88 |
+| 9 | Hyro One 200K | X | 1.33 | +1.5% | 1 | $1,299 | $1,169.10 | P2 | 0.61 / 0.38 |
+| 10 | AquaFunded 100K | 06_oil_trend | 2 | +1.5% | 2 | $472 | $306.80 | P2 | 0.75 / 0.75 |
+| 11 | AquaFunded 100K | 06_gas_trend | 2 | +3% | 2 | $472 | $306.80 | P2 | 0.80 / 0.80 |
+| 12 | AquaFunded 100K | 06_copper_trend | 2 | +3% | 2 | $472 | $306.80 | P2 | 0.70 / 0.70 |
+| 13 | Aqua Elite 100K | XI | 1 | +3% | 1 | $393 | $255.45 | P2 | 0.86 / 0.80 |
+| 14 | CFT 50K | 06_silver_trend | 3 | +3% | 2 | $389 | $311.20 | P2 | 0.86 / 0.86 |
+| 15 | CFT 50K | 06_gas_trend | 3 | +3% | 2 | $389 | $311.20 | P2 | 0.88 / 0.88 |
+| 16 | FTMO US 100K | I | 3 | +3% | 1 | $619 | $619.00 | P2 | 0.87 / 0.59 |
+| 17 | FTMO US 100K | I | 3 | +3% | 1 | $619 | $619.00 | P2 | 0.87 / 0.59 |
+| 18 | CFT 100K | 06_gas_trend | 3 | +3% | 4 | $660 | $528.00 | F | 0.88 / 0.88 |
+| 19 | CFT 100K | XI | 2.5 | +3% | 4 | $660 | $528.00 | F | 0.85 / 0.88 |
+| 20 | CFT 50K | 06_silver_trend | 3 | +3% | 4 | $389 | $311.20 | F | 0.86 / 0.86 |
+| 21 | CFT 50K | 06_silver_trend | 3 | +3% | 4 | $389 | $311.20 | F | 0.86 / 0.86 |
+| 22 | CFT 100K | 06_silver_trend | 3 | +3% | 4 | $660 | $528.00 | F | 0.85 / 0.85 |
+| 23 | CFT 100K | 06_gas_trend | 3 | +3% | 4 | $660 | $528.00 | F | 0.88 / 0.88 |
+| 24 | CFT 100K | 06_oil_trend | 3 | +3% | 4 | $660 | $528.00 | F | 0.88 / 0.88 |
+| 25 | Propr 50K | 06_gold_trend | 3 | +1.5% | 4 | $495 | $346.50 | F | 0.88 / 0.88 |
+| 26 | Propr 50K | 06_copper_trend | 3 | +3% | 4 | $495 | $346.50 | F | 0.82 / 0.82 |
+| 27 | Propr 50K | 06_gas_trend | 2.5 | +3% | 4 | $495 | $346.50 | F | 0.88 / 0.88 |
+| 28 | Propr 50K | 06_oil_trend | 2.5 | +1.5% | 4 | $495 | $346.50 | F | 0.84 / 0.84 |
+| 29 | Propr 50K | X | 2.5 | +1.5% | 4 | $495 | $346.50 | F | 0.83 / 0.88 |
+| 30 | Propr 50K | 06_silver_trend | 3 | +1.5% | 4 | $495 | $346.50 | F | 0.83 / 0.83 |
+| 31 | Hyro One 200K | X | 1.33 | +1.5% | 1 | $1,299 | $1,169.10 | F | 0.61 / 0.38 |
+| 32 | Velotrade 100K | X | 3 | +3% | 4 | $769 | $461.40 | F | 0.88 / 0.78 |
+| 33 | Velotrade 100K | XI | 2.22 | +3% | 4 | $769 | $461.40 | F | 0.88 / 0.78 |
+| 34 | Velotrade 100K | X | 3 | +3% | 4 | $769 | $461.40 | F | 0.88 / 0.78 |
+| 35 | Velotrade 100K | X | 3 | +3% | 4 | $769 | $461.40 | F | 0.88 / 0.78 |
+| 36 | FunderPro 200K | I>06_commod_trend_fair*1 | 3 | +3% | 2 | $1,565 | $1,564.55 | F | 0.80 / 0.73 |
+| 37 | Aqua Elite 100K | X~06_commod_trend_fair*1 | 1 | +3% | 2 | $393 | $255.45 | F | 0.72 / 0.67 |
+| 38 | AquaFunded 100K | 06_gas_trend | 2 | +3% | 4 | $472 | $306.80 | F | 0.80 / 0.80 |
+| 39 | AquaFunded 100K | 06_gas_trend | 2 | +3% | 4 | $472 | $306.80 | F | 0.80 / 0.80 |
+| 40 | Aqua Elite 100K | XI~06_silver_trend*1 | 1 | +3% | 2 | $393 | $255.45 | F | 0.75 / 0.69 |
+| 41 | Aqua Elite 100K | X~06_gold_trend*1 | 1 | +3% | 2 | $393 | $255.45 | F | 0.82 / 0.77 |
+| 42 | Aqua Elite 100K | XI~06_gold_trend*1 | 1 | +3% | 2 | $393 | $255.45 | F | 0.83 / 0.77 |
+| 43 | Aqua Elite 100K | X~06_silver_trend*1 | 1 | +3% | 2 | $393 | $255.45 | F | 0.75 / 0.69 |
+| 44 | Aqua Elite 100K | XI~06_commod_trend_fair*1 | 1 | +3% | 2 | $393 | $255.45 | F | 0.72 / 0.67 |
+| 45 | FTMO US 200K | I>06_silver_trend*1 | 3 | +3% | 2 | $1,249 | $1,249.00 | F | 0.85 / 0.58 |
+| 46 | FTMO US 100K | I~06_gold_trend*0.5 | 3 | +1.5% | 2 | $619 | $619.00 | F | 0.87 / 0.59 |
+| 47 | FTMO US 100K | I~06_oil_trend*1 | 2.5 | +3% | 2 | $619 | $619.00 | F | 0.85 / 0.58 |
+| 48 | Hypernova Med 50K | 06_gas_trend | 3 | +1.5% | 4 | $675 | $675.00 | F | 0.88 / 0.88 |
+| 49 | Hypernova Med 50K | 06_gas_trend | 3 | +1.5% | 4 | $675 | $675.00 | F | 0.88 / 0.88 |
+| 50 | Hypernova Med 50K | 06_oil_trend | 3 | +1.5% | 4 | $675 | $675.00 | F | 0.85 / 0.85 |
+| 51 | Hypernova Med 50K | XI | 3 | +3% | 4 | $675 | $675.00 | F | 0.83 / 0.88 |
+
+### Most money a firm allows one person
+
+An account that passes while the firm's funded money is used up waits for a free place.
+
+| Firm | Funded | In evaluations | Both together |
+|---|---|---|---|
+| AquaFunded | $400,000 | $800,000 | no limit |
+| Crypto Fund Trader | $300,000 | $600,000 | no limit |
+| FTMO US | $400,000 | $400,000 | $400,000 |
+| FunderPro | $200,000 | $200,000 | $200,000 |
+| Hypernova | $200,000 | $200,000 | $200,000 |
+| HyroTrader | $200,000 | $400,000 | no limit |
+| Propr | $300,000 | $200,000 | no limit |
+| Velotrade | $200,000 | $400,000 | no limit |
 
 ### Plan rules used
 
@@ -57,37 +104,47 @@ First day 2026-12-26 (UTC), last day 2027-12-20. Checks: day 14 is 2027-01-08, d
 | Velotrade 100K | +10%, then +5% | 10% | 5%, the higher of both | -3% | after 14 days, then every 7 | 80% | 5 trading days per step; 5 days of +0.8% per step and before the first payout; payout at most $15,380 for the first 2, the rest is lost; position at most 5x crypto, 5x index, 5x metal, 2x energy, 5x fx |
 | FunderPro 200K | +10%, then +5% | 10% | 5%, balance | -3% | after 14 days, then every 14 | 90% | 4 trading days per step; position at most 0.2x crypto, 2x index, 2x metal, 2x energy, 6x fx |
 | FTMO US 200K | +10%, then +5% | 10% | 5%, balance | -3% | after 14 days, then every 14 | 80% | 4 trading days per step; fee back with payout 1; position at most 1x crypto, 15x index, 9x metal, 9x energy, 30x fx |
+| Hypernova Med 50K | +10% | 7% | 4%, balance | -2.4% | after 0 days, then every 0 | 80% | position at most 5x crypto, 10x index, 5x metal, 5x energy, 10x fx |
 
 ### Strategies in use
 
 | Strategy | What it is | Edge |
 |---|---|---|
-| X | coins: BTC and ETH trend | measured in earlier studies |
-| I | US index swing: S&P 500 and Nasdaq 100 | measured in earlier studies |
-| XI | coins and US index swing together | measured in earlier studies |
-| 06_oil_trend | crude oil trend | none proven |
+| 06_copper_trend | copper trend | none proven |
 | 06_gas_trend | natural gas trend | none proven |
 | 06_gold_trend | gold trend | none proven |
+| 06_oil_trend | crude oil trend | none proven |
 | 06_silver_trend | silver trend | none proven |
-| 06_copper_trend | copper trend | none proven |
-| 06_fx_trend_fair | currency trend: euro, pound, yen, Australian dollar | none proven |
+| I | US index swing: S&P 500 and Nasdaq 100 | measured in earlier studies |
+| I>06_commod_trend_fair*1 | US index swing: S&P 500 and Nasdaq 100 + commodity basket trend while the index rule is flat | measured for the coins or the index part, none proven for the rest |
+| I>06_silver_trend*1 | US index swing: S&P 500 and Nasdaq 100 + silver trend while the index rule is flat | measured for the coins or the index part, none proven for the rest |
+| I~06_gold_trend*0.5 | US index swing: S&P 500 and Nasdaq 100 + half a unit of gold trend | measured for the coins or the index part, none proven for the rest |
+| I~06_oil_trend*1 | US index swing: S&P 500 and Nasdaq 100 + crude oil trend | measured for the coins or the index part, none proven for the rest |
+| X | coins: BTC and ETH trend | measured in earlier studies |
+| XI | coins: BTC and ETH trend + US index swing: S&P 500 and Nasdaq 100 | measured in earlier studies |
+| XI~06_commod_trend_fair*1 | coins: BTC and ETH trend + US index swing: S&P 500 and Nasdaq 100 + commodity basket trend | measured for the coins or the index part, none proven for the rest |
+| XI~06_gold_trend*1 | coins: BTC and ETH trend + US index swing: S&P 500 and Nasdaq 100 + gold trend | measured for the coins or the index part, none proven for the rest |
+| XI~06_silver_trend*1 | coins: BTC and ETH trend + US index swing: S&P 500 and Nasdaq 100 + silver trend | measured for the coins or the index part, none proven for the rest |
+| X~06_commod_trend_fair*1 | coins: BTC and ETH trend + commodity basket trend | measured for the coins or the index part, none proven for the rest |
+| X~06_gold_trend*1 | coins: BTC and ETH trend + gold trend | measured for the coins or the index part, none proven for the rest |
+| X~06_silver_trend*1 | coins: BTC and ETH trend + silver trend | measured for the coins or the index part, none proven for the rest |
 
 ### Simulated range of the gain (after the haircut, list prices), 10% / 50% / 90% of the paths
 
-| Day | P, measured edge | P, no edge | P3, measured edge | P3, no edge |
+| Day | P, measured edge | P, no edge | F, measured edge | F, no edge |
 |---|---|---|---|---|
-| 30 | -$3,644 / -$3,644 / -$3,644 | -$3,644 / -$3,644 / -$3,644 | -$12,776 / -$12,776 / -$10,120 | -$12,776 / -$12,776 / -$10,459 |
-| 60 | -$4,505 / -$4,033 / $776 | -$4,505 / -$4,033 / -$1,466 | -$17,547 / -$14,087 / -$4,732 | -$17,892 / -$14,615 / -$7,266 |
-| 90 | -$4,977 / -$4,033 / $5,242 | -$4,977 / -$4,116 / $1,330 | -$19,669 / -$12,505 / $12,238 | -$20,164 / -$14,565 / $2,340 |
-| 120 | -$4,977 / -$1,581 / $10,103 | -$4,977 / -$3,933 / $4,409 | -$20,245 / -$8,147 / $28,357 | -$21,061 / -$12,694 / $11,191 |
-| 150 | -$4,977 / $466 / $14,831 | -$4,977 / -$2,558 / $7,136 | -$19,756 / -$1,912 / $46,142 | -$21,223 / -$9,356 / $19,279 |
-| 180 | -$4,977 / $2,055 / $19,472 | -$4,977 / -$1,809 / $9,486 | -$18,782 / $4,544 / $62,059 | -$20,707 / -$6,225 / $27,111 |
-| 210 | -$4,977 / $3,616 / $23,727 | -$4,977 / -$1,226 / $11,383 | -$17,487 / $10,265 / $74,974 | -$20,254 / -$3,517 / $32,978 |
-| 240 | -$4,977 / $4,792 / $27,411 | -$4,977 / -$640 / $12,886 | -$15,951 / $15,123 / $88,007 | -$19,569 / -$963 / $38,702 |
-| 270 | -$4,977 / $5,789 / $30,612 | -$4,977 / -$342 / $14,038 | -$15,050 / $19,429 / $100,087 | -$18,978 / $617 / $42,162 |
-| 300 | -$4,977 / $6,614 / $33,617 | -$4,977 / -$161 / $14,993 | -$14,253 / $22,572 / $108,416 | -$18,627 / $1,907 / $45,151 |
-| 330 | -$4,977 / $7,210 / $35,804 | -$4,977 / -$48 / $15,580 | -$13,741 / $24,838 / $116,890 | -$18,538 / $2,633 / $46,805 |
-| 360 | -$4,977 / $7,692 / $37,993 | -$4,977 / $20 / $16,132 | -$13,412 / $27,157 / $124,013 | -$18,409 / $3,150 / $48,431 |
+| 30 | -$3,644 / -$3,644 / -$3,644 | -$3,644 / -$3,644 / -$3,644 | -$21,477 / -$21,477 / -$16,065 | -$21,477 / -$21,477 / -$16,312 |
+| 60 | -$4,505 / -$4,033 / $776 | -$4,505 / -$4,033 / -$1,466 | -$32,505 / -$23,916 / -$725 | -$33,345 / -$25,388 / -$8,516 |
+| 90 | -$4,977 / -$4,033 / $5,242 | -$4,977 / -$4,116 / $1,330 | -$37,707 / -$20,225 / $29,728 | -$39,111 / -$25,526 / $11,564 |
+| 120 | -$4,977 / -$1,581 / $10,103 | -$4,977 / -$3,933 / $4,409 | -$41,140 / -$11,949 / $61,362 | -$43,472 / -$22,965 / $31,372 |
+| 150 | -$4,977 / $466 / $14,831 | -$4,977 / -$2,558 / $7,136 | -$41,932 / -$1,350 / $89,313 | -$46,293 / -$18,147 / $48,743 |
+| 180 | -$4,977 / $2,055 / $19,472 | -$4,977 / -$1,809 / $9,486 | -$41,447 / $10,173 / $116,547 | -$47,365 / -$12,807 / $63,294 |
+| 210 | -$4,977 / $3,616 / $23,727 | -$4,977 / -$1,226 / $11,383 | -$39,300 / $22,348 / $141,533 | -$46,371 / -$6,117 / $76,466 |
+| 240 | -$4,977 / $4,792 / $27,411 | -$4,977 / -$640 / $12,886 | -$34,459 / $34,629 / $166,615 | -$44,154 / $1,875 / $90,856 |
+| 270 | -$4,977 / $5,789 / $30,612 | -$4,977 / -$342 / $14,038 | -$30,258 / $47,721 / $190,476 | -$41,454 / $9,750 / $103,126 |
+| 300 | -$4,977 / $6,614 / $33,617 | -$4,977 / -$161 / $14,993 | -$26,098 / $57,842 / $210,902 | -$39,916 / $15,905 / $114,781 |
+| 330 | -$4,977 / $7,210 / $35,804 | -$4,977 / -$48 / $15,580 | -$23,457 / $65,127 / $227,888 | -$38,523 / $19,773 / $122,464 |
+| 360 | -$4,977 / $7,692 / $37,993 | -$4,977 / $20 / $16,132 | -$22,433 / $69,546 / $241,257 | -$37,966 / $21,762 / $128,162 |
 
 Book P ends ahead in 72% of the simulated years with the measured edge and in 50% with no edge, so a good result is only 1.4 times as likely with the edge as without it.
 <!-- tables:end -->

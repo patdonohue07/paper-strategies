@@ -1,4 +1,4 @@
-"""C527F forward paper log of the C527 prop-account books (registration: c527f/README.md). Log only: no orders, no logins, nothing is bought.
+"""C527F forward paper log of the prop-account books of studies C527 and C528 (registration: c527f/README.md). Log only: no orders, no logins, nothing is bought.
 
 Everything that can change is in c527f/book.json, filled by freeze.py from the research lab: accounts, plan rules, prices, books, strategy
 constants, start date. Three steps a day:
@@ -8,12 +8,15 @@ constants, start date. Three steps a day:
    - I: S&P 500 + Nasdaq 100 swing (C450F k5_positions), changed at the US close; UTC day, the cash index while New York trades and the
      future's change since the last cash close outside those hours;
    - XI: both added; 06_*: trends in oil, gas, silver, gold, copper and four currencies, decided at the close of one trading day, held over the
-     next, settlement to settlement, contract changes handled as in the simulator (research C527 team 06, lib6.py).
-2. Accounts: the simulator's acct3.c for one path with saved state. Differences, because real days are known: stop and target are checked hour by
-   hour, the worst point of an hour first; a stop fills at the worse of its level and that hour's open; a payout arrives a fixed number of days
-   after the request; on a day without trading hours (weekend, holiday) a position only costs its holding fee. No firm failures, no refused
-   payouts, no payout haircut (shown beside the result), and none of the daily shifts the simulator uses to set a strategy's edge.
-3. Books: sums over accounts. An account can belong to several books.
+     next, settlement to settlement, contract changes handled as in the simulator (research C527 team 06, lib6.py);
+   - mixes: several of these in one account, added hour by hour. I~06_gold_trend*0.5 holds the index swing and half a unit of gold, I>06_gold_trend*1
+     holds gold only while the index rule is flat.
+2. Accounts: the simulator's acct4.c for one path with saved state: all accounts of a book at one firm share the firm's limits on funded money, evaluation
+   money and both together. Differences, because real days are known: stop and target are checked hour by hour, the worst point of an hour first; a
+   stop fills at the worse of its level and that hour's open; a payout arrives a fixed number of days after the request; on a day without trading
+   hours (weekend, holiday) a position only costs its holding fee. No firm failures, no refused payouts, no payout haircut (shown beside the
+   result), and none of the daily shifts the simulator uses to set a strategy's edge.
+3. Books: sums over accounts. Every book has accounts of its own.
 State folder: books.csv, accounts.csv, events.csv, signals.csv, tape.csv, summary.md, state.json.
 Usage: python3 c527f/book_logger.py [STATE_DIR]      (C527F_START=YYYY-MM-DD replays another start date)
 """
@@ -31,6 +34,7 @@ LATE, INF, DAY, TOL = 3, float("inf"), timedelta(days=1), CFG["hours_tolerance"]
 for _a in ACC:
     _a["p"] = {**dict.fromkeys(CFG["rule_names"], 0.0), **_a["rules"]}               # rules that are not listed are off
 COIN = {"BTC-USD": "BTC", "ETH-USD": "ETH"}; IDX = {"^GSPC": ("ES=F", "S&P 500"), "^NDX": ("NQ=F", "Nasdaq 100")}
+IDLE = sorted({k for q in CFG["parts"].values() for k in q if k[:5] == "idle|"})    # idle|06_gold_trend: the gold trend, held only while the index rule is flat
 NAME = {**COIN, **{k: v[1] for k, v in IDX.items()}, **{k: v["name"] for k, v in FUT.items()}}
 _get = base.get
 
@@ -127,6 +131,22 @@ def still_open(old, new):
     return sum(min(abs(old[x]), abs(new[x])) for x in old if old[x] * new[x] > 0), sum(map(abs, old.values()))
 
 
+def mixed(d, parts, T):
+    """one day of several strategies in one account, {strategy: share}. Every UTC hour adds the parts: worst points of the same hour add up in full,
+    the last price counts as the best. What a future did before midnight UTC belongs to the first hour, a closed market keeps its last price."""
+    q = [(w, T[k]) for k, w in parts.items()]; live = [(w, r, {}) for w, r in q if r["hours"]]; t0 = datetime.combine(d, datetime.min.time(), timezone.utc); H, last = [], [0.0] * len(live)
+    for _, r, box in live:
+        for i, h in enumerate(r["hours"]):
+            t = r["at"][i] if "at" in r else i; n = t if "at" not in r else 0 if not t else min(max(int((t - t0).total_seconds() // 3600), 0), 23); box.setdefault(n, []).append((*h[:2], r["end"][i] * 1e4 if "at" in r else h[2]))
+    for n in range(24 if live else 0):
+        o = lo = c = 0.0
+        for j, (w, _, box) in enumerate(live):
+            b = box.get(n) or [(last[j],) * 3]; o += w * b[0][0]; lo += w * min(min(v) for v in b); last[j] = b[-1][2]; c += w * last[j]
+        H.append((o / 1e4, lo / 1e4, c / 1e4))
+    add = lambda f: {c: sum(w * r[f].get(c, 0.0) for w, r in q) for c in CLS}; o, y = (sum(w * r["open"][i] for w, r in q) for i in (0, 1)); rest = d.weekday() > 4 and not add("held")["crypto"]
+    m = row(sum(w * r["ret"] for w, r in q), H, add("traded"), add("held"), sum(w * r["fund"] for w, r in q), 1.0 if rest else o / y if y else 0.0, "; ".join(r["note"] for _, r in q if r["note"])); m["active"] &= not rest; return m
+
+
 class Live:
     """public data for the complete UTC days first..last: positions(D) to hold on a day, day(d, ...) = that day's strategy rows."""
     def __init__(s, first, last, now):
@@ -184,7 +204,13 @@ class Live:
         if s.missing(D - DAY):
             return None
         px = {x: q[max(d for d in q if d < D)][-1] for x, q in [(x, s.px[x]) for x in (*COIN, *IDX)] + [(x, s.D[x]) for x in FUT]}
-        return dict(X=s.coins(D), I=s.index(D), **{k: s.trend(k, D) for k in TREND}), px
+        return dict(X=s.coins(D), I=s.index(D), **s.trends(D)), px
+
+    def trends(s, D):
+        """every trend on day D, and those held only while the index rule is flat. A trend is chosen at the settlement of the last US trading day before D,
+        hours before the US close of that day, so it knows the index position after the close before that one (research C528, amendment A7)"""
+        days = s.K5["^GSPC"][0]; f = 0.0 if any(s.index(days[bisect_left(days, D) - 1]).values()) else 1.0; q = {k: s.trend(k, D) for k in TREND}
+        return {**q, **{k: {x: v * f for x, v in q[k[5:]].items()} for k in IDLE}}
 
     def before(s, D):
         """what was held just before day D: coin units per $1, index units per $1 and the futures of the weekday before"""
@@ -194,7 +220,7 @@ class Live:
             if r is None:
                 s.why = f"Binance hours of {y} not published"; return None
             o[c] = q[c] / float(r[1])
-        return dict(X=o, I=s.index(D), **{k: s.trend(k, w) for k in TREND})
+        return dict(X=o, I=s.index(D), **s.trends(w))
 
     def coin_day(s, d, pos, old):
         """UTC day of the coins: yesterday's units until 01:00, today's from then on"""
@@ -246,8 +272,8 @@ class Live:
         """one calendar day of a futures strategy at size 1. Trades are booked on weekdays, as in the simulator; weekends and holidays have no hours."""
         cls = lambda q: {c: sum(abs(v) for x, v in q.items() if FUT[x]["cls"] == c) for c in CLS}; extra = lambda q: sum(abs(v) * FUT[x]["extra"] for x, v in q.items()); hold = [x for x in P if P[x]]
         if d.weekday() > 4:
-            return row(0.0, [], {}, cls(P), 0.0, 1.0)
-        turn = {x: P[x] - old[x] for x in P}; a, b = still_open(old, P); H, note = [], ""
+            return dict(row(0.0, [], {}, cls(P), 0.0, 1.0), open=(sum(map(abs, P.values())),) * 2)
+        turn = {x: P[x] - old[x] for x in P}; a, b = still_open(old, P); H, at, end, note = [], [], [], ""
         ret = -sum(P[x] for x in hold if FUT[x]["cls"] == "metal") * s.usd(d) / 36500 * (3 if d.weekday() == 0 else 1)       # metals: longs pay interest, shorts earn it
         if any(d in s.R[x] for x in P):                                             # a market without a bar that day has its change in the next one
             hold = [x for x in hold if d in s.R[x]]; ret += sum(P[x] * s.R[x][d][0] for x in hold); L = {x: s.leg(x, d, True) for x in hold}; last = dict.fromkeys(hold, 0.0); note = "; ".join(f"{NAME[x]}: contract change" for x in hold if s.R[x][d][1] != x); day = None in L.values()
@@ -257,9 +283,9 @@ class Live:
                 h = [0.0] * 3; dip = 0.0
                 for x in hold:
                     o, hi, lo, cl = L[x].get(t, [last[x]] * 4); p = P[x]; last[x] = cl; w = min(p * hi, p * lo); h[0] += p * o; h[1] += w; h[2] += p * cl if len(hold) > 1 else max(p * hi, p * lo); dip += (min(p * cl, 0.0) - w) ** 2
-                H.append([h[0], min(h[0], h[2], 0.0) - dip ** .5, h[2]] if day and len(hold) > 1 else h)                  # whole-day dips of several markets do not add up in full
-            H = H or [[0.0] * 3]                                                    # open, but flat or in the days around a gas contract change
-        return row(ret, H, cls(turn), cls(P), extra(turn), a / b if b else 0.0, note)
+                H.append([h[0], min(h[0], h[2], 0.0) - dip ** .5, h[2]] if day and len(hold) > 1 else h); at.append(t); end.append(sum(P[x] * last[x] for x in hold))      # whole-day dips of several markets do not add up in full
+            H, at, end = H or [[0.0] * 3], at or [0], end or [0.0]                  # open, but flat or in the days around a gas contract change
+        return dict(row(ret, H, cls(turn), cls(P), extra(turn), a / b if b else 0.0, note), at=at, end=end, open=(a, b))
 
     def day(s, d, pos, old):
         """({strategy: row}, what is held at the end of day d) or None when data are missing. pos = the logged positions, old = held before."""
@@ -273,25 +299,44 @@ class Live:
             H = [[p + q for p, q in zip(*h)] for h in zip(a["H"], b["H"])]; o, y = (p + q for p, q in zip(a["open"], b["open"]))
             T[k] = row(H[-1][2], [] if k == "I" and i["quiet"] else H, dict(crypto=a["turn"], index=b["turn"]), dict(crypto=a["held"], index=b["held"]), a["fund"] + b["fund"], 1.0 if k == "I" and d.weekday() > 4 else o / y if y else 0.0)
             T[k]["active"] &= d.weekday() < 5 or "crypto" in T[k]["held"]            # a weekend counts as a trading day only with coins
-        T.update({k: s.trend_day(k, d, pos[k], old[k]) for k in TREND})
-        return T, dict(X=c["new"], I=i["new"], **{k: pos[k] if d.weekday() < 5 else old[k] for k in TREND})
+            T[k]["open"] = (o, y)
+        T.update({k: s.trend_day(k, d, pos[k], old[k]) for k in (*TREND, *IDLE)}); T.update({k: mixed(d, q, T) for k, q in CFG["parts"].items() if k != "XI"})
+        return {k: v for k, v in T.items() if k not in IDLE}, dict(X=c["new"], I=i["new"], **{k: pos[k] if d.weekday() < 5 else old[k] for k in (*TREND, *IDLE)})
 
 
-# ---------------------------------------------------------------- accounts: acct3.c for one path with saved state, money as a share of the account
+# ---------------------------------------------------------------- accounts: acct4.c for one path with saved state, money as a share of the account
 STEP = dict(ph=0, bal=0.0, peak=0.0, best=0.0, base=0.0, days=0, good=0, npay=0, taken=0.0, due=-1, flat=True, strikes=0)
 
 
 def new_state():
     """act: open; next: day of the next purchase; floor: lowest result allowed; op, parts, age: open result of the position, of its three parts
-    (AquaFunded) and its days; froz: no trading before this day; since: start of the step or payout cycle; asked: payout on its way"""
-    return dict(STEP, act=False, next=0, tries=0, floor=0.0, op=0.0, parts=[0.0] * 3, age=0, asked=0.0, froz=0, since=0, begun=0, fee=0.0, paid=0.0, first=-1, breaches=0, funded=0, extra=0)
+    (AquaFunded) and its days; froz: no trading before this day; since: start of the step or payout cycle; asked: payout on its way; hold: passed,
+    but the firm's funded money is used up, so it waits; waited: days of that"""
+    return dict(STEP, hold=False, waited=0, act=False, next=0, tries=0, floor=0.0, op=0.0, parts=[0.0] * 3, age=0, asked=0.0, froz=0, since=0, begun=0, fee=0.0, paid=0.0, first=-1, breaches=0, funded=0, extra=0)
 
 
-def opening(a, A, d):
-    """start of day d (0 = the first): purchase, monthly fee, payout that arrives. Returns [(event, share of the account, note)]."""
+def place(S, A, funded):
+    """is there room at the firm of account A for its money: funded, or in one more evaluation? Firms limit funded money, evaluations and both together.
+    Every book has accounts of its own, so only the accounts of the same book count."""
+    L = CFG["limits"].get(A["firm"])
+    if not L:
+        return True
+    on = [(Q["account"], a, a["ph"] >= Q["p"]["steps"] and not a["hold"]) for Q in ACC if Q["firm"] == A["firm"] and Q["books"] == A["books"] and Q is not A for a in [S["acc"][str(Q["id"])]] if a["act"]]; f, e = (sum(B for B, _, g in on if g == w) for w in (True, False)); B = A["account"]
+    return (f + B <= (L[0] or INF) if funded else e + B <= (L[1] or INF)) and e + f + B <= (L[2] or INF)
+
+
+def opening(a, A, d, room=lambda A, funded: True):
+    """start of day d (0 = the first): purchase, monthly fee, payout that arrives, a free place for an account that passed and waited. A purchase
+    without room at the firm is tried again the next day. Returns [(event, share of the account, note)]."""
     p, ev = A["p"], []
     if not a["act"] and d == a["next"] and d <= p["last_day"] and a["tries"] < p["tries"]:
+        if not room(A, not p["steps"]):
+            a["next"] = d + 1; return ev
         a.update(STEP, act=True, tries=a["tries"] + 1, fee=a["fee"] + p["fee"], floor=-(p["loss_eval"] if p["steps"] else p["loss_funded"]), froz=d, since=d, begun=d, funded=a["funded"] if p["steps"] else 1); ev.append(("purchase", -p["fee"], f"try {a['tries']} of {p['tries']:.0f}"))
+    if a["act"] and a["hold"]:
+        if not room(A, True):
+            a["waited"] += 1; return ev
+        a.update(hold=False, froz=d + 3, since=d + 3, funded=1, fee=a["fee"] + p["activation"]); ev.append(("funded place free", None, f"{a['waited']} days waited so far")); return ev
     if a["act"] and a["ph"] < p["steps"] and p["monthly"] > 0 and d > a["begun"] and (d - a["begun"]) % 30 == 0:
         a["fee"] += p["monthly"]; ev.append(("monthly fee", -p["monthly"], ""))
     if a["act"] and a["due"] == d:
@@ -302,7 +347,7 @@ def opening(a, A, d):
 
 
 def trades(a, d):
-    return a["act"] and a["due"] < 0 and d >= a["froz"]
+    return a["act"] and not a["hold"] and a["due"] < 0 and d >= a["froz"]
 
 
 def size(a, A):
@@ -366,7 +411,7 @@ def parts_open(a, p, need):
     return min(a["age"] + 1, 3) if p["good_mode"] == 1 and a["good"] < need else 3
 
 
-def closing(a, A, d, R, lag=PAY_DAYS):
+def closing(a, A, d, R, lag=PAY_DAYS, room=lambda A, funded: True):
     """day d of one account. Returns (P&L as a share of the account, [(event, share, note)])."""
     p, out = A["p"], []
     if not trades(a, d):
@@ -400,8 +445,10 @@ def closing(a, A, d, R, lag=PAY_DAYS):
             break
         if ev and a["days"] >= p["min_days"] and a["good"] >= need and bal + z * b - c >= goal and (p["cons_eval"] <= 0 or max(a["best"], goal - bal) <= p["cons_eval"] * goal + 1e-9):
             y = goal - bal; a.update(ph=a["ph"] + 1, bal=0.0, peak=0.0, best=0.0, base=0.0, days=0, good=0, flat=True, froz=d + 3, since=d + 3); a["floor"] = -(p["loss_eval"] if a["ph"] < p["steps"] else p["loss_funded"]); out.append(("step passed", None, f"step {a['ph']}, {at}"))
-            if a["ph"] == p["steps"]:
+            if a["ph"] == p["steps"] and room(A, True):
                 a.update(funded=1, fee=a["fee"] + p["activation"])
+            elif a["ph"] == p["steps"]:
+                a["hold"] = True; out.append(("waits for a funded place", None, "the firm's funded money is used up"))
             return y, out
     if not stopped:
         g = z * ret; y = min(g - c, p["daycap_funded"]) if not ev and p["daycap_funded"] > 0 else g - c; a["bal"] += y; a["op"] += g; a["flat"] = False
@@ -445,20 +492,20 @@ def stage(a, A, t):
     """what account a is doing on day t (0 = the first)"""
     p = A["p"]
     if not a["act"]:
-        return "waits for the next try" if t <= a["next"] <= p["last_day"] and a["tries"] < p["tries"] else "ended"
-    return f"step {a['ph'] + 1} of {p['steps']:.0f}" if a["ph"] < p["steps"] else "payout on its way" if a["due"] >= 0 else "funded"
+        return f"waits for {'the next try' if a['tries'] else 'room at the firm'}" if t <= a["next"] <= p["last_day"] and a["tries"] < p["tries"] else "ended"
+    return f"step {a['ph'] + 1} of {p['steps']:.0f}" if a["ph"] < p["steps"] else "passed, waits for a funded place" if a["hold"] else "payout on its way" if a["due"] >= 0 else "funded"
 
 
 def signal_rows(a, A, t, pos, px, old):
     """[stage, instrument, side, units, $ notional, last price, stop $, target $, note] of one account for day t, known before the day starts"""
     p, B, day = A["p"], A["account"], lambda n: (START + DAY * n).isoformat(); st = stage(a, A, t)
     if not trades(a, t):
-        n = "" if st == "ended" else f"next try {day(a['next'])}" if not a["act"] else f"payout due {day(a['due'])}" if a["due"] >= 0 else f"starts {day(a['froz'])}"
+        n = "" if st == "ended" or a["hold"] else f"next try {day(a['next'])}" if not a["act"] else f"payout due {day(a['due'])}" if a["due"] >= 0 else f"starts {day(a['froz'])}"
         return [[st, "", "flat", "", "", "", "", "", n]]
     share = {}; H = {}; before = {}
-    for k in CFG["parts"].get(A["strategy"], [A["strategy"]]):                      # XI = X and I
+    for k, w in CFG["parts"].get(A["strategy"], {A["strategy"]: 1.0}).items():      # XI = X and I
         for x, v in pos[k].items():
-            c = "crypto" if x in COIN else "index" if x in IDX else FUT[x]["cls"]; share[x] = v * px[x] if x in IDX else v; before[x] = old[k][x] * (1 if x in FUT else px[x]); H[c] = H.get(c, 0.0) + abs(share[x])
+            c = "crypto" if x in COIN else "index" if x in IDX else FUT[x]["cls"]; u = w * (v * px[x] if x in IDX else v); share[x] = share.get(x, 0.0) + u; before[x] = before.get(x, 0.0) + w * old[k][x] * (1 if x in FUT else px[x]); H[c] = H.get(c, 0.0) + abs(u)
     o, y = still_open(before, share); rest = (START + DAY * t).weekday() > 4 and all(x in FUT for x in share); a, need = dict(a, parts=list(a["parts"])), needed(a, p); _, again = morning(a, p, o / y if y and not rest else 1.0, need, rest); k = parts_open(a, p, need)
     z = size(a, A); f = z * leverage(A, H, z) * k / 3; note = "; ".join(["market closed, changes at the next open"] * rest + [f"{k} of 3 parts open"] * (k < 3) + ["close and reopen at the reset"] * again)
     stop = max(levels(a, p, a["op"])[0], a["floor"]); goal = p[f"target{a['ph'] + 1}"] - a["bal"] if a["ph"] < p["steps"] and a["days"] + 1 >= p["min_days"] and a["good"] >= need else None; tail = [money((a["bal"] - stop) * B), "" if goal is None else money(goal * B), note]
@@ -469,7 +516,7 @@ def book_row(d, day, b, S):
     """one book: what was paid and received so far, and the same result with the payouts cut by the simulator's haircuts"""
     q = [(A, S["acc"][str(A["id"])]) for A in ACC if b in A["books"]]; add = lambda f: money(sum(f(A, a) * A["account"] for A, a in q)); on = [(A, a) for A, a in q if a["act"]]
     return [d, day, b, add(lambda A, a: a["paid"] - a["fee"]), add(lambda A, a: a["fee"]), add(lambda A, a: a["paid"]), add(lambda A, a: a["asked"] if a["due"] >= 0 else 0.0), add(lambda A, a: a["paid"] * A["haircut"]["base"] - a["fee"]), add(lambda A, a: a["paid"] * A["haircut"]["zero"] - a["fee"]),
-            money(sum(a["tries"] * A["sale_price"] for A, a in q)), len(q), len(on), sum(a["ph"] >= A["p"]["steps"] for A, a in on), sum(a["breaches"] for _, a in q), sum(a["tries"] for _, a in q)]
+            money(sum(a["tries"] * A["sale_price"] for A, a in q)), len(q), sum(not a["hold"] for _, a in on), sum(a["ph"] >= A["p"]["steps"] and not a["hold"] for A, a in on), sum(a["breaches"] for _, a in q), sum(a["tries"] for _, a in q)]
 
 
 def account_row(a, A, t, y):
@@ -488,7 +535,7 @@ def tape_row(r):
 
 def summary(S):
     """plain status page: every book now, the 30-day comparison with the simulated range, and every account"""
-    n = S["next"]; o = ["# C527F: paper log of the C527 prop-account books", "", f"Days logged: {n} of {HORIZON} (first day {S['start']}). Paper only: no orders, nothing bought. Main number: gain of book {CFG['main_book']} after {HORIZON} days.", "",
+    n = S["next"]; o = ["# C527F: paper log of the prop-account books of studies C527 and C528", "", f"Days logged: {n} of {HORIZON} (first day {S['start']}). Paper only: no orders, nothing bought. Main number: gain of book {CFG['main_book']} after {HORIZON} days.", "",
                         "| Book | Gain | Fees paid | Payouts received | On the way | Gain after the simulator's haircut | Accounts trading | Funded | Lost |", "|---|---|---|---|---|---|---|---|---|"]
     for b in BOOKS:
         r = book_row("", n, b, S); o.append(f"| {b} | {usd(r[3])} | {usd(r[4])} | {usd(r[5])} | {usd(r[6])} | {usd(r[7])} | {r[11]} of {r[10]} | {r[12]} | {r[13]} |")
@@ -498,7 +545,7 @@ def summary(S):
             v = S["blocks"][b]
             if len(v) >= q:
                 f = lambda k: " / ".join(usd(x) for x in R[k][q - 1]); lo, _, hi = R["base"][q - 1]; o.append(f"| {30 * q} | {b} | {usd(v[q - 1])} | {f('base')} | {f('zero')} | {'below' if v[q - 1] < lo else 'above' if v[q - 1] > hi else 'inside'} |")
-    o += ["", "## Accounts", "", "| No. | Account | Strategy | Books | Now | Result | Fees | Payouts |", "|---|---|---|---|---|---|---|---|"]
+    o += ["", "## Accounts", "", "| No. | Account | Strategy | Book | Now | Result | Fees | Payouts |", "|---|---|---|---|---|---|---|---|"]
     for A in ACC:
         a = S["acc"][str(A["id"])]; B = A["account"]; o.append(f"| {A['id']} | {A['slot']} | {A['strategy']} | {', '.join(A['books'])} | {stage(a, A, n)} | {a['bal']:+.1%} | {usd(a['fee'] * B)} | {usd(a['paid'] * B)} |")
     return "\n".join(o) + "\n"
@@ -539,7 +586,7 @@ def run(stdir, feed, now):
         raise SystemExit("::error::C527F: accounts were added or removed after the start; that needs a new log with a new start date")
     if S["next"] >= HORIZON or S["opened"] >= T:
         print(f"the {HORIZON} days are over" if S["next"] >= HORIZON else "nothing new to log"); return
-    day = lambda t: START + DAY * t; F = feed(day(S["next"]), day(min(T, HORIZON) - 1), now); out = {k: [] for k in HEAD}; k0 = None
+    room = lambda A, funded: place(S, A, funded); day = lambda t: START + DAY * t; F = feed(day(S["next"]), day(min(T, HORIZON) - 1), now); out = {k: [] for k in HEAD}; k0 = None
     def note(t, time_, A, ev):
         for w, v, n in ev:
             a = S["acc"][str(A["id"])]; out["events"].append([str(day(t)), time_, t + 1, A["id"], A["slot"], A["strategy"], a["tries"], w, "" if v is None else money(v * A["account"]), n]); print(day(t), f"account {A['id']} {A['slot']} {A['strategy']}:", w, "" if v is None else usd(v * A["account"], 2), n, flush=True)
@@ -551,14 +598,14 @@ def run(stdir, feed, now):
                 break
             S["held"], px = q; S["held"]["I"] = S["old"]["I"]; k0 = k0 or (iso, "00:00")      # index: what is held overnight; it changes at the next US close
             for A in ACC:
-                a = S["acc"][str(A["id"])]; note(t, "00:00", A, opening(a, A, t)); out["signals"] += [[iso, t + 1, A["id"], A["slot"], A["firm"], A["strategy"]] + r for r in signal_rows(a, A, t, S["held"], px, S["old"])]
+                a = S["acc"][str(A["id"])]; note(t, "00:00", A, opening(a, A, t, room)); out["signals"] += [[iso, t + 1, A["id"], A["slot"], A["firm"], A["strategy"]] + r for r in signal_rows(a, A, t, S["held"], px, S["old"])]
             S["opened"] = t
         r = F.day(d, S["held"], S["old"]) if t < T else None
         if not r:
             break
         k0 = k0 or (iso, "24:00"); R, S["old"] = r; out["tape"] += [[iso, t + 1, k] + tape_row(v) for k, v in R.items()]
         for A in ACC:
-            a = S["acc"][str(A["id"])]; y, ev = closing(a, A, t, R[A["strategy"]]); note(t, "24:00", A, ev); out["accounts"].append([iso, t + 1] + account_row(a, A, t, y))
+            a = S["acc"][str(A["id"])]; y, ev = closing(a, A, t, R[A["strategy"]], room=room); note(t, "24:00", A, ev); out["accounts"].append([iso, t + 1] + account_row(a, A, t, y))
         for b in BOOKS:
             q = book_row(iso, t + 1, b, S); out["books"].append(q); S["blocks"][b] += [q[7]] if (t + 1) % 30 == 0 else []
         S["next"] = t + 1
