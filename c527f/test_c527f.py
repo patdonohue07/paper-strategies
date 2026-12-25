@@ -80,6 +80,23 @@ def test_hours():
     print("ok hours: stop, jump, target, closed market, payout request")
 
 
+def test_payout_rules():
+    """rules of amendment A1: a payout is asked for and sized by what is left after closing the position; a fixed fee per payout; no payout while the worst
+    day since the last one is larger than the best; a best day that counts for the life of the account; the last allowed payout ends the account and it is
+    bought again like a lost one; a plan that pays one fixed sum for passing."""
+    up = lambda r: (r, [(0, min(r, 0) * 1e4, max(r, 0) * 1e4)]); on = dict(ph=1, funded=1, floor=-.1); pay = lambda ev: ev.count("payout request")
+    A = account(); A["costs"] = [[.001] + [0.0] * 5, [0.0] * 6]; a, ev = live_day(A, up(.0005), bal=.0302, flat=False, **on); assert not pay(ev) and NEAR(a["bal"], .0307, 1e-9), "3.07% before and 2.97% after closing costs is no payout yet"
+    a, ev = live_day(A, up(.0015), bal=.0302, flat=False, **on); assert pay(ev) == 1 and NEAR(a["asked"], .8 * .0307, 1e-9) and NEAR(a["bal"], 0, 1e-9), (ev, a)
+    a, ev = live_day(account(pay_fee=.0004), up(.04), **on); assert pay(ev) == 1 and NEAR(a["asked"], .8 * .04 - .0004, 1e-9)
+    a, ev = live_day(account(win_ge_loss=1), up(-.02), up(.015), bal=.04, **on); assert not pay(ev), ev
+    a, ev = live_day(account(win_ge_loss=1), up(-.02), up(.015), up(.021), bal=.04, **on); assert pay(ev) == 1 and ev[-1] == "payout request"
+    for life, best in ((0, 0.0), (1, .04)):
+        a, ev = live_day(account(best_for_life=life), up(.04), *[(0.0, [])] * B.PAY_DAYS, bal=0.0, **on); assert "payout received" in ev and a["best"] == best and a["worst"] == 0, (life, a)
+    a, ev = live_day(account(max_payouts=1, breach_wait=5), up(.04), *[(0.0, [])] * (B.PAY_DAYS + 5), **on); assert ev[-3:] == ["payout received", "ended", "purchase"] and a["tries"] == 2 and a["ph"] == 0, (ev, a)
+    a, ev = live_day(account(award=.08, max_payouts=1, breach_wait=5), up(.12), *[(0.0, [])] * (B.PAY_DAYS + 5)); assert ev == ["purchase", "step passed", "payout request", "payout received", "ended", "purchase"] and NEAR(a["paid"], .08, 1e-9) and a["tries"] == 2, (ev, a)
+    print("ok payout rules: closing cost, fixed fee, worst day against best day, best day for life, last payout, one sum for passing")
+
+
 def test_mixed():
     """several strategies in one account: return, trades and positions are the sums of the parts, and so are the worst point and the last price of every UTC
     hour, so a mix never looks better than its parts did in the same hour. Futures hours before midnight UTC belong to the first hour."""
@@ -229,6 +246,6 @@ if __name__ == "__main__":
     if "--files" in sys.argv:
         recompute(sys.argv[sys.argv.index("--files") + 1])
     else:
-        test_hours(); test_mixed(); test_idle(); test_places(); test_engine(); test_files()
+        test_hours(); test_payout_rules(); test_mixed(); test_idle(); test_places(); test_engine(); test_files()
         if "--live" in sys.argv:
             test_live()

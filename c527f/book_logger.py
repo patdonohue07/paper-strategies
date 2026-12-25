@@ -305,7 +305,7 @@ class Live:
 
 
 # ---------------------------------------------------------------- accounts: acct9.c (research C529) for one path with saved state, money as a share of the account
-STEP = dict(ph=0, bal=0.0, peak=0.0, best=0.0, base=0.0, days=0, good=0, npay=0, taken=0.0, due=-1, flat=True, strikes=0, lock=False)
+STEP = dict(ph=0, bal=0.0, peak=0.0, best=0.0, worst=0.0, base=0.0, days=0, good=0, npay=0, taken=0.0, due=-1, flat=True, strikes=0, lock=False)
 
 
 def new_state():
@@ -341,9 +341,9 @@ def opening(a, A, d, room=lambda A, funded: True):
     if a["act"] and a["ph"] < p["steps"] and p["monthly"] > 0 and d > a["begun"] and (d - a["begun"]) % 30 == 0:
         a["fee"] += p["monthly"]; ev.append(("monthly fee", -p["monthly"], ""))
     if a["act"] and a["due"] == d:
-        a.update(due=-1, paid=a["paid"] + a["asked"], first=d if a["first"] < 0 else a["first"], npay=a["npay"] + 1, since=d, good=0, best=0.0, base=a["bal"], floor=0.0 if p["floor_to_start"] > 0 and a["floor"] < 0 else a["floor"]); ev.append(("payout received", a["asked"], f"number {a['npay']}"))
+        a.update(due=-1, paid=a["paid"] + a["asked"], first=d if a["first"] < 0 else a["first"], npay=a["npay"] + 1, since=d, good=0, best=a["best"] if p["best_for_life"] > 0 else 0.0, worst=0.0, base=a["bal"], floor=0.0 if p["floor_to_start"] > 0 and a["floor"] < 0 else a["floor"]); ev.append(("payout received", a["asked"], f"number {a['npay']}"))
         if a["npay"] >= p["max_payouts"]:
-            a.update(act=False, next=-1); ev.append(("ended", None, "last payout this plan allows"))
+            a.update(act=False, next=d + int(p["breach_wait"])); ev.append(("ended", None, "last payout this plan allows"))      # bought again like a lost one
     return ev
 
 
@@ -446,8 +446,10 @@ def closing(a, A, d, R, lag=PAY_DAYS, firm=None):
         a.update(act=False, bal=bal + g, breaches=a["breaches"] + 1, next=d + int(p["breach_wait"])); firm[1] += g * B; out.append(("account lost", None, note)); return g, out
     def passed(q, at):
         """the step is passed; q: the last gain that counts"""
-        firm[1] += q * B; a.update(ph=a["ph"] + 1, bal=0.0, peak=0.0, best=0.0, base=0.0, days=0, good=0, strikes=0, flat=True, lock=False, froz=d + 3, since=d + 3); a["floor"] = -(p["loss_eval"] if a["ph"] < p["steps"] else p["loss_funded"]); out.append(("step passed", None, f"step {a['ph']}, {at}"))
-        if a["ph"] == p["steps"] and L[0] and firm[0] + B > L[0] + 1:
+        firm[1] += q * B; a.update(ph=a["ph"] + 1, bal=0.0, peak=0.0, best=0.0, worst=0.0, base=0.0, days=0, good=0, strikes=0, flat=True, lock=False, froz=d + 3, since=d + 3); a["floor"] = -(p["loss_eval"] if a["ph"] < p["steps"] else p["loss_funded"]); out.append(("step passed", None, f"step {a['ph']}, {at}"))
+        if a["ph"] == p["steps"] and p["award"] > 0:                                 # passing pays one fixed sum, then the account ends
+            a.update(funded=1, asked=p["award"], due=d + lag); out.append(("payout request", a["asked"], "one fixed sum for passing"))
+        elif a["ph"] == p["steps"] and L[0] and firm[0] + B > L[0] + 1:
             a["hold"] = True; out.append(("waits for a funded place", None, "the firm's funded money is used up"))
         elif a["ph"] == p["steps"]:
             firm[0] += B; a.update(funded=1, fee=a["fee"] + p["activation"])
@@ -516,7 +518,7 @@ def closing(a, A, d, R, lag=PAY_DAYS, firm=None):
         a["parts"] = [v + (full - c) / 3 if mode == 1 and a["age"] >= k else v for k, v in enumerate(a["parts"])]; a["age"] += 1; a["bal"] -= whole * cut
         if late and R["kept"] < 1:
             today = shrink(a, p, R["kept"], need, today)
-    a["best"] = max(a["best"], y)
+    a["best"], a["worst"] = max(a["best"], y), min(a["worst"], y)
     if mode == 0:
         a["good"] += y >= gs and y > 0
     elif not stopped and a["good"] < need:                                          # close and reopen one part or a slice, so that its profit counts
@@ -529,14 +531,15 @@ def closing(a, A, d, R, lag=PAY_DAYS, firm=None):
         a["peak"] = max(a["peak"], a["bal"]); a["floor"] = max(a["floor"], min(a["peak"] - loss, lock))
     if a["bal"] <= a["floor"]:
         y = a["bal"] - bal; a["bal"] = bal; firm[1] -= y * B; return lost(y, "maximum loss at the end of the day")
-    if a["ph"] == p["steps"] and a["bal"] >= p["keep"] + p["ask"] and d - a["since"] >= p["cycle_wait" if a["npay"] else "first_wait"] and a["good"] >= need and (p["cons_funded"] <= 0 or a["best"] <= p["cons_funded"] * (a["bal"] - a["base"]) + 1e-9) and a["taken"] < p["total_cap"] and (p["min_new"] <= 0 or a["bal"] - a["base"] >= p["min_new"] - 1e-12):
+    nb = a["bal"] - (0.0 if a["flat"] else whole)                                    # what is left once everything is closed: the request, its conditions and its amount use this
+    if a["ph"] == p["steps"] and nb >= p["keep"] + p["ask"] and d - a["since"] >= p["cycle_wait" if a["npay"] else "first_wait"] and a["good"] >= need and (p["cons_funded"] <= 0 or a["best"] <= p["cons_funded"] * (nb - a["base"]) + 1e-9) and a["taken"] < p["total_cap"] and (p["min_new"] <= 0 or nb - a["base"] >= p["min_new"] - 1e-12) and (p["win_ge_loss"] <= 0 or a["best"] >= -a["worst"]):
         most, split = p["cap"] + a["npay"] * p["cap_step"] if p["cap_first"] <= 0 or a["npay"] < p["cap_first"] else 1e9, p["strike_split"] if p["strike_split"] > 0 and a["strikes"] else p["split"]; most = min(most, p["cap_max"]) if p["cap_max"] > 0 else most
         if p["payout_steps"] > 0:
             k = 3 if a["good"] >= 13 else 2 if a["good"] >= 8 else 1; most, split = p["cap"] * k / 3, p["split"] * (1, .8, .9, 1)[k]
-        want = (a["bal"] - p["keep"]) * p["take"]; q = min(want, most, p["total_cap"] - a["taken"]); refund = p["refund_at"] > 0 and a["npay"] == p["refund_at"] - 1; left = a["bal"] - (want if p["forfeit"] > 0 and want > most else q)
+        want = (nb - p["keep"]) * p["take"]; q = min(want, most, p["total_cap"] - a["taken"]); refund = p["refund_at"] > 0 and a["npay"] == p["refund_at"] - 1; left = nb - (want if p["forfeit"] > 0 and want > most else q)
         if p["reanchor"] > 0:
             a.update(peak=left, floor=left - p["loss_funded"])
-        a.update(taken=a["taken"] + q, asked=split * q + (p["fee"] if refund else 0.0), bal=left - (0.0 if a["flat"] else whole), due=d + lag, flat=True); out.append(("payout request", a["asked"], f"profit share of {split:.0%}" + " with the fee refund" * refund))
+        a.update(taken=a["taken"] + q, asked=max(0.0, split * q - p["pay_fee"]) + (p["fee"] if refund else 0.0), bal=left, due=d + lag, flat=True); out.append(("payout request", a["asked"], f"profit share of {split:.0%}" + " with the fee refund" * refund))
     return y, out
 
 

@@ -4,7 +4,7 @@
 
 **Question:** do these books, run by the same account rules as the simulator but on new days, land inside the range the simulator gives?
 
-**Lists** from study C529, 25 December 2026, only accounts a program may trade: P (at most $5,000 of fees), P2 (at most $10,000) and F, every account that adds money on average in the
+**Lists** from study C529 with its amendment A1 (25 December 2026, afternoon: account rules read again and corrected), only accounts a program may trade: P (at most $5,000 of fees), P2 (at most $10,000) and F, every account that adds money on average in the
 simulator, up to the limits of each firm. P is the main book. Every book has accounts of its own, so the same kind of account can be in more than one book.
 
 <!-- tables:start -->
@@ -16,79 +16,84 @@ First day 2026-12-26 (UTC), last day 2027-12-20. Checks: day 14 is 2027-01-08, d
 
 | Book | Accounts | Fees on day one | Fees at most | Simulated, measured edge: ahead, median, mean | Simulated, no edge: ahead, median, mean |
 |---|---|---|---|---|---|
-| P | 2 | $1,543 | $4,920 | 63%, $5,511, $13,119 | 56%, $1,860, $8,393 |
-| P2 | 3 | $2,410 | $9,640 | 72%, $15,480, $25,308 | 65%, $8,289, $15,854 |
-| F | 60 | $51,408 | $376,499 | 82%, $193,767, $234,757 | 69%, $89,066, $122,684 |
+| P | 2 | $1,459 | $4,584 | 63%, $5,009, $11,856 | 56%, $1,792, $7,813 |
+| P2 | 2 | $1,510 | $9,576 | 77%, $14,623, $19,570 | 71%, $9,406, $13,794 |
+| F | 66 | $58,174 | $406,194 | 82%, $183,428, $220,836 | 71%, $92,217, $123,884 |
 
 ### Accounts
 
 | No. | Account | Strategy | Size | Asks for a payout at | Tries | List price | Sale price | Book | Haircut on payouts, measured edge / no edge |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | FundingPips 1-Step 100K | I>06_silver_trend*1//I~06_silver_trend*1@3 | 3 | +3% | 2 | $626 | $488.00 | P | 0.80 / 0.75 |
-| 2 | Atlas 2-Step 200K | I>06_gas_trend*1//I>06_gas_trend*1@2.22 | 3 | +3% | 4 | $917 | $917.00 | P | 0.86 / 0.80 |
-| 3 | FundingPips 1-Step 100K | I>06_silver_trend*1//I~06_silver_trend*1@3 | 3 | +3% | 4 | $626 | $488.00 | P2 | 0.80 / 0.75 |
-| 4 | Atlas 2-Step 200K | I>06_gas_trend*1//I>06_gas_trend*1@2.22 | 3 | +3% | 4 | $917 | $917.00 | P2 | 0.86 / 0.80 |
-| 5 | Atlas 1-Step 200K | I>06_gas_trend*1//I>06_silver_trend*1@1.67 | 3 | +5% | 4 | $867 | $867.00 | P2 | 0.80 / 0.75 |
-| 6 | Atlas 1-Step 200K | I~06_gold_trend*1//I~06_gold_trend*1@1.67 | 3 | +3% | 8 | $867 | $867.00 | F | 0.86 / 0.80 |
-| 7 | Atlas 1-Step 200K | I~06_gold_trend*1//I~06_gold_trend*1@1.67 | 3 | +3% | 8 | $867 | $867.00 | F | 0.86 / 0.80 |
-| 8 | Atlas 2-Step 200K | I>06_gas_trend*1//I>06_silver_trend*1@3 | 3 | +3% | 8 | $917 | $917.00 | F | 0.80 / 0.75 |
-| 9 | Atlas 1-Step 200K | 06_gas_trend//I>06_gold_trend*1@2.22 | 3 | +1.5% | 8 | $867 | $867.00 | F | 0.80 / 0.80 |
-| 10 | Atlas 2-Step 200K | I>06_gas_trend*1 | 3 | +5% | 8 | $917 | $917.00 | F | 0.86 / 0.80 |
-| 11 | Atlas 1-Step 200K | I>06_gas_trend*1//I>06_oil_trend*1@2.22 | 3 | +3% | 8 | $867 | $867.00 | F | 0.83 / 0.77 |
-| 12 | FundingPips 1-Step 100K | XI~06_silver_trend*1//I~06_silver_trend*1@3 | 3 | +1.5% | 8 | $626 | $488.00 | F | 0.80 / 0.75 |
-| 13 | FundingPips 1-Step 100K | XI~06_silver_trend*1//I~06_silver_trend*1@3 | 3 | +1.5% | 8 | $626 | $488.00 | F | 0.80 / 0.75 |
-| 14 | FundingPips 1-Step 100K | XI~06_silver_trend*1//I~06_silver_trend*1@3 | 3 | +1.5% | 8 | $626 | $488.00 | F | 0.80 / 0.75 |
-| 15 | FundingPips 1-Step 100K | XI~06_silver_trend*1//I~06_silver_trend*1@3 | 3 | +1.5% | 8 | $626 | $488.00 | F | 0.80 / 0.75 |
-| 16 | Blue Guardian 2-Step 200K | I>06_oil_trend*1//I>06_silver_trend*1@3 | 3 | +1.5% | 8 | $930 | $697.50 | F | 0.80 / 0.75 |
-| 17 | Blue Guardian 2-Step 200K | I>06_oil_trend*1//I~06_silver_trend*1@3 | 3 | +5% | 8 | $930 | $697.50 | F | 0.80 / 0.75 |
-| 18 | Blue Guardian 2-Step 200K | I>06_silver_trend*1 | 3 | +1.5% | 8 | $930 | $697.50 | F | 0.80 / 0.75 |
-| 19 | Blue Guardian 2-Step 200K | X~06_silver_trend*1//I~06_silver_trend*1@3 | 1.33 | +5% | 8 | $930 | $697.50 | F | 0.80 / 0.75 |
-| 20 | Blue Guardian 2-Step 200K | I>06_gold_trend*1//I>06_silver_trend*1@3 | 2.22 | +1.5% | 8 | $930 | $697.50 | F | 0.80 / 0.75 |
-| 21 | Blue Guardian 2-Step 200K | X~06_silver_trend*1//I~06_silver_trend*1@3 | 1.33 | +5% | 8 | $930 | $697.50 | F | 0.80 / 0.75 |
-| 22 | AquaFunded 200K | I~06_gold_trend*1//I>06_gold_trend*1@2.22 | 2 | +3% | 8 | $947 | $615.55 | F | 0.86 / 0.80 |
-| 23 | AquaFunded 200K | I>06_gold_trend*1//I>06_gold_trend*1@2.22 | 2 | +3% | 8 | $947 | $615.55 | F | 0.86 / 0.80 |
-| 24 | AquaFunded 200K | 06_silver_trend//I~06_gold_trend*1@1.67 | 2 | +1.5% | 8 | $947 | $615.55 | F | 0.75 / 0.75 |
-| 25 | AquaFunded 200K | X~06_silver_trend*1//I>06_gold_trend*1@2.22 | 1.67 | +3% | 8 | $947 | $615.55 | F | 0.80 / 0.75 |
-| 26 | Aqua 1-Step Flex 100K | X~06_silver_trend*1//I~06_silver_trend*1@2.22 | 2 | +1.5% | 8 | $749 | $486.85 | F | 0.80 / 0.75 |
-| 27 | Aqua 1-Step Flex 100K | X~06_silver_trend*1//I~06_silver_trend*1@2.22 | 2 | +1.5% | 8 | $749 | $486.85 | F | 0.80 / 0.75 |
-| 28 | AquaFunded 200K | I~06_oil_trend*1//I~06_silver_trend*1@1.67 | 2 | +5% | 8 | $947 | $615.55 | F | 0.80 / 0.75 |
-| 29 | FTMO US 200K | I~06_gold_trend*1//I~06_silver_trend*1@3 | 2.5 | +5% | 8 | $1,249 | $1,249.00 | F | 0.85 / 0.58 |
-| 30 | FTMO US 200K | I~06_gold_trend*1//I~06_silver_trend*1@3 | 2.5 | +5% | 8 | $1,249 | $1,249.00 | F | 0.85 / 0.58 |
-| 31 | Lark Career 200K | I~06_gold_trend*1//I~06_gold_trend*1@2.22 | 2.5 | +5% | 8 | $1,650 | $1,650.00 | F | 0.86 / 0.80 |
-| 32 | Lark Career 200K | 06_silver_trend//06_silver_trend@2.22 | 3 | +5% | 8 | $1,650 | $1,650.00 | F | 0.75 / 0.75 |
-| 33 | Lark Career 200K | 06_oil_trend//06_oil_trend@2.22 | 3 | +1.5% | 8 | $1,650 | $1,650.00 | F | 0.77 / 0.77 |
-| 34 | Propr 200K | 06_gas_trend//I>06_gas_trend*1@3 | 3 | +3% | 8 | $1,998 | $1,398.60 | F | 0.83 / 0.88 |
-| 35 | Propr 2-Step 100K | X//06_gas_trend@3 | 3 | +3% | 8 | $749 | $524.30 | F | 0.83 / 0.88 |
-| 36 | Propr 2-Step 100K | X//06_gas_trend@3 | 3 | +3% | 8 | $749 | $524.30 | F | 0.83 / 0.88 |
-| 37 | Goat 2-Step 100K | I>06_gold_trend*1//I~06_gold_trend*1@1 | 3 | +1.5% | 8 | $438 | $219.00 | F | 0.86 / 0.80 |
-| 38 | Goat 2-Step 100K | I>06_gold_trend*1//I>06_gold_trend*1@1 | 3 | +1.5% | 8 | $438 | $219.00 | F | 0.86 / 0.80 |
-| 39 | Goat 2-Step 100K | I~06_gold_trend*1//I~06_gold_trend*1@0.8 | 2.5 | +1.5% | 8 | $438 | $219.00 | F | 0.86 / 0.80 |
-| 40 | Goat 2-Step 100K | 06_silver_trend//I~06_gold_trend*0.5@1.67 | 3 | +1.5% | 8 | $438 | $219.00 | F | 0.75 / 0.75 |
-| 41 | Goat 2-Step 100K | I>06_gold_trend*1//I~06_gold_trend*1@1 | 3 | +1.5% | 8 | $438 | $219.00 | F | 0.86 / 0.80 |
-| 42 | Goat 2-Step 100K | I>06_oil_trend*1//I~06_gold_trend*1@0.8 | 3 | +1.5% | 2 | $438 | $219.00 | F | 0.83 / 0.77 |
-| 43 | Velotrade 100K | X//X@1.67 | 2.22 | +3% | 8 | $769 | $461.40 | F | 0.88 / 0.78 |
-| 44 | Velotrade 100K | X//06_gas_trend@3 | 2.5 | +3% | 8 | $769 | $461.40 | F | 0.78 / 0.78 |
-| 45 | Velotrade 100K | 06_gas_trend//I>06_gas_trend*1@3 | 3 | +3% | 8 | $769 | $461.40 | F | 0.78 / 0.78 |
-| 46 | Velotrade 100K | 06_gas_trend//I>06_gas_trend*1@3 | 3 | +3% | 8 | $769 | $461.40 | F | 0.78 / 0.78 |
-| 47 | Velotrade 100K | X//06_gas_trend@3 | 2.5 | +3% | 2 | $769 | $461.40 | F | 0.78 / 0.78 |
-| 48 | Velotrade 100K | X//XI@2.22 | 3 | +3% | 2 | $769 | $461.40 | F | 0.88 / 0.78 |
-| 49 | CFT 50K | X~06_silver_trend*1//06_silver_trend@2.22 | 3 | +1.5% | 8 | $389 | $311.20 | F | 0.83 / 0.86 |
-| 50 | CFT 50K | I~06_gold_trend*1//06_silver_trend@2.22 | 2.5 | +1.5% | 8 | $389 | $311.20 | F | 0.85 / 0.86 |
-| 51 | CFT 100K | XI~06_silver_trend*1//XI@1.33 | 1.33 | +3% | 8 | $660 | $528.00 | F | 0.82 / 0.85 |
-| 52 | CFT 50K | I~06_gold_trend*1//XI@1.33 | 2.5 | +3% | 8 | $389 | $311.20 | F | 0.85 / 0.88 |
-| 53 | City Traders 100K | I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3 | 3 | +5% | 8 | $549 | $466.65 | F | 0.80 / 0.74 |
-| 54 | City Traders 100K | I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3 | 3 | +5% | 8 | $549 | $466.65 | F | 0.80 / 0.74 |
-| 55 | Hypernova Standard 100K | 06_gas_trend//06_gas_trend@3 | 2.5 | +1.5% | 8 | $1,350 | $1,350.00 | F | 0.88 / 0.88 |
-| 56 | Hypernova Standard 100K | 06_gas_trend//06_gas_trend@3 | 2.5 | +1.5% | 8 | $1,350 | $1,350.00 | F | 0.88 / 0.88 |
-| 57 | FunderPro 200K | I>06_fx_trend_fair*1 | 3 | +3% | 8 | $1,565 | $1,564.55 | F | 0.81 / 0.74 |
-| 58 | FunderPro 200K | I>06_commod_trend_fair*1//I>06_fx_trend_fair*1@3 | 3 | +1.5% | 8 | $1,565 | $1,564.55 | F | 0.80 / 0.73 |
-| 59 | Hyro One 200K | X//X@1.67 | 1.33 | +1.5% | 8 | $1,299 | $1,169.10 | F | 0.61 / 0.38 |
-| 60 | Instant Funding Pro 100K | I~06_silver_trend*1//I>06_silver_trend*1@1.33 | 1.33 | +3% | 1 | $714 | $713.90 | F | 0.80 / 0.75 |
-| 61 | Instant Funding Pro 100K | I~06_silver_trend*1//I>06_silver_trend*1@1.33 | 1.33 | +3% | 1 | $714 | $713.90 | F | 0.80 / 0.75 |
+| 1 | FundingPips 1-Step 100K | I>06_silver_trend*1//I~06_silver_trend*1@3 | 3 | +5% | 2 | $626 | $488.00 | P | 0.80 / 0.75 |
+| 2 | Atlas 2-Step Pro 200K | I>06_gas_trend*1//I>06_gas_trend*1@2.22 | 2.5 | +3% | 4 | $833 | $833.00 | P | 0.86 / 0.80 |
+| 3 | FundingPips 1-Step 100K | I>06_silver_trend*1//I~06_silver_trend*1@3 | 3 | +5% | 4 | $626 | $488.00 | P2 | 0.80 / 0.75 |
+| 4 | Atlas 1-Step Pro 200K | I>06_gas_trend*1//I>06_gas_trend*1@2.22 | 3 | +3% | 8 | $884 | $884.00 | P2 | 0.86 / 0.80 |
+| 5 | Atlas 1-Step Pro 200K | I~06_gold_trend*1//I~06_fx_trend_fair*1@2.22 | 3 | +1.5% | 8 | $884 | $884.00 | F | 0.83 / 0.77 |
+| 6 | Atlas 1-Step Pro 200K | I~06_gold_trend*1//I~06_fx_trend_fair*1@2.22 | 3 | +3% | 8 | $884 | $884.00 | F | 0.83 / 0.77 |
+| 7 | Atlas 1-Step Pro 200K | 06_gas_trend//I~06_silver_trend*1@2.22 | 3 | +1.5% | 8 | $884 | $884.00 | F | 0.80 / 0.75 |
+| 8 | Atlas 1-Step Pro 200K | I>06_gas_trend*1//I>06_gas_trend*1@2.22 | 3 | +3% | 8 | $884 | $884.00 | F | 0.86 / 0.80 |
+| 9 | Atlas 1-Step 200K | 06_gas_trend//I~06_fx_trend_fair*1@2.22 | 3 | +5% | 8 | $867 | $867.00 | F | 0.80 / 0.77 |
+| 10 | Atlas 1-Step Pro 200K | I~06_gold_trend*1//I~06_fx_trend_fair*1@2.22 | 3 | +3% | 8 | $884 | $884.00 | F | 0.83 / 0.77 |
+| 11 | FundingPips 1-Step 100K | I~06_silver_trend*1 | 3 | +1.5% | 8 | $626 | $488.00 | F | 0.80 / 0.75 |
+| 12 | FundingPips 1-Step 100K | I~06_silver_trend*1 | 3 | +1.5% | 8 | $626 | $488.00 | F | 0.80 / 0.75 |
+| 13 | FundingPips 1-Step 100K | I~06_silver_trend*1 | 3 | +1.5% | 8 | $626 | $488.00 | F | 0.80 / 0.75 |
+| 14 | FundingPips 1-Step 100K | I~06_silver_trend*1 | 3 | +1.5% | 8 | $626 | $488.00 | F | 0.80 / 0.75 |
+| 15 | Blue Guardian 2-Step 200K | I>06_oil_trend*1//I>06_oil_trend*1@2.22 | 3 | +1.5% | 8 | $930 | $697.50 | F | 0.83 / 0.77 |
+| 16 | Blue Guardian 2-Step 200K | I>06_oil_trend*1//I>06_oil_trend*1@2.22 | 3 | +1.5% | 8 | $930 | $697.50 | F | 0.83 / 0.77 |
+| 17 | Blue Guardian 2-Step 200K | I>06_gold_trend*1//I>06_gold_trend*1@2.22 | 3 | +3% | 8 | $930 | $697.50 | F | 0.86 / 0.80 |
+| 18 | Blue Guardian 2-Step 200K | 06_silver_trend | 3 | +3% | 8 | $930 | $697.50 | F | 0.75 / 0.75 |
+| 19 | Blue Guardian 2-Step 200K | 06_silver_trend | 3 | +3% | 8 | $930 | $697.50 | F | 0.75 / 0.75 |
+| 20 | Blue Guardian 2-Step 200K | I>06_oil_trend*1//I>06_oil_trend*1@2.22 | 3 | +3% | 8 | $930 | $697.50 | F | 0.83 / 0.77 |
+| 21 | AquaFunded 200K | I~06_gold_trend*1 | 2 | +3% | 8 | $947 | $615.55 | F | 0.86 / 0.80 |
+| 22 | AquaFunded 200K | I~06_gold_trend*1 | 2 | +1.5% | 8 | $947 | $615.55 | F | 0.86 / 0.80 |
+| 23 | AquaFunded 200K | I~06_oil_trend*1 | 2 | +3% | 8 | $947 | $615.55 | F | 0.83 / 0.77 |
+| 24 | AquaFunded 200K | I>06_oil_trend*1 | 2 | +3% | 4 | $947 | $615.55 | F | 0.83 / 0.77 |
+| 25 | AquaFunded 200K | I~06_silver_trend*1 | 2 | +1.5% | 8 | $947 | $615.55 | F | 0.80 / 0.75 |
+| 26 | AquaFunded 200K | I~06_gold_trend*1 | 2 | +3% | 8 | $947 | $615.55 | F | 0.86 / 0.80 |
+| 27 | FTMO US 200K | I~06_gold_trend*1//I~06_silver_trend*1@3 | 2.5 | +5% | 8 | $1,249 | $1,249.00 | F | 0.85 / 0.58 |
+| 28 | FTMO US 200K | I~06_gold_trend*1//I~06_silver_trend*1@3 | 2.5 | +5% | 8 | $1,249 | $1,249.00 | F | 0.85 / 0.58 |
+| 29 | Propr 200K | 06_gas_trend//I>06_gas_trend*1@3 | 3 | +3% | 8 | $1,998 | $1,398.60 | F | 0.83 / 0.88 |
+| 30 | Propr 2-Step 100K | X//06_gas_trend@3 | 3 | +3% | 8 | $749 | $524.30 | F | 0.83 / 0.88 |
+| 31 | Propr 2-Step 100K | X//06_gas_trend@3 | 3 | +3% | 8 | $749 | $524.30 | F | 0.83 / 0.88 |
+| 32 | CFT Ascend 200K | 06_gold_trend//X@3 | 2.5 | +5% | 8 | $1,798 | $1,438.40 | F | 0.85 / 0.88 |
+| 33 | CFT Ascend 200K | 06_silver_trend//I~06_silver_trend*1@3 | 2.5 | +5% | 8 | $1,798 | $1,438.40 | F | 0.79 / 0.82 |
+| 34 | CFT Ascend 200K | XI | 3 | +5% | 8 | $1,798 | $1,438.40 | F | 0.85 / 0.88 |
+| 35 | CFT Ascend 200K | 06_oil_trend//06_oil_trend@3 | 2.22 | +5% | 8 | $1,798 | $1,438.40 | F | 0.85 / 0.85 |
+| 36 | CFT 100K | X~06_gold_trend*1//XI@1.33 | 2.5 | +5% | 8 | $660 | $528.00 | F | 0.85 / 0.88 |
+| 37 | CFT 50K | 06_silver_trend//06_silver_trend@2.22 | 3 | +1.5% | 8 | $389 | $311.20 | F | 0.86 / 0.86 |
+| 38 | CFT 50K | 06_gold_trend//06_silver_trend@2.22 | 2.5 | +1.5% | 8 | $389 | $311.20 | F | 0.86 / 0.86 |
+| 39 | CFT 50K | 06_silver_trend//XI@1.33 | 2.5 | +5% | 4 | $389 | $311.20 | F | 0.85 / 0.86 |
+| 40 | City Traders 100K | I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3 | 3 | +5% | 8 | $549 | $466.65 | F | 0.80 / 0.74 |
+| 41 | City Traders 100K | I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3 | 3 | +5% | 8 | $549 | $466.65 | F | 0.80 / 0.74 |
+| 42 | Goat 2-Step 100K | I>06_oil_trend*1//I>06_oil_trend*1@1.33 | 3 | +1.5% | 4 | $497 | $248.50 | F | 0.83 / 0.77 |
+| 43 | Goat 2-Step 100K | I>06_gold_trend*1//I>06_gold_trend*1@1.33 | 3 | +3% | 8 | $497 | $248.50 | F | 0.86 / 0.80 |
+| 44 | Goat 2-Step 100K | I>06_oil_trend*1//I>06_oil_trend*1@1.33 | 3 | +3% | 8 | $497 | $248.50 | F | 0.83 / 0.77 |
+| 45 | Goat 2-Step 100K | I>06_oil_trend*1//I>06_oil_trend*1@1.33 | 3 | +3% | 8 | $497 | $248.50 | F | 0.83 / 0.77 |
+| 46 | Goat 2-Step 100K | I~06_gold_trend*0.5//I~06_gold_trend*0.5@1.67 | 3 | +3% | 2 | $497 | $248.50 | F | 0.86 / 0.80 |
+| 47 | Goat 2-Step 100K | 06_silver_trend//06_silver_trend@1.33 | 3 | +3% | 2 | $497 | $248.50 | F | 0.75 / 0.75 |
+| 48 | Goat 2-Step 100K | I~06_gold_trend*1//I~06_gold_trend*1@1 | 2.22 | +3% | 2 | $497 | $248.50 | F | 0.86 / 0.80 |
+| 49 | Velotrade 100K | 06_gas_trend | 3 | +3% | 8 | $769 | $461.40 | F | 0.78 / 0.78 |
+| 50 | Velotrade 100K | 06_gas_trend | 3 | +3% | 8 | $769 | $461.40 | F | 0.78 / 0.78 |
+| 51 | Velotrade 100K | 06_gas_trend//06_gas_trend@3 | 2.5 | +5% | 4 | $769 | $461.40 | F | 0.78 / 0.78 |
+| 52 | Velotrade 100K | 06_silver_trend//06_gas_trend@3 | 2.5 | +3% | 8 | $769 | $461.40 | F | 0.75 / 0.75 |
+| 53 | Velotrade 100K | 06_gas_trend//06_gas_trend@3 | 2.5 | +5% | 2 | $769 | $461.40 | F | 0.78 / 0.78 |
+| 54 | SFX Instant Flex 100K | I>06_silver_trend*1 | 0.8 | +1.5% | 8 | $999 | $399.60 | F | 0.80 / 0.75 |
+| 55 | SFX Instant Flex 100K | 06_gas_trend | 0.6 | +1.5% | 8 | $999 | $399.60 | F | 0.80 / 0.80 |
+| 56 | SFX Instant Flex 100K | XI | 0.4 | +1.5% | 8 | $999 | $399.60 | F | 0.86 / 0.80 |
+| 57 | SFX Instant Flex 100K | X~06_gold_trend*1 | 0.4 | +1.5% | 8 | $999 | $399.60 | F | 0.86 / 0.80 |
+| 58 | FunderPro 200K | I>06_fx_trend_fair*1 | 3 | +3% | 8 | $1,565 | $1,564.55 | F | 0.81 / 0.74 |
+| 59 | Hyro One 200K | X | 1.33 | +1.5% | 8 | $1,299 | $1,169.10 | F | 0.61 / 0.38 |
+| 60 | Hypernova Standard 100K | I>06_gas_trend*1 | 2.5 | +3% | 8 | $1,350 | $1,350.00 | F | 0.83 / 0.88 |
+| 61 | Hypernova Standard 100K | X//X@1.33 | 1.67 | +1.5% | 8 | $1,350 | $1,350.00 | F | 0.83 / 0.88 |
 | 62 | Instant Funding Pro 100K | I~06_silver_trend*1//I>06_silver_trend*1@1.33 | 1.33 | +3% | 1 | $714 | $713.90 | F | 0.80 / 0.75 |
 | 63 | Instant Funding Pro 100K | I~06_silver_trend*1//I>06_silver_trend*1@1.33 | 1.33 | +3% | 1 | $714 | $713.90 | F | 0.80 / 0.75 |
-| 64 | WeMasterTrade 100K | I~06_gold_trend*1//I~06_silver_trend*0.5@1.67 | 2.5 | +1.5% | 2 | $445 | $445.00 | F | 0.80 / 0.75 |
-| 65 | FTM 2-Step Plus 200K | I>06_silver_trend*1//I>06_silver_trend*1@2.22 | 1.67 | +1.5% | 1 | $1,748 | $873.75 | F | 0.80 / 0.75 |
+| 64 | Instant Funding Pro 100K | I~06_silver_trend*1//I>06_silver_trend*1@1.33 | 1.33 | +3% | 1 | $714 | $713.90 | F | 0.80 / 0.75 |
+| 65 | Instant Funding Pro 100K | I~06_silver_trend*1//I>06_silver_trend*1@1.33 | 1.33 | +3% | 1 | $714 | $713.90 | F | 0.80 / 0.75 |
+| 66 | Instant Funding Pro 100K | I~06_silver_trend*1//I>06_silver_trend*1@1.33 | 1.33 | +3% | 1 | $714 | $713.90 | F | 0.80 / 0.75 |
+| 67 | Instant Funding Pro 100K | I~06_silver_trend*1//I>06_silver_trend*1@1.33 | 1.33 | +3% | 1 | $714 | $713.90 | F | 0.80 / 0.75 |
+| 68 | Instant Funding Pro 100K | I~06_silver_trend*1//I>06_silver_trend*1@1.33 | 1.33 | +3% | 1 | $714 | $713.90 | F | 0.80 / 0.75 |
+| 69 | Lark Career 100K | I>06_silver_trend*1//06_silver_trend@2.22 | 3 | +1.5% | 8 | $880 | $836.00 | F | 0.75 / 0.75 |
+| 70 | FTM 2-Step Plus 200K | I>06_gold_trend*1//I>06_silver_trend*1@2.22 | 2.22 | +5% | 1 | $1,748 | $873.75 | F | 0.80 / 0.75 |
 
 ### Most money at one firm
 
@@ -99,45 +104,47 @@ A firm that sets no limit on evaluations gets the study's own: twice its limit o
 | AquaFunded | $400,000 | no limit | no limit | no limit |
 | Atlas Funded | $400,000 | no limit | no limit | no limit |
 | Blue Guardian | $400,000 | no limit | no limit | no limit |
+| CFT Ascend | no limit | no limit | no limit | no limit |
 | City Traders Imperium | $200,000 | $200,000 | $200,000 | no limit |
 | Crypto Fund Trader | $300,000 | no limit | no limit | $10,000 |
 | FTMO US | $400,000 | $400,000 | $400,000 | no limit |
 | Funded Trader Markets | $200,000 | $200,000 | $200,000 | no limit |
-| FunderPro | $200,000 | no limit | no limit | no limit |
+| FunderPro | $200,000 | $200,000 | $200,000 | no limit |
 | FundingPips | $400,000 | $400,000 | $400,000 | no limit |
 | Goat Funded Trader | $400,000 | no limit | no limit | no limit |
-| Hypernova | $300,000 | $200,000 | $300,000 | no limit |
+| Hypernova | $200,000 | $200,000 | $200,000 | $10,000 |
 | HyroTrader | $200,000 | $400,000 | no limit | no limit |
-| Instant Funding | $400,000 | $400,000 | $400,000 | no limit |
-| Lark Funding | $200,000 | no limit | no limit | no limit |
+| Instant Funding | $750,000 | $750,000 | $750,000 | no limit |
+| Lark Funding | $200,000 | no limit | no limit | $10,000 |
 | Propr | $300,000 | $200,000 | no limit | no limit |
+| SFX Funded | $500,000 | no limit | no limit | no limit |
 | Velotrade | $200,000 | no limit | no limit | no limit |
-| WeMasterTrade | $400,000 | $400,000 | $400,000 | no limit |
 
 ### Plan rules used
 
 | Account | Targets | Loss limit | Firm's daily limit, counted from | The program closes the day at | First payout, next ones | Share paid out | Other rules |
 |---|---|---|---|---|---|---|---|
-| FundingPips 1-Step 100K | +12% | 12% | 3%, the higher of both | -1.8% | after 14 days, then every 14 | 80% | position at most 1x crypto, 5x index, 10x metal, 10x energy, 30x fx |
-| Atlas 2-Step 200K | +9%, then +5% | 10% | 5%, the higher of both | -3%; funded also at 1.8% open loss | after 14 days, then every 14 | 90% | 3 trading days per step; 5 days of +0.5% per step and payout; firm closes funded trades at 2% open loss, 2 strikes end the account, the first cuts the share paid out to 50%; position at most 2x crypto, 10x index, 10x metal, 10x energy, 50x fx |
-| Atlas 1-Step 200K | +10% | 7% | 4%, the higher of both | -2.4%; funded also at 1.8% open loss | after 14 days, then every 14 | 90% | 3 trading days per step; 5 days of +0.5% per step and payout; firm closes funded trades at 2% open loss, 2 strikes end the account, the first cuts the share paid out to 50%; position at most 2x crypto, 10x index, 10x metal, 10x energy, 50x fx |
-| Blue Guardian 2-Step 200K | +8%, then +4% | 8% | 4%, the higher of both | -2.4%; funded also at 1.8% open loss | after 14 days, then every 14 | 85% | 5 trading days per step; 5 days of +0.5% per step and payout; firm closes funded trades at 2% open loss, 2 strikes end the account, the first cuts the share paid out to 50%; position at most 3.2x crypto, 8x index, 8x metal, 8x energy, 40x fx |
-| AquaFunded 200K | +8%, then +5% | 8% | 5%, the higher of both | -3%; funded also at 1.8% open loss | after 14 days, then every 14 | 90% | 5 trading days per step; 5 days of +0.5% per step and payout; payout at most $10,000, for the first 2; fee back with payout 4; firm closes funded trades at 2% open loss, 2 strikes end the account, the first cuts the share paid out to 50%; position at most 2x crypto, 10x index, 10x metal, 10x energy, 50x fx |
-| Aqua 1-Step Flex 100K | +10% | 10% | 3%, the higher of both | -1.8%; funded also at 0.9% open loss | after 14 days, then every 14 | 90% | 3 trading days per step; 3 days of +0.5% per step and payout; payout at most $10,000, for the first 2; fee back with payout 4; firm closes funded trades at 1% open loss, 3 strikes end the account, the first cuts the share paid out to 50%; position at most 2x crypto, 10x index, 10x metal, 10x energy, 50x fx |
+| FundingPips 1-Step 100K | +12% | 12% | 3%, the higher of both | -1.8% | after 14 days, then every 14 | 80% | position at most 1x crypto, 5x index, 5x metal, 5x energy, 30x fx; $10 taken from every payout |
+| Atlas 2-Step Pro 200K | +7%, then +4% | 8% | none | -3%; funded also at 1.2% open loss | after 14 days, then every 14 | 90% | 2 trading days per step; 2 days of +0.5% per step and payout; firm closes funded trades at 2% open loss, 2 strikes end the account, the first cuts the share paid out to 50%; position at most 1.6x crypto, 8x index, 8x metal, 8x energy, 40x fx |
+| Atlas 1-Step Pro 200K | +8% | 6% | none | -3%; funded also at 1.2% open loss | after 14 days, then every 14 | 90% | 3 trading days per step; 3 days of +0.5% per step and payout; firm closes funded trades at 2% open loss, 2 strikes end the account, the first cuts the share paid out to 50%; position at most 1.6x crypto, 8x index, 8x metal, 8x energy, 40x fx |
+| Atlas 1-Step 200K | +10% | 7% | 4%, the higher of both | -2.4%; funded also at 1.2% open loss | after 14 days, then every 14 | 90% | 3 trading days per step; 3 days of +0.5% per step and payout; firm closes funded trades at 2% open loss, 2 strikes end the account, the first cuts the share paid out to 50%; position at most 1.6x crypto, 8x index, 8x metal, 8x energy, 40x fx |
+| Blue Guardian 2-Step 200K | +8%, then +4% | 8% | 4%, the higher of both | -2.4%; funded also at 1.8% open loss | after 14 days, then every 14 | 82.5% | 3 trading days per step; 3 days of +0.5% per step and payout; payout at most $10,000, for the first 2; firm closes funded trades at 2% open loss, 2 strikes end the account, the first cuts the share paid out to 50%; position at most 1.6x crypto, 8x index, 8x metal, 8x energy, 40x fx |
+| AquaFunded 200K | +8%, then +5% | 8% | 5%, the higher of both | -3%; funded also at 1.8% open loss | after 14 days, then every 14 | 87.3% | 3 trading days per step; 3 days of +0.5% per step and payout; payout at most $10,000, for the first 2; fee back with payout 4; firm closes funded trades at 2% open loss, 2 strikes end the account, the first cuts the share paid out to 50%; position at most 1.6x crypto, 8x index, 8x metal, 8x energy, 40x fx |
 | FTMO US 200K | +10%, then +5% | 10% | 5%, balance | -3% | after 14 days, then every 14 | 80% | 4 trading days per step; fee back with payout 1; position at most 1x crypto, 15x index, 9x metal, 9x energy, 30x fx |
-| Lark Career 200K | +10% | 7% | 5%, balance | -3% | after 14 days, then every 14 | 78.7% | daily profit counts up to 10%; position at most 2x crypto, 10x index, 5x metal, 5x energy, 30x fx |
 | Propr 200K | +10% | 6% | 3%, balance | -1.8% | after 0 days, then every 0 | 80% | position at most 5x crypto, 10x index, 5x metal, 5x energy, 25x fx |
 | Propr 2-Step 100K | +5%, then +10% | 8% | 5%, balance | -3% | after 0 days, then every 0 | 80% | position at most 5x crypto, 10x index, 5x metal, 5x energy, 25x fx |
-| Goat 2-Step 100K | +8%, then +6% | 10% | 4%, the higher of both | -2.4%; funded also at 0.9% open loss | after 14 days, then every 14 | 80% | 3 trading days per step; 3 days of +0.5% per step and payout; payout at most $6,000, for the first 2; fee back with payout 4; firm closes funded trades at 1% open loss, 2 strikes end the account, the first cuts the share paid out to 60%; position at most 1.6x crypto, 8x index, 8x metal, 8x energy, 40x fx |
-| Velotrade 100K | +10%, then +5% | 10% | 5%, the higher of both | -3% | after 14 days, then every 7 | 80% | 5 trading days per step; 5 days of +0.8% per step and before the first payout; payout at most $15,380, for the first 2, the rest is lost; position at most 5x crypto, 5x index, 5x metal, 2x energy, 5x fx |
-| CFT 50K | +8%, then +5% | 10% | 5%, balance | -3% | after 30 days, then every 30 | 76% | 5 trading days per step |
-| CFT 100K | +8%, then +5% | 10% | 5%, balance | -3% | after 30 days, then every 30 | 76% | 5 trading days per step |
+| CFT Ascend 200K | +8%, then +5% | 10% | 5%, balance | -3% | after 30 days, then every 30 | 85.5% | 5 trading days per step; position at most 5x crypto, 20x index, 30x metal, 30x energy, 30x fx; passing pays $7,980 once, then the account ends |
+| CFT 100K | +8%, then +5% | 10% | 5%, balance | -3% | after 30 days, then every 30 | 76% | 5 trading days per step; position at most 5x crypto, 20x index, 30x metal, 30x energy, 30x fx |
+| CFT 50K | +8%, then +5% | 10% | 5%, balance | -3% | after 30 days, then every 30 | 76% | 5 trading days per step; position at most 5x crypto, 20x index, 30x metal, 30x energy, 30x fx |
 | City Traders 100K | +10%, then +5% | 10% | 5%, balance | -3% | after 10 days, then every 30 | 80% | 3 trading days per step; 3 days of +0.5% per step and payout; position at most 1x crypto, 10x index, 10x metal, 10x energy, 30x fx |
-| Hypernova Standard 100K | +10% | 7% | 4%, balance | -2.4% | after 0 days, then every 0 | 80% | position at most 5x crypto, 10x index, 5x metal, 5x energy, 10x fx |
+| Goat 2-Step 100K | +8%, then +6% | 10% | 4%, the higher of both | -2.4%; funded also at 0.9% open loss | after 14 days, then every 14 | 77.6% | 3 trading days per step; 3 days of +0.5% per step and payout; payout at most $6,000, for the first 2; firm closes funded trades at 1% open loss, 4 strikes end the account, the first cuts the share paid out to 40%; position at most 1.6x crypto, 8x index, 8x metal, 8x energy, 40x fx; no payout while the worst day since the last one is larger than the best |
+| Velotrade 100K | +10%, then +5% | 10% | 5%, the higher of both | -3% | after 14 days, then every 7 | 80% | 5 trading days per step; 5 days of +0.8% per step and before the first payout; payout at most $15,380, for the first 2, the rest is lost; position at most 5x crypto, 5x index, 5x metal, 2x energy, 5x fx |
+| SFX Instant Flex 100K |  | 5% | 2%, the higher of both | -1.2%; funded also at 0.9% open loss | after 14 days, then every 14 | 85% | 7 days of +0.75% per step and payout; payout at most $5,000; firm closes funded trades at 1% open loss, 2 strikes end the account, the first cuts the share paid out to 40%; position at most 2x crypto, 10x index, 10x metal, 10x energy, 30x fx; loss limit counted again after every payout |
 | FunderPro 200K | +10%, then +5% | 10% | 5%, balance | -3% | after 14 days, then every 14 | 90% | 4 trading days per step; position at most 0.2x crypto, 2x index, 2x metal, 2x energy, 6x fx |
 | Hyro One 200K | +10% | 8% | 4%, equity | -2.4% | after 0 days, then every 1 | 80% | 3 trading days per step; payout at most $10,000, the rest is lost; fee back with payout 1; position at most 2x crypto |
+| Hypernova Standard 100K | +10% | 7% | 4%, balance | -2.4% | after 0 days, then every 0 | 80% | position at most 5x crypto, 10x index, 5x metal, 1x energy, 10x fx |
 | Instant Funding Pro 100K | +10% | 8% | 3%, the higher of both | -1.35% | after 14 days, then every 7 | 80% | 3 trading days per step; position at most 1x crypto, 10x index, 8x metal, 10x energy, 30x fx; best day at most 40% of a payout |
-| WeMasterTrade 100K | +8%, then +6% | 10% | 5%, the higher of both | -3%; funded also at 1.8% open loss | after 7 days, then every 7 | 90% | firm closes funded trades at 2% open loss, 1 strikes end the account; position at most 2x crypto, 10x index, 10x metal, 10x energy, 50x fx; best day at most 20% of a payout |
+| Lark Career 100K | +10% | 7% | 5%, balance | -1.5% | after 14 days, then every 14 | 80% | position at most 1.5x crypto, 7.5x index, 2.5x metal, 3.75x energy, 15x fx; $40 taken from every payout |
 | FTM 2-Step Plus 200K | +8%, then +5% | 10% | 4%, the higher of both | -2.4%; funded also at 0.9% open loss | after 14 days, then every 14 | 66.5% | 3 trading days per step; 5 days of +0.5% per step and payout; fee back with payout 3; firm closes funded trades at 1% open loss, 9 strikes end the account, the first cuts the share paid out to 35%; position at most 5x crypto, 10x index, 30x metal, 10x energy, 100x fx |
 
 ### Strategies in use
@@ -145,9 +152,9 @@ A firm that sets no limit on evaluations gets the study's own: twice its limit o
 | Strategy | What it is | Edge |
 |---|---|---|
 | 06_gas_trend | natural gas trend | none proven |
+| 06_gold_trend | gold trend | none proven |
 | 06_oil_trend | crude oil trend | none proven |
 | 06_silver_trend | silver trend | none proven |
-| I>06_commod_trend_fair*1 | US index swing: S&P 500 and Nasdaq 100 + commodity basket trend while the index rule is flat | measured for the coins or the index part, none proven for the rest |
 | I>06_fx_trend_fair*1 | US index swing: S&P 500 and Nasdaq 100 + currency trend: euro, pound, yen, Australian dollar while the index rule is flat | measured for the coins or the index part, none proven for the rest |
 | I>06_gas_trend*1 | US index swing: S&P 500 and Nasdaq 100 + natural gas trend while the index rule is flat | measured for the coins or the index part, none proven for the rest |
 | I>06_gold_trend*1 | US index swing: S&P 500 and Nasdaq 100 + gold trend while the index rule is flat | measured for the coins or the index part, none proven for the rest |
@@ -157,29 +164,27 @@ A firm that sets no limit on evaluations gets the study's own: twice its limit o
 | I~06_gold_trend*0.5 | US index swing: S&P 500 and Nasdaq 100 + half a unit of gold trend | measured for the coins or the index part, none proven for the rest |
 | I~06_gold_trend*1 | US index swing: S&P 500 and Nasdaq 100 + gold trend | measured for the coins or the index part, none proven for the rest |
 | I~06_oil_trend*1 | US index swing: S&P 500 and Nasdaq 100 + crude oil trend | measured for the coins or the index part, none proven for the rest |
-| I~06_silver_trend*0.5 | US index swing: S&P 500 and Nasdaq 100 + half a unit of silver trend | measured for the coins or the index part, none proven for the rest |
 | I~06_silver_trend*1 | US index swing: S&P 500 and Nasdaq 100 + silver trend | measured for the coins or the index part, none proven for the rest |
 | X | coins: BTC and ETH trend | measured in earlier studies |
 | XI | coins: BTC and ETH trend + US index swing: S&P 500 and Nasdaq 100 | measured in earlier studies |
-| XI~06_silver_trend*1 | coins: BTC and ETH trend + US index swing: S&P 500 and Nasdaq 100 + silver trend | measured for the coins or the index part, none proven for the rest |
-| X~06_silver_trend*1 | coins: BTC and ETH trend + silver trend | measured for the coins or the index part, none proven for the rest |
+| X~06_gold_trend*1 | coins: BTC and ETH trend + gold trend | measured for the coins or the index part, none proven for the rest |
 
 ### Simulated range of the gain (after the haircut, list prices), 10% / 50% / 90% of the paths
 
 | Day | P, measured edge | P, no edge | F, measured edge | F, no edge |
 |---|---|---|---|---|
-| 30 | -$3,086 / -$2,169 / -$1,543 | -$3,086 / -$2,169 / -$1,543 | -$89,250 / -$70,842 / -$54,544 | -$90,432 / -$72,041 / -$55,423 |
-| 60 | -$4,003 / -$2,460 / $5,350 | -$4,003 / -$2,460 / $3,853 | -$119,419 / -$80,481 / -$3,765 | -$122,736 / -$86,050 / -$20,558 |
-| 90 | -$4,920 / -$2,460 / $13,058 | -$4,920 / -$3,086 / $9,610 | -$137,401 / -$68,887 / $72,002 | -$144,924 / -$82,967 / $33,370 |
-| 120 | -$4,920 / -$1,982 / $18,792 | -$4,920 / -$2,460 / $14,813 | -$147,304 / -$46,531 / $143,344 | -$159,728 / -$73,163 / $83,163 |
-| 150 | -$4,920 / $1,036 / $23,683 | -$4,920 / -$1,385 / $18,820 | -$150,996 / -$21,285 / $205,635 | -$169,294 / -$59,991 / $123,459 |
-| 180 | -$4,920 / $2,160 / $27,990 | -$4,920 / $155 / $21,973 | -$150,118 / $5,873 / $261,207 | -$174,583 / -$45,591 / $172,056 |
-| 210 | -$4,920 / $3,089 / $31,827 | -$4,920 / $775 / $24,829 | -$143,669 / $39,677 / $320,436 | -$174,499 / -$25,182 / $206,885 |
-| 240 | -$4,920 / $3,916 / $35,358 | -$4,920 / $1,119 / $26,838 | -$127,924 / $76,038 / $383,518 | -$162,196 / $1,886 / $251,876 |
-| 270 | -$4,920 / $4,650 / $38,002 | -$4,920 / $1,444 / $28,466 | -$100,521 / $117,497 / $454,276 | -$142,276 / $34,308 / $305,451 |
-| 300 | -$4,920 / $5,249 / $40,805 | -$4,920 / $1,679 / $29,503 | -$79,884 / $152,711 / $504,342 | -$125,463 / $60,481 / $347,074 |
-| 330 | -$4,920 / $5,429 / $41,965 | -$4,920 / $1,817 / $30,623 | -$67,377 / $175,498 / $544,926 | -$117,055 / $79,363 / $374,071 |
-| 360 | -$4,920 / $5,511 / $43,305 | -$4,920 / $1,860 / $31,543 | -$60,274 / $193,767 / $574,752 | -$112,184 / $89,066 / $395,089 |
+| 30 | -$2,918 / -$2,085 / -$1,459 | -$2,918 / -$2,085 / -$1,459 | -$95,771 / -$75,745 / -$57,597 | -$97,109 / -$76,955 / -$59,537 |
+| 60 | -$3,751 / -$2,292 / $5,601 | -$3,751 / -$2,918 / $4,068 | -$123,075 / -$82,192 / -$116 | -$127,716 / -$88,252 / -$16,856 |
+| 90 | -$4,584 / -$2,918 / $13,114 | -$4,584 / -$2,918 / $9,891 | -$138,964 / -$67,574 / $66,643 | -$147,824 / -$81,823 / $35,403 |
+| 120 | -$4,584 / -$2,085 / $18,971 | -$4,584 / -$2,918 / $14,625 | -$148,185 / -$45,002 / $133,375 | -$161,696 / -$69,942 / $84,780 |
+| 150 | -$4,584 / $1,333 / $23,526 | -$4,584 / -$693 / $18,246 | -$150,340 / -$20,426 / $188,860 | -$168,183 / -$55,625 / $127,316 |
+| 180 | -$4,584 / $2,220 / $27,398 | -$4,584 / $479 / $21,250 | -$143,592 / $9,731 / $244,400 | -$167,263 / -$39,223 / $167,217 |
+| 210 | -$4,584 / $3,086 / $30,291 | -$4,584 / $981 / $23,678 | -$136,418 / $39,379 / $301,131 | -$164,045 / -$19,416 / $203,602 |
+| 240 | -$4,584 / $3,938 / $33,238 | -$4,584 / $1,411 / $25,624 | -$117,572 / $78,023 / $368,239 | -$150,857 / $9,888 / $255,902 |
+| 270 | -$4,584 / $4,513 / $35,328 | -$4,584 / $1,618 / $27,192 | -$92,010 / $118,759 / $438,188 | -$129,957 / $45,892 / $309,966 |
+| 300 | -$4,584 / $4,838 / $36,927 | -$4,584 / $1,743 / $28,389 | -$75,945 / $149,471 / $486,881 | -$115,593 / $69,359 / $346,609 |
+| 330 | -$4,584 / $4,926 / $38,455 | -$4,584 / $1,779 / $28,875 | -$63,002 / $169,136 / $522,503 | -$108,634 / $83,956 / $373,325 |
+| 360 | -$4,584 / $5,009 / $39,478 | -$4,584 / $1,792 / $29,142 | -$57,351 / $183,428 / $550,060 | -$103,632 / $92,217 / $390,846 |
 
 Book P ends ahead in 63% of the simulated years with the measured edge and in 56% with no edge, so a good result is only 1.1 times as likely with the edge as without it.
 <!-- tables:end -->
@@ -190,7 +195,7 @@ Book P ends ahead in 63% of the simulated years with the measured edge and in 56
   the years it was built on). The simulator also lets firms fail and refuse payouts.
 - **The range is kind:** it uses real days of 2021-26, the years the lists were chosen on.
 
-## Registration (frozen 25 December 2026, before the first day)
+## Registration (frozen 25 December 2026, before the first day; lists and rules replaced the same afternoon, also before the first day)
 - **Window:** 360 UTC days from the first full UTC day after the merge. The start is one line in `book.json` (`start`). If the merge comes later than that day, move
   it and run `freeze.py` again: days that are already known are no forward test.
 - **Main number:** gain of book P after 360 days, payouts received minus fees, at list prices.
@@ -211,7 +216,10 @@ Book P ends ahead in 63% of the simulated years with the measured edge and in 56
   when `book.json` or the borrowed C450F / C348F code changes without one. Accounts cannot be added or removed: that needs a new log.
 
 ## Amendments
-None.
+None since the first day. **Before the first day** (25 December 2026, afternoon): the lists and plan rules of the morning (commit 17413a11) were replaced, because two outside checks and a second reading of every
+firm's pages found wrong account rules (study C529, amendment A1). The account engine changed with them: a payout is requested and sized by what is left after closing the position; an account that had its last allowed
+payout is bought again like a lost one; new rules for a fixed fee per payout, no payout while the worst day is larger than the best, a best day that counts for the life of the account, and a fixed sum for passing.
+Nothing had been logged before.
 
 ## Rules that are logged
 - **Strategy days** (`tape.csv`), one row per calendar date and strategy at size 1. An account holds its strategy times its size, less where the firm's leverage limit is lower (all markets in an account share one margin).
@@ -232,7 +240,8 @@ None.
   a place is free; a purchase waits until evaluation money is free. The order of the list decides who goes first.
 - **Stops and targets** are checked hour by hour, the worst point of an hour before its best. A stop fills at its level or at that hour's open, whichever is worse, plus
   3% of the stop distance and slippage. The account then stays flat for the day.
-- **Payouts** are requested as soon as the plan allows, close the position, and arrive 10 days later. The account trades again on that day.
+- **Payouts** are requested as soon as the plan allows, counted on what is left after closing the position, and arrive 10 days later. The account trades again on that day. After its last allowed payout an
+  account ends and is bought again after 5 days, like a lost one, while tries are left.
 - **Opening costs:** an account that was flat pays for opening the whole position, after a purchase, a stop, a payout or a passed step. Closing at the target or before a payout costs money too.
 - **Weekends and holidays:** coins trade. In closed markets a position only costs its holding fee.
 
@@ -268,7 +277,7 @@ orders before a weekend at 14:55), the smallest-size trade that keeps an account
 the price that decides them, and each firm's own reset hour (here 00:00 UTC, or the settlement for futures strategies).
 
 ## Tests
-- `python3 c527f/test_c527f.py` (runs before every log): every account of the books equals the simulator to the cent on 100 random years, with and without price jumps, in
+- `python3 c527f/test_c527f.py` (runs before every log): the payout rules on made-up accounts; every account of the books equals the simulator to the cent on 100 random years, with and without price jumps, in
   the evaluation and funded stages; groups of accounts that share one firm's limits; mixes and the switch; hourly stops; daily, repeated, late and interrupted runs and a closed data hole give the same files; 360 days calculated again from `tape.csv`.
 - `--live` also replays from 1 October 2026 twice with public data.
 - `freeze.py` is a developer tool that fills `book.json`, the test data and the tables above from the private research lab.
