@@ -12,18 +12,19 @@ FX = json.load(open(os.path.join(HERE, "fixture.json"))); NEAR = lambda x, y, e=
 def fixture_day(k, i, A=None, jump=0.0, stage="size_eval"):
     """day i of strategy k as the simulator has it: one long hour. jump: loss of account A at the first price of the day, per unit of size; the simulator
     has already cut it by the firm's leverage limit, the log does that later"""
-    q = FX["days"][k]; jump /= B.leverage(A, {c: v[i] for c, v in q["held"].items()}, A["p"][stage]) if jump else 1.0; return dict(ret=q["ret"][i], hours=[(-jump * 1e4, q["low"][i] * 1e4, q["high"][i] * 1e4)], fund=q["fund"][i], kept=q["kept"][i], active=bool(q["active"][i]), traded={c: v[i] for c, v in q["traded"].items()}, held={c: v[i] for c, v in q["held"].items()}, note="")
+    q = FX["days"][k]; at = lambda f: {c: v[i] for c, v in q[f].items()}; jump /= B.leverage(A, at("margin"), A["p"][stage]) if jump else 1.0
+    return dict(ret=q["ret"][i], hours=[(-jump * 1e4, q["low"][i] * 1e4, q["high"][i] * 1e4)], fund=q["fund"][i], kept=q["kept"][i], active=bool(q["active"][i]), weekday=bool(q["weekday"][i]), traded=at("traded"), held=at("held"), margin=at("margin"), note="")
 
 
 def test_engine():
-    """every kind of account of the books on 200 random years equals the simulator (acct4.c): money, purchases and passes, without and with price
+    """every kind of account of the books on 100 random years equals the simulator (acct9.c): money, purchases and passes, without and with price
     jumps; and all accounts of a book at one firm together, with the firm's limits: who waits, how long, what it earns."""
     rnd = random.Random(FX["seed"]); D = len(next(iter(FX["days"].values()))["ret"]); paths = [[int(rnd.random() * D) for _ in range(B.HORIZON)] for _ in range(len(FX["accounts"][0]["plain"]["net"]))]; ACC = {A["id"]: A for A in B.ACC}; n = funded = paid = 0; types = set(); kind = lambda A: json.dumps([A[k] for k in ("slot", "strategy", "size", "ask", "tries")]); jump = {}
     assert {kind(A) for A in B.ACC} == {kind(ACC[q["id"]]) for q in FX["accounts"]}, "fixture.json does not fit book.json: run freeze.py"
     for q in FX["accounts"]:
-        A = ACC[q["id"]]; k = A["strategy"]; types.add(A["slot"]); plain = [fixture_day(k, i) for i in range(D)]; jump[kind(A)] = [[fixture_day(k, i, A, v, "size_" + j) for i, v in enumerate(q["jump_" + j])] for j in ("eval", "funded")]
+        A = ACC[q["id"]]; k = A["strategy"]; types.add(A["slot"]); plain = [[fixture_day(x, i) for i in range(D)] for x in A["trade"]]; jump[kind(A)] = [[fixture_day(x, i, A, v, "size_" + j) for i, v in enumerate(q["jump_" + j])] for x, j in zip(A["trade"], ("eval", "funded"))]
         for name in ("plain", "jumps"):
-            E = [plain] * 2 if name == "plain" else jump[kind(A)]; tot = [0] * 2
+            E = plain if name == "plain" else jump[kind(A)]; tot = [0] * 2
             for ix, net in zip(paths, q[name]["net"]):
                 a = B.new_state()
                 for t, i in enumerate(ix):
@@ -36,18 +37,21 @@ def test_engine():
         for y, ix in enumerate(paths):
             S = dict(acc={str(A["id"]): B.new_state() for A in B.ACC}); room = lambda A, g: B.place(S, A, g)
             for t, i in enumerate(ix):
-                for A in mine:                                                      # the simulator takes the accounts one after the other
-                    a = S["acc"][str(A["id"])]; B.opening(a, A, t, room); B.closing(a, A, t, jump[kind(A)][a["ph"] >= A["p"]["steps"]][i], room=room)
+                for A in mine:                                                      # all purchases and payouts of the morning first, then the accounts one after the other
+                    B.opening(S["acc"][str(A["id"])], A, t, room)
+                use = B.in_use(S, mine[0])
+                for A in mine:
+                    a = S["acc"][str(A["id"])]; B.closing(a, A, t, jump[kind(A)][a["ph"] >= A["p"]["steps"]][i], firm=use)
             for A, v in zip(mine, q["net"]):
                 a = S["acc"][str(A["id"])]; got = (a["paid"] - a["fee"]) * A["account"]; assert NEAR(got, v[y]), (q["book"], q["firm"], A["id"], got, v[y]); m += 1; w += a["waited"]; f += a["funded"]
         assert (w, f) == (q["waited"], q["funded"]), (q["book"], q["firm"], w, f, q["waited"], q["funded"]); waited += w
-    print(f"ok engine: {len(FX['accounts'])} kinds of accounts ({len(types)} account types), {n} years, {funded} funded, {paid} with payouts; {len(FX['firms'])} groups at one firm, {m} account years, {waited} days waited for a funded place; all equal acct4.c to the cent")
+    print(f"ok engine: {len(FX['accounts'])} kinds of accounts ({len(types)} account types), {n} years, {funded} funded, {paid} with payouts; {len(FX['firms'])} groups at one firm, {m} account years, {waited} days waited for a funded place; all equal acct9.c to the cent")
 
 
 def account(**rules):
     """a made-up account for the small rule tests: $100,000, one step to +10%, 10% loss limit, 5% daily limit, stop at 60% of it, no costs"""
     r = dict(fee=.005, steps=1, target1=.1, loss_eval=.1, loss_funded=.1, lock_eval=9, lock_funded=9, daily_limit=.05, split=.8, ask=.03, cap=1e9, tries=2, size_eval=1, size_funded=1, cost_multiple=1, stop_share=.6, breach_wait=30, max_payouts=1e9, last_day=225, total_cap=1e9, take=1, limit_from=1); r.update(rules)
-    return dict(id=1, slot="test", strategy="X", account=1e5, firm="test", books=["P"], costs=[[0.0] * 6] * 2, leverage={}, daycap=0, p={**dict.fromkeys(B.CFG["rule_names"], 0.0), **r})
+    return dict(id=1, slot="test", strategy="X", trade=["X", "X"], account=1e5, firm="test", books=["P"], costs=[[0.0] * 6] * 2, leverage={}, daycap=0, haircut=dict(base=1, zero=1), p={**dict.fromkeys(B.CFG["rule_names"], 0.0), **r})
 
 
 def live_day(A, *days, **start):
@@ -117,17 +121,17 @@ def test_places():
         """[(events, result, stage in the evening) of both accounts] for each day; days: what the accounts earn, a loss at the first price"""
         B.CFG["limits"] = {"test": limits}; S = dict(acc={str(Q["id"]): B.new_state() for Q in A}); room = lambda Q, g: B.place(S, Q, g); out = []
         for t, r in enumerate(days):
-            ev = [[e[0] for e in B.opening(S["acc"][str(Q["id"])], Q, t, room)] for Q in A]; out.append([])
+            ev = [[e[0] for e in B.opening(S["acc"][str(Q["id"])], Q, t, room)] for Q in A]; out.append([]); use = B.in_use(S, A[0])
             for Q, v, e in zip(A, r, ev):
-                a = S["acc"][str(Q["id"])]; e += [x[0] for x in B.closing(a, Q, t, B.row(v, [(min(v, 0.0), min(v, 0.0), max(v, 0.0))], {}, {"crypto": 1.0}, 0.0, 1.0), room=room)[1]]; out[-1].append((e, round(a["bal"], 9), B.stage(a, Q, t + 1), a["tries"], a["fee"]))
+                a = S["acc"][str(Q["id"])]; e += [x[0] for x in B.closing(a, Q, t, B.row(v, [(min(v, 0.0), min(v, 0.0), max(v, 0.0))], {}, {"crypto": 1.0}, 0.0, 1.0), firm=use)[1]]; out[-1].append((e, round(a["bal"], 9), B.stage(a, Q, t + 1), a["tries"], a["fee"]))
         return out, S
     try:
         up, wait = ["purchase", "step passed"], "passed, waits for a funded place"
-        q, S = play([1e5, 0, 0], (.12, .12), *[(.01, .01)] * 3, (-.12, .01), *[(0.0, .01)] * 4); one, two = zip(*q)
+        q, S = play([1e5, 0, 0, 0], (.12, .12), *[(.01, .01)] * 3, (-.12, .01), *[(0.0, .01)] * 4); one, two = zip(*q)
         assert one[0][0] == up and two[0] == (up + ["waits for a funded place"], 0.0, wait, 1, .005) and one[4][0] == ["account lost"] and all(v == ([], 0.0, wait, 1, .005) for v in two[1:5]), two
         assert two[5] == (["funded place free"], 0.0, "funded", 1, .005) and [v[1] for v in two[6:]] == [0.0, 0.0, .01] and S["acc"]["2"]["waited"] == 4, two
-        B.CFG["limits"] = {"test": [1e5, 0, 0]}; a = dict(B.new_state(), act=True, ph=1, hold=True); assert B.signal_rows(a, A[1], 9, None, None, None) == [[wait, "", "flat", "", "", "", "", "", ""]]
-        for limits, first in (([0, 1e5, 0], 1), ([0, 0, 1e5], 5)):                  # room again when the first one has passed; or only when it is lost
+        B.CFG["limits"] = {"test": [1e5, 0, 0, 0]}; a = dict(B.new_state(), act=True, ph=1, hold=True); assert B.signal_rows(a, A[1], 9, None, None, None) == [[wait, "", "flat", "", "", "", "", "", ""]]
+        for limits, first in (([0, 1e5, 0, 0], 1), ([0, 0, 1e5, 0], 5)):                  # room again when the first one has passed; or only when it is lost
             q, _ = play(limits, (.12, .01), *[(.01, .01)] * 3, (-.12, .01), (0.0, .01)); two = [v[1] for v in q]; assert all(v == ([], 0.0, "waits for room at the firm", 0, 0.0) for v in two[:first]) and two[first] == (["purchase"], .01, "step 1 of 1", 1, .005), two
     finally:
         B.ACC, B.CFG["limits"] = keep
@@ -189,7 +193,7 @@ def test_files():
 def recompute(d, talk=True):
     """run every account again on the strategy days in tape.csv, with the plan rules of book.json, and compare with accounts.csv, books.csv and
     events.csv. This is the day-21 check of the README."""
-    rd = lambda n: list(csv.reader(open(os.path.join(d, n + ".csv"), newline="")))[1:]; cells = lambda r: [str(v) for v in r]; pairs = lambda s: dict(zip(s.split()[::2], map(float, s.split()[1::2]))); days = {}; S = dict(acc={str(A["id"]): B.new_state() for A in B.ACC}, next=0); acc, books, ev = [], [], []; room = lambda A, g: B.place(S, A, g)
+    rd = lambda n: list(csv.reader(open(os.path.join(d, n + ".csv"), newline="")))[1:]; cells = lambda r: [str(v) for v in r]; pairs = lambda s: dict(zip(s.split()[::2], map(float, s.split()[1::2]))); days = {}; S = dict(acc={str(A["id"]): B.new_state() for A in B.ACC}, next=0, gross={}); acc, books, ev = [], [], []; room = lambda A, g: B.place(S, A, g)
     for r in rd("tape"):
         days.setdefault((int(r[1]) - 1, r[0]), {})[r[2]] = dict(ret=float(r[3]), active=int(r[4]), kept=float(r[5]), fund=float(r[6]), traded=pairs(r[7]), held=pairs(r[8]), hours=[tuple(map(float, h.split("/"))) for h in r[9].split()])
     assert [t for t, _ in days] == list(range(len(days))), "tape.csv has a gap"; last = max(int(r[2]) for r in rd("events")) if rd("events") else 0
@@ -197,8 +201,13 @@ def recompute(d, talk=True):
         iso, R = next(((i, q) for (n, i), q in days.items() if n == t), (None, None)); both = []
         for A in B.ACC:
             a = S["acc"][str(A["id"])]; both += [(0, A, a["tries"], e) for e in B.opening(a, A, t, room)]
+        for k, v in (R or {}).items():
+            S["gross"][k] = B.margin(v, S["gross"].get(k), date.fromisoformat(iso))
+        use = {}
         for A in B.ACC if R else []:
-            a = S["acc"][str(A["id"])]; y, q = B.closing(a, A, t, R[A["strategy"]], room=room); both += [(1, A, a["tries"], e) for e in q]; acc.append(cells([iso, t + 1] + B.account_row(a, A, t, y)))
+            use.setdefault((A["books"][0], A["firm"]), B.in_use(S, A))
+        for A in B.ACC if R else []:
+            a = S["acc"][str(A["id"])]; y, q = B.closing(a, A, t, R[B.playing(a, A)], firm=use[A["books"][0], A["firm"]]); both += [(1, A, a["tries"], e) for e in q]; acc.append(cells([iso, t + 1] + B.account_row(a, A, t, y)))
         ev += [[str(t + 1), str(A["id"]), w, "" if v is None else str(B.money(v * A["account"])), n] for _, A, _, (w, v, n) in both]; books += [cells(B.book_row(iso, t + 1, b, S)) for b in B.BOOKS] if R else []
     for n, x, y in (("accounts", acc, rd("accounts")), ("books", books, rd("books")), ("events", ev, [[r[2], r[3], r[7], r[8], r[9]] for r in rd("events")])):
         assert len(x) == len(y), (n, len(x), len(y)); bad = next(((p, q) for p, q in zip(x, y) if p != q), None); assert not bad, (n, bad)
