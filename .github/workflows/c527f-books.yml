@@ -1,0 +1,32 @@
+name: c527f-books
+# C527F forward paper log: three books of prop-firm accounts (about $5,000, about $10,000 and the full list; lists in c527f/book.json), stops checked hour by hour. Daily
+# 09:50 and 21:50 ET via ci/scheduler.py; Yahoo and data.binance.vision public data, no logins, no orders. State on state-c527f.
+# First logged day 2026-12-26, 360 days. Registration: c527f/README.md.
+on:
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: c527f, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env: {TZ: America/New_York, GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        run: if [ -f ci/ENABLED ]; then echo "on=1" >> $GITHUB_OUTPUT; else echo "on=0" >> $GITHUB_OUTPUT; fi
+      - if: steps.gate.outputs.on == '1'
+        run: python3 c527f/test_c527f.py
+      - if: steps.gate.outputs.on == '1'
+        run: ci/state.sh restore c527f c527f/state
+      - id: guard
+        if: steps.gate.outputs.on == '1'
+        # Never run (or save) on an empty folder while state-c527f exists: a failed restore must not overwrite the log.
+        run: |
+          set +e; git ls-remote --exit-code --heads origin state-c527f > /dev/null; rc=$?; set -e
+          if [ $rc -ne 0 ] && [ $rc -ne 2 ]; then echo "cannot check state-c527f (git exit $rc)"; exit 1; fi
+          if [ $rc -eq 0 ] && [ ! -f c527f/state/state.json ]; then echo "state-c527f exists but was not restored"; exit 1; fi
+      - if: steps.gate.outputs.on == '1'
+        run: python3 c527f/book_logger.py c527f/state
+      - if: steps.gate.outputs.on == '1' && always() && steps.guard.outcome == 'success' && hashFiles('c527f/state/state.json') != ''
+        run: ci/state.sh save c527f c527f/state
