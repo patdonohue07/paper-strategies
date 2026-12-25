@@ -1,0 +1,1 @@
+C100 VIX forecast forward scoring, 2026-12-25 08:50: 32 scored days, mean QLIKE improvement +0.4572 (positive = VIX helps), VIX better on 81% of days; decision at 250 days
