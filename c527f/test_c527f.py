@@ -113,6 +113,10 @@ def test_good_days():
     a, ev = go(0.0, [], op=.012); assert a["good"] == 4 and not ev and a["op"] == .012, "nothing is closed in a closed market"
     a, ev = go(0.0, [], op=-.007, R=dict(kept=0.0)); assert NEAR(a["df"], -.007, 1e-9) and a["op"] == 0.0 and a["good"] == 4; r = {**B.row(.012, [(0, 0, .012)], {}, {"crypto": 1.0}, 0.0, 0.0)}      # an exit without a price is filled at the next open and spoils that day
     A = account(good_days=5, good_mode=2, good_size=.005, limit_from=2, reopen_funded=.016); A["costs"] = [[1e-4] * 6, [0.0] * 6]; B.closing(a, A, 6, r); assert a["good"] == 4 and a["df"] == 0.0, a
+    for carry, n in ((-.007, 4), (.007, 5)):                                       # closed market, then one market still without a price, then open: the postponed result waits for the open day
+        a, ev = go(0.0, [], op=carry, R=dict(kept=0.0)); one = lambda v, shut: {**B.row(v, [(0, min(v, 0), max(v, 0))], {}, {"crypto": 1.0}, 0.0, 0.0), "shut": shut}
+        B.closing(a, A, 6, one(0.0, True)); assert NEAR(a["df"], carry, 1e-9) and a["good"] == 4, a
+        B.closing(a, A, 7, one(.012 if carry < 0 else .001, False)); assert a["df"] == 0.0 and a["good"] == n, (carry, a)
     a, ev = go(*up(.012), R=dict(shut=True)); assert a["good"] == 4 and not ev and NEAR(a["op"], .012, 1e-9), ("part of the position cannot be closed", ev)
     a, ev = go(-.004, [(0, -.04, 0)], op=.0400, bal=.045); assert "day stop" in ev and a["good"] == 5, ("a stop closes everything; the day still made a good day", ev, a)
     a, ev = go(-.004, [(0, -.04, 0)], op=.03, bal=.045); assert "day stop" in ev and a["good"] == 4, ev

@@ -23,15 +23,21 @@ if moved:                                                                       
 failed = [k for k in ("P", "P2", "F") if B.get("passed", {}).get(k) is not True]      # every list needs its own yes
 if failed:
     raise SystemExit(f"lists that did not pass their final check: {failed}")
-# This export targets A2 only. Bind both inputs to their reviewed bytes,
+# This export targets A3 only. Bind both inputs to their reviewed bytes,
 # including the exact ordering and the attached pass flags. A later release
 # needs independently reviewed inputs before updating these identities.
-if sha(path) != "426f32564c158b3fde6083e4d527ae3c87b95f9898c67c9239b0edc359571c35":
-    raise SystemExit("The account list differs from the reviewed A2 export")
+if sha(path) != "5068e726c7611b4be367cfcbc1fb0d41cd0208744928f10c8c4f0dc5c80623e7":
+    raise SystemExit("The account list differs from the reviewed A3 export")
 shift_file = os.path.join(os.path.dirname(os.path.abspath(path)), "shifts.json")
-if sha(shift_file) != "157a4a01526f0a4fd9c1cd5eb52a1cfeb73d846058450647d71321909cc19ccb":
-    raise SystemExit("The shifts differ from the reviewed A2 inputs")
+if sha(shift_file) != "c78927201e911fb53f4d769458cd3fa5ee220499270194147a9ba90b231ccd2d":
+    raise SystemExit("The shifts differ from the reviewed A3 inputs")
 B = {b: [tuple(r) for r in B["books"][b]] for b in ("P", "P2", "F")}; stages = lambda k: firm9.two(k)[:2]            # strategy in the evaluation, strategy once funded
+def final_text(books):
+    """one sentence from the finished final check of the same lists; nothing is typed in by hand"""
+    D = os.path.dirname(os.path.abspath(path)); R = json.load(open(D + "/final_result.json")); rows = json.load(open(D + "/final_books.json"))["books"]; u = lambda v: f"{'-' if v < 0 else '+'}${abs(v):,.0f}"
+    if not R.get("complete") or any([tuple(r) for r in rows[b]] != books[b] for b in books):
+        raise SystemExit("the final check is not finished or was made with other lists")
+    return "The simulated columns come from the 6,120 training paths. The final check of study C529 on 12,240 new paths gave these averages (measured edge / half the edge / no edge / stress): " + "; ".join(f"{b} " + " / ".join(u(R[b][f"{c} list"]["mean"]) for c in ("base", "half", "zero", "joint")) for b in books) + ". Stress means half the edge, double costs, payouts after 21 days and one request in ten refused."
 def pieces(k):
     """{strategy the log knows: share}; I~06_gold_trend*0.5 = the index swing and half a unit of gold in one account; I>06_gold_trend*1 = the index
     swing, and gold only while the index rule is flat"""
@@ -134,7 +140,7 @@ def first_day(w):
 
 for b, v in B.items():
     w = [A for A in ACC if b in A["books"]]; cell = lambda c: f"{stat[b][c][0]}%, {usd_(stat[b][c][1])}, {usd_(stat[b][c][2])}"; tb.append(f"| {b} | {len(v)} | {usd_(first_day(w))} | {usd_(sum(A['list_price'] * A['tries'] for A in w))} | {cell('base')} | {cell('zero')} |")
-tb += ["", "The simulated columns come from the 6,120 training paths. The final check of study C529 on 12,240 new paths gave averages 3% to 6% lower.", "", "### Accounts", "", "| No. | Account | Strategy | Size | Asks for a payout at | Tries | List price | Sale price | Book | Haircut on payouts, measured edge / no edge |", "|---|---|---|---|---|---|---|---|---|---|"]
+tb += ["", final_text(B), "", "### Accounts", "", "| No. | Account | Strategy | Size | Asks for a payout at | Tries | List price | Sale price | Book | Haircut on payouts, measured edge / no edge |", "|---|---|---|---|---|---|---|---|---|---|"]
 tb += [f"| {A['id']} | {A['slot']} | {A['strategy']} | {A['size']:g} | +{100 * A['ask']:g}% | {A['tries']} | {usd_(A['list_price'])} | ${A['sale_price']:,.2f} | {', '.join(A['books'])} | {A['haircut']['base']:.2f} / {A['haircut']['zero']:.2f} |" for A in ACC]
 tb += ["", "### Most money at one firm", "", "What the firms allow one person. Where a firm sets no limit, the study sets none.", "", "| Firm | Funded | In evaluations | Both together | Profit a person may make a day |", "|---|---|---|---|---|"] + [f"| {f} | " + " | ".join(usd_(x) if x else "no limit" for x in v) + " |" for f, v in CFG["limits"].items()]
 tb += ["", "### Plan rules used", "", "| Account | Targets | Loss limit | Firm's daily limit, counted from | The program closes the day at | First payout, next ones | Share paid out | Other rules |", "|---|---|---|---|---|---|---|---|"]

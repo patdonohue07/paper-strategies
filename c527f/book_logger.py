@@ -32,6 +32,8 @@ START = date.fromisoformat(os.environ.get("C527F_START") or CFG["start"]); HORIZ
 digest = lambda cfg: hashlib.sha256(json.dumps({k: v for k, v in cfg.items() if k != "amendments"}, sort_keys=True).encode()).hexdigest()[:16]; SHA = digest(CFG)      # lists, rules, pass marks (sim_range) and where the lists come from
 dated = lambda x: str(x)[:10].count("-") == 2 and date.fromisoformat(str(x)[:10])
 LATE, INF, DAY, TOL = 3, float("inf"), timedelta(days=1), CFG["hours_tolerance"]     # the job fails when a day is still incomplete LATE days later
+# Keep one immutable, serializable copy per revision before runtime fields are added.
+REGISTERED_BOOK = json.loads(json.dumps(CFG))
 for _a in ACC:
     _a["p"] = {**dict.fromkeys(CFG["rule_names"], 0.0), **_a["rules"]}               # rules that are not listed are off
 COIN = {"BTC-USD": "BTC", "ETH-USD": "ETH"}; IDX = {"^GSPC": ("ES=F", "S&P 500"), "^NDX": ("NQ=F", "Nasdaq 100")}
@@ -311,7 +313,7 @@ STEP = dict(ph=0, bal=0.0, peak=0.0, best=0.0, worst=0.0, base=0.0, days=0, good
 
 
 def new_state():
-    """act: open; ch: charges of the open position that no closed trade has carried yet; df: result of an exit that fell on a day without a price, filled at the next open; next: day of the next purchase; floor: lowest result allowed; op, parts, age: open result of the position, of its three parts
+    """act: open; ch: charges of the open position that no closed trade has carried yet; df: result of an exit that fell on a day without a price, filled at the next open and counted on the first day on which every market has a price; next: day of the next purchase; floor: lowest result allowed; op, parts, age: open result of the position, of its three parts
     (AquaFunded) and its days; froz: no trading before this day; since: start of the step or payout cycle; asked: payout on its way; hold: passed,
     but the firm's funded money is used up, so it waits; waited: days of that; lock: the target of the evaluation is reached and everything is closed, only
     trading days or good days are missing"""
@@ -502,7 +504,7 @@ def closing(a, A, d, R, lag=PAY_DAYS, firm=None):
         if not a["flat"]:
             a["ch"] += c; a.update(bal=bal + y, df=a["df"] + (1 - k) * (a["op"] - a["ch"]), op=a["op"] * k, ch=a["ch"] * k, parts=[v * k for v in a["parts"]], age=a["age"] if k > 0 else 0)
         return lost(y, "maximum loss, holding cost") if a["bal"] <= a["floor"] else (y, out)
-    was_flat, today, net, shut = a["flat"], False, 0.0, R["shut"]; paid = 0.0 if was_flat or late or R["kept"] >= 1 else min(c, whole * (1 - R["kept"])) if whole > 0 else c; won, again, base = morning(a, p, R["kept"], need, shut); won += a["df"]; a["df"] = 0.0      # won: closed today, paid: today's charges of closed trades
+    was_flat, today, net, shut = a["flat"], False, 0.0, R["shut"]; paid = 0.0 if was_flat or late or R["kept"] >= 1 else min(c, whole * (1 - R["kept"])) if whole > 0 else c; won, again, base = morning(a, p, R["kept"], need, shut); won, a["df"] = (won, a["df"]) if shut else (won + a["df"], 0.0)      # won: closed today, paid: today's charges of closed trades
     if was_flat:
         c += whole * R["kept"]                                                       # the part of the position that was open yesterday has to be opened again
     if again:
@@ -668,6 +670,18 @@ def reconcile_snapshot(folder, state, expected_days=None):
     if "completed_cash" in state:
         require(closed == state["completed_cash"], "last close")
     if n >= 30:
+        # Bind each completed checkpoint to its own effective revision.
+        # A later amendment must never reclassify an earlier check.
+        versions = state.get("range_sources", {})
+        changes = state.get("revision_history", [])
+        require(len(state["monthly_ranges"]) == n // 30, "checkpoint count")
+        for i, observed in enumerate(state["monthly_ranges"]):
+            effective = next((x["before"] for x in changes if x["completed_days"] >= 30 * (i + 1)), state["config"])
+            source = versions.get(effective, REGISTERED_BOOK)
+            require(digest(source) == effective, "archived range source")
+            reference = {b: {case: data[i] for case, data in slots.items()}
+                         for b, slots in source["sim_range"].items()}
+            require(observed == reference, f"reference ranges at day {30 * (i + 1)}")
         require(registered_result(state) == state.get("economic_check"), "economic verdict")
 
     roster = {str(a["id"]): a for a in ACC}
@@ -873,6 +887,7 @@ def run(stdir, feed, now):
             q = book_row(iso, t + 1, b, S); out["books"].append(q); S["blocks"][b] += [q[7]] if (t + 1) % 30 == 0 else []
             S["completed_cash"][b] = q[3]
         if (t + 1) % 30 == 0:
+            S.setdefault("range_sources", {}).setdefault(SHA, REGISTERED_BOOK)
             S["monthly_ranges"].append({b: {case: list(values[t // 30]) for case, values in cfg.items()}
                                           for b, cfg in CFG["sim_range"].items()})
         S["next"] = t + 1
