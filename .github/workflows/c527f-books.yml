@@ -1,7 +1,7 @@
 name: c527f-books
 # C527F forward paper log: three books of prop-firm accounts (about $5,000, about $10,000 and the full list; lists in c527f/book.json), stops checked hour by hour. Daily
 # 09:50 and 21:50 ET via ci/scheduler.py; Yahoo and data.binance.vision public data, no logins, no orders. State on state-c527f.
-# First logged day 2026-12-26, 360 days. Registration: c527f/README.md.
+# First logged day 2026-12-27, 360 days (amendment A2 of the lists). Registration: c527f/README.md.
 on:
   workflow_dispatch:
 permissions: {contents: write}
