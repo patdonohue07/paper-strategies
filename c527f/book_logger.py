@@ -29,7 +29,8 @@ _spec = importlib.util.spec_from_file_location("c450f_for_c527f", os.path.join(H
 c450 = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(c450); base = c450.base; ET = base.ET
 CFG = json.load(open(os.path.join(HERE, "book.json"))); ACC, FUT, TREND, BOOKS, CLS = (CFG[k] for k in ("accounts", "futures", "trends", "books", "classes"))
 START = date.fromisoformat(os.environ.get("C527F_START") or CFG["start"]); HORIZON, PAY_DAYS = CFG["horizon_days"], CFG["payout_days"]
-SHA = hashlib.sha256(json.dumps({k: v for k, v in CFG.items() if k not in ("amendments", "research", "sim_range")}, sort_keys=True).encode()).hexdigest()[:16]
+digest = lambda cfg: hashlib.sha256(json.dumps({k: v for k, v in cfg.items() if k != "amendments"}, sort_keys=True).encode()).hexdigest()[:16]; SHA = digest(CFG)      # lists, rules, pass marks (sim_range) and where the lists come from
+dated = lambda x: str(x)[:10].count("-") == 2 and date.fromisoformat(str(x)[:10])
 LATE, INF, DAY, TOL = 3, float("inf"), timedelta(days=1), CFG["hours_tolerance"]     # the job fails when a day is still incomplete LATE days later
 for _a in ACC:
     _a["p"] = {**dict.fromkeys(CFG["rule_names"], 0.0), **_a["rules"]}               # rules that are not listed are off
@@ -677,7 +678,7 @@ def run(stdir, feed, now):
             raise SystemExit(f"::error::C527F: {f} changed since the registration; nothing logged (check it, then a dated amendment)")
     S = json.load(open(sp)) if os.path.exists(sp) else dict(start=str(START), config=SHA, amendments=na, next=0, opened=-1, held=None, old=None, blocks={b: [] for b in BOOKS}, acc={str(A["id"]): new_state() for A in ACC})
     if (S["config"], S["start"]) != (SHA, str(START)):
-        if na <= S["amendments"]:
+        if na <= S["amendments"] or not all(dated(x) for x in CFG["amendments"][S["amendments"]:]):
             raise SystemExit("::error::C527F: book.json changed after the start without a dated amendment; nothing logged")
         S.update(config=SHA, amendments=na)
     if set(S["acc"]) != {str(A["id"]) for A in ACC}:

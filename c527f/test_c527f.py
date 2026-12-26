@@ -218,7 +218,11 @@ def test_files():
         assert not quiet(D("cut"), 30); keep = files(D("cut"))["state.json"]; assert not quiet(D("cut"), 33); open(os.path.join(D("cut"), "state.json"), "w").write(keep); assert not quiet(D("cut"), N); assert files(D("cut")) == ref, "an interrupted run left traces"
         Hole = type("Hole", (Fake,), dict(hole=B.START + B.DAY * 20)); assert not quiet(D("hole"), 21, Hole) and not quiet(D("hole"), 22, Hole); e = quiet(D("hole"), 23, Hole); assert "data missing" in e and str(Hole.hole) in e, e
         assert len(files(D("hole"))["tape.csv"].splitlines()) == 1 + 20 * len(FX["days"]); assert not quiet(D("hole"), N); assert files(D("hole")) == ref, "a hole that closes later must leave no trace"
-        sha, B.SHA = B.SHA, "other"; assert "without a dated amendment" in quiet(D("cut"), N + 1); B.CFG["amendments"].append("test"); assert not quiet(D("cut"), N + 1); B.CFG["amendments"].pop(); B.SHA = sha
+        copy = lambda: json.load(open(os.path.join(B.HERE, "book.json"))); assert B.digest(copy()) == B.SHA
+        for k in B.CFG:                                                             # nothing that decides a number or a verdict changes unseen
+            c = copy(); c[k] = "changed"; assert (B.digest(c) == B.SHA) == (k == "amendments"), k
+        c = copy(); c["sim_range"]["F"]["zero"][0][0] += 100000; sha, B.SHA = B.SHA, B.digest(c); assert B.SHA != sha; no = "without a dated amendment"      # a pass mark moved by $100,000
+        assert no in quiet(D("cut"), N + 1); B.CFG["amendments"].append("test"); assert no in quiet(D("cut"), N + 1); B.CFG["amendments"][-1] = "2026-12-27 test"; assert not quiet(D("cut"), N + 1); B.CFG["amendments"].pop(); B.SHA = sha
         assert not quiet(D("late"), 500) and not quiet(D("late"), 501); q = files(D("late")); S = json.loads(q["state.json"]); assert S["next"] == B.HORIZON and all(len(v) == 12 for v in S["blocks"].values()) and q["books.csv"].count("\n") == 1 + B.HORIZON * len(B.BOOKS); recompute(D("late"), False)
         n = q["events.csv"].count("\n") - 1; assert all(f",{w}," in q["events.csv"] for w in ("purchase", "day stop", "account lost", "step passed", "payout request", "payout received", "reopened", "profit realised")), "the made-up year must reach every kind of event"
     finally:

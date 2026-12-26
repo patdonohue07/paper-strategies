@@ -17,10 +17,10 @@ TEXT = {"X": "coins: BTC and ETH trend", "I": "US index swing: S&P 500 and Nasda
         "06_fx_trend_fair": "currency trend: euro, pound, yen, Australian dollar", "06_commod_trend_fair": "commodity basket trend"}
 E = json.load(open(R + "teams/06/evidence.json")); K = {k: v["k"] for k, v in E.items() if k[0] != "_"}
 path = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2][:2] != "--" else LAB + "/reports/c529/a2/log_books.json"
-B = json.load(open(path)); sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest(); ENGINE = ("code/c529b/acct9.c", "code/c529b/firm9.py", "code/c529b/firm5.py", "code/c529b/plans5.py", "code/c527/slots.py", "code/c527/core.py"); moved = [f for f in ENGINE if B.get("sha256", {}).get(f, sha(f"{LAB}/{f}")) != sha(f"{LAB}/{f}")]
-if moved:
-    print("WARNING: changed in the lab since the account list was frozen:", moved)
-failed = [k for k, v in B.get("passed", {}).items() if not v]
+B = json.load(open(path)); sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest(); ENGINE = ("code/c529b/acct9.c", "code/c529b/firm9.py", "code/c529b/firm5.py", "code/c529b/plans5.py", "code/c527/slots.py", "code/c527/core.py"); moved = [f for f in ENGINE if B.get("sha256", {}).get(f) != sha(f"{LAB}/{f}")]
+if moved:                                                                            # a missing digest counts as a change
+    raise SystemExit(f"changed in the lab since the account list was frozen, or without a digest in it: {moved}")
+failed = [k for k in ("P", "P2", "F") if B.get("passed", {}).get(k) is not True]      # every list needs its own yes
 if failed and "--also-failed" not in sys.argv:
     raise SystemExit(f"lists that did not pass their final check: {failed}; add --also-failed to log them all the same, only to watch them")
 B = {b: [tuple(r) for r in B["books"][b]] for b in ("P", "P2", "F")}; stages = lambda k: firm9.two(k)[:2]            # strategy in the evaluation, strategy once funded
@@ -126,7 +126,7 @@ def first_day(w):
 
 for b, v in B.items():
     w = [A for A in ACC if b in A["books"]]; cell = lambda c: f"{stat[b][c][0]}%, {usd_(stat[b][c][1])}, {usd_(stat[b][c][2])}"; tb.append(f"| {b} | {len(v)} | {usd_(first_day(w))} | {usd_(sum(A['list_price'] * A['tries'] for A in w))} | {cell('base')} | {cell('zero')} |")
-tb += ["", "### Accounts", "", "| No. | Account | Strategy | Size | Asks for a payout at | Tries | List price | Sale price | Book | Haircut on payouts, measured edge / no edge |", "|---|---|---|---|---|---|---|---|---|---|"]
+tb += ["", "The simulated columns come from the 6,120 training paths. The final check of study C529 on 12,240 new paths gave averages 3% to 6% lower.", "", "### Accounts", "", "| No. | Account | Strategy | Size | Asks for a payout at | Tries | List price | Sale price | Book | Haircut on payouts, measured edge / no edge |", "|---|---|---|---|---|---|---|---|---|---|"]
 tb += [f"| {A['id']} | {A['slot']} | {A['strategy']} | {A['size']:g} | +{100 * A['ask']:g}% | {A['tries']} | {usd_(A['list_price'])} | ${A['sale_price']:,.2f} | {', '.join(A['books'])} | {A['haircut']['base']:.2f} / {A['haircut']['zero']:.2f} |" for A in ACC]
 tb += ["", "### Most money at one firm", "", "What the firms allow one person. Where a firm sets no limit, the study sets none.", "", "| Firm | Funded | In evaluations | Both together | Profit a person may make a day |", "|---|---|---|---|---|"] + [f"| {f} | " + " | ".join(usd_(x) if x else "no limit" for x in v) + " |" for f, v in CFG["limits"].items()]
 tb += ["", "### Plan rules used", "", "| Account | Targets | Loss limit | Firm's daily limit, counted from | The program closes the day at | First payout, next ones | Share paid out | Other rules |", "|---|---|---|---|---|---|---|---|"]

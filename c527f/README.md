@@ -20,6 +20,8 @@ First day 2026-12-27 (UTC), last day 2027-12-21. Checks: day 14 is 2027-01-09, d
 | P2 | 2 | $1,784 | $9,687 | 68%, $11,775, $19,419 | 63%, $6,497, $13,082 |
 | F | 63 | $53,513 | $393,258 | 84%, $207,898, $232,393 | 72%, $110,422, $137,043 |
 
+The simulated columns come from the 6,120 training paths. The final check of study C529 on 12,240 new paths gave averages 3% to 6% lower.
+
 ### Accounts
 
 | No. | Account | Strategy | Size | Asks for a payout at | Tries | List price | Sale price | Book | Haircut on payouts, measured edge / no edge |
@@ -208,7 +210,8 @@ Book P ends ahead in 61% of the simulated years with the measured edge and in 53
   table). The three books hold the same strategies, so they count as about one observation.
 - **No proven edge:** the oil, gas, silver, gold, copper and currency trends were added for spread, not because they are known to earn money.
 - **No retuning.** Lists, sizes, prices and rules stay as they are. Any change, bug fixes included, is a dated amendment here and in `book.json`. The job refuses to run
-  when `book.json` or the borrowed C450F / C348F code changes without one. Accounts cannot be added or removed: that needs a new log.
+  when `book.json` or the borrowed C450F / C348F code changes without one. That covers the lists, the rules, the pass marks (`sim_range`) and the source of the lists. An
+  amendment starts with its date. Accounts cannot be added or removed: that needs a new log.
 
 ## Amendments
 None since the first day. **Before the first day** (25 December 2026) the lists of the morning (commit 17413a11) were replaced twice, because outside checks and a second reading of the firms' pages found
