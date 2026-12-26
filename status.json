@@ -1,0 +1,12 @@
+{
+ "updated": "2026-12-26T06:42:36-05:00",
+ "known": 3491,
+ "tracked_total": 267,
+ "active": 150,
+ "markets": 987,
+ "priced": 45,
+ "gaps_5c_before_fee": 1,
+ "gap_series": [
+  "KXUSDBRLH"
+ ]
+}
