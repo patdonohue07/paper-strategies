@@ -4,7 +4,7 @@
 
 **Question:** do these books, run by the same account rules as the simulator but on new days, land inside the range the simulator gives?
 
-**Lists** from study C529 with its amendments A1, A2 and A3 (25 December 2026, afternoon to midnight: account rules read again and corrected, lists built again, days counted as the firms count them), only accounts a program may trade: P (at most $5,000 of fees), P2 (at most $10,000) and F, every account that adds money on average in the
+**Lists** from study C529 with its amendments A1 to A4 (25 and 26 December 2026: account rules read again and corrected, lists built again, days counted as the firms count them, every market of an account on its own books), only accounts a program may trade: P (at most $5,000 of fees), P2 (at most $10,000) and F, every account that adds money on average in the
 simulator, up to the limits of each firm. P is the main book. Every book has accounts of its own, so the same kind of account can be in more than one book.
 The three books are alternatives, not parts of one plan: bought together they would exceed what some firms allow one person.
 
@@ -183,7 +183,7 @@ Book P ends ahead in 60% of the simulated years with the measured edge and in 53
   the years it was built on). The simulator also lets firms fail and refuse payouts.
 - **The range is kind:** it uses real days of 2021-26, the years the lists were chosen on. What a strategy without an edge still earned there from the order of the days alone is taken out (amendment A2).
 
-## Registration (frozen 25 December 2026, before the first day; lists and rules replaced three times the same day, also before the first day)
+## Registration (frozen 26 December 2026, before the first day; lists and rules replaced four times on 25 and 26 December, also before the first day)
 - **Window:** 360 UTC days from the first full UTC day after the merge. The start is one line in `book.json` (`start`). If the merge comes later than that day, move
   it and run `freeze.py` again: days that are already known are no forward test.
 - **Main number:** gain of book P after 360 days, payouts received minus fees, at list prices.
@@ -193,7 +193,7 @@ Book P ends ahead in 60% of the simulated years with the measured edge and in 53
 | Check | When | What | Failed if |
 |---|---|---|---|
 | Operations | day 14 | every day logged once, day-one purchases as listed, every red run explained | a day is missing or logged twice |
-| Files | day 21 | `test_c527f.py --files DIR` calculates every account, event and book again from `tape.csv`; a replay from the start date gives the same tape | any difference without a data reason |
+| Files | day 21 | `test_c527f.py --files DIR` calculates every account, event and book again from `tape.csv` and `legs.csv`; a replay from the start date gives the same tape | any difference without a data reason |
 | Range | every 30 days | gain after haircut against the simulated lines (`summary.md`) | F is below its 10% line at two checks in a row |
 
 - **Why F for the range:** the 10% line of P is close to losing every fee, so P can hardly fall below it.
@@ -205,7 +205,7 @@ Book P ends ahead in 60% of the simulated years with the measured edge and in 53
   amendment starts with its date. Accounts cannot be added or removed: that needs a new log.
 
 ## Amendments
-None since the first day. **Before the first day** (25 December 2026) the lists of the morning (commit 17413a11) were replaced three times, because outside checks and a second reading of the firms' pages found
+None since the first day. **Before the first day** (25 and 26 December 2026) the lists of the first morning (commit 17413a11) were replaced four times, because outside checks and a second reading of the firms' pages found
 wrong account rules.
 - **A1, afternoon:** new lists and plan rules. The account engine changed too: a payout is requested and sized by what is left after closing the position; an account that had its last allowed payout is bought
   again like a lost one; new rules for a fixed fee per payout, no payout while the worst day is larger than the best, a best day that counts for the life of the account, and a fixed sum for passing.
@@ -215,6 +215,10 @@ wrong account rules.
 - **A3, close to midnight:** days are counted as the firms count them. A good day needs that much closed profit after all charges, and every loss closed that day counts against it. While a market of
   the position is closed or has no price of that day, no payout is requested, no target is taken and no profit counts for a good day; a payout already approved still arrives. The daily limit of Atlas starts from the equity at the reset, the one of FTMO US from the closed balance at
   the firm's midnight, and at FTMO US only days with a new trade are trading days. Seven of A2's 63 accounts do not earn enough under these rules and are out. After a restart the job compares its state with its files.
+- **A4, 26 December:** every market of an account keeps its own open result, its own charges and the day it was opened. Until then an account had one open result, shared out by size when one of several
+  markets was closed, so a gain on gas could be booked that really belonged to the Nasdaq position. An account pays only for closing what it holds. A market without a price that day is not traded: an opening
+  waits for the first price, a stop closes what can be sold and leaves the rest open, and what the closed market earns all the same is booked once to its own position. At AquaFunded every opening day counts
+  once, when everything opened on it is closed and made the size (our reading of its page). Lists checked again with these rules.
 - **The log of the morning's lists:** the scheduler may have started it on 26 December (UTC). `book.json` names it under `replaced`. The job moves such a log into the folder `replaced_2026-12-26` of the state
   branch and starts the new one empty. Its numbers are kept, but not used.
 
@@ -240,8 +244,10 @@ wrong account rules.
   3% of the stop distance and slippage. The account then stays flat for the day.
 - **Payouts** are requested as soon as the plan allows, counted on what is left after closing the position, and arrive 10 days later. The account trades again on that day. After its last allowed payout an
   account ends and is bought again after 5 days, like a lost one, while tries are left.
-- **Opening costs:** an account that was flat pays for opening the whole position, after a purchase, a stop, a payout or a passed step. Closing at the target or before a payout costs money too.
-- **Weekends and holidays:** coins trade. In closed markets a position only costs its holding fee. An exit on such a day counts for the first day on which every market has a price.
+- **Own books:** the open result, the charges and the opening day are kept market by market. A good day is reached by closing the markets with the largest open gain, whole or in part, and opening them again.
+- **Opening costs:** an account that was flat pays for opening the whole position (for coins and futures what the strategy already holds is bought at the start of the day), after a purchase, a stop, a payout or a passed step. Closing at the target or before a payout costs money too.
+- **Weekends and holidays:** coins trade. In closed markets a position costs its holding fee and keeps what the market does all the same (the first hour of an index on Sunday evening). An exit that falls on such a day is booked at the last price before
+  the closure and counts on the first day on which every market has a price; the gap to the next open is missing here.
 
 ## Files (branch `state-c527f`)
 | File | One row per | Content |
@@ -250,6 +256,7 @@ wrong account rules.
 | `accounts.csv` | day and account | stage, day result, result of the step or cycle, open result, distance to target (funded: to the next request) and to the loss limit |
 | `events.csv` | event | purchase, day stop, step passed, account lost, payout request, payout received, reopened (a carried loss was in the way), profit realised (for a good day), strike |
 | `signals.csv` | day, account and market | position to hold that day in units and dollars; loss and profit since the start of the day at which everything is closed |
+| `legs.csv` | day, strategy and market | the same day market by market: return, position carried over, closed and traded, held at the end, financing, the part of an index return after the trade at the close, whether that trade comes at the close, whether the market has no price that day |
 | `tape.csv` | day and strategy | return, financing, amounts traded and held, share of yesterday's position still open, hours as open/worst/best in basis points, whether part of the position has no price that day, whether a new trade is opened |
 | `summary.md` | - | books now, 30-day comparison, all accounts |
 
@@ -276,7 +283,7 @@ the price that decides them, and each firm's own reset hour (here 00:00 UTC, or 
 
 ## Tests
 - `python3 c527f/test_c527f.py` (runs before every log): the payout rules on made-up accounts; every account of the books equals the simulator to the cent on 100 random years, with and without price jumps, in
-  the evaluation and funded stages; groups of accounts that share one firm's limits; mixes and the switch; hourly stops; good days, closed markets and the daily limits of Atlas and FTMO US; a restart with a changed state or file; a replaced list whose log is set aside; daily, repeated, late and interrupted runs and a closed data hole give the same files; 360 days calculated again from `tape.csv`.
+  the evaluation and funded stages; groups of accounts that share one firm's limits; mixes and the switch; hourly stops; good days, closed markets and the daily limits of Atlas and FTMO US; an independent ledger of quantities, prices and average entry prices against the books market by market (12,000 positions) and the single cases of the audit of 26 December; a restart with a changed state or file; a replaced list whose log is set aside; daily, repeated, late and interrupted runs and a closed data hole give the same files; 360 days calculated again from `tape.csv` and `legs.csv`.
 - `--live` also replays from 1 October 2026 twice with public data.
 - `freeze.py` is a developer tool that fills `book.json`, the test data and the tables above from the private research lab.
 

@@ -2,7 +2,7 @@
 python3 c527f/test_c527f.py               offline: account engine against the simulator (fixture.json), hourly stops, files, missed days, gaps
 python3 c527f/test_c527f.py --live        also replays from 2026-10-01 with live public data, twice, into a temporary folder (C527F_KEEP=DIR keeps it)
 python3 c527f/test_c527f.py --files DIR   recomputes every account and book of a state folder from its tape.csv (the day-21 check)"""
-import csv, json, os, random, shutil, subprocess, sys, tempfile
+import csv, json, multiprocessing, os, random, shutil, subprocess, sys, tempfile
 from datetime import date, datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.environ.pop("C527F_START", None)
 import book_logger as B
@@ -13,16 +13,19 @@ def fixture_day(k, i, A=None, jump=0.0, stage="size_eval"):
     """day i of strategy k as the simulator has it: one long hour. jump: loss of account A at the first price of the day, per unit of size; the simulator
     has already cut it by the firm's leverage limit, the log does that later"""
     q = FX["days"][k]; at = lambda f: {c: v[i] for c, v in q[f].items()}; jump /= B.leverage(A, at("margin"), A["p"][stage]) if jump else 1.0
-    return dict(ret=q["ret"][i], hours=[] if q["flag"][i] & 2 else [(-jump * 1e4, q["low"][i] * 1e4, q["high"][i] * 1e4)], shut=q["flag"][i] & 8 > 0, opened=q["flag"][i] & 4 > 0, fund=q["fund"][i], kept=q["kept"][i], active=bool(q["active"][i]), weekday=bool(q["weekday"][i]), traded=at("traded"), held=at("held"), margin=at("margin"), note="")
+    return dict(ret=q["ret"][i], hours=[] if q["flag"][i] & 2 else [(-jump * 1e4, q["low"][i] * 1e4, q["high"][i] * 1e4)], shut=q["flag"][i] & 8 > 0, opened=q["flag"][i] & 4 > 0, fund=q["fund"][i], kept=q["kept"][i], active=bool(q["active"][i]), weekday=bool(q["weekday"][i]), traded=at("traded"), held=at("held"), margin=at("margin"), note="",
+                legs={x: dict(cls=v["cls"], late=v["late"], dead=v["dead"][i] > 0, after=v["after"][i] if "after" in v else 0.0, **{f: v[f][i] for f in ("ret", "carried", "closed", "traded", "held", "fund")}) for x, v in q["legs"].items()})
 
 
-def test_engine():
+def test_engine(part=0, parts=1):
     """every kind of account of the books on 100 random years equals the simulator (acct9.c): money, purchases and passes, without and with price
     jumps; and all accounts of a book at one firm together, with the firm's limits: who waits, how long, what it earns."""
     rnd = random.Random(FX["seed"]); D = len(next(iter(FX["days"].values()))["ret"]); paths = [[int(rnd.random() * D) for _ in range(B.HORIZON)] for _ in range(len(FX["accounts"][0]["plain"]["net"]))]; ACC = {A["id"]: A for A in B.ACC}; n = funded = paid = 0; types = set(); kind = lambda A: json.dumps([A[k] for k in ("slot", "strategy", "size", "ask", "tries")]); jump = {}
     assert {kind(A) for A in B.ACC} == {kind(ACC[q["id"]]) for q in FX["accounts"]}, "fixture.json does not fit book.json: run freeze.py"
-    for q in FX["accounts"]:
+    for i, q in enumerate(FX["accounts"]):
         A = ACC[q["id"]]; k = A["strategy"]; types.add(A["slot"]); plain = [[fixture_day(x, i) for i in range(D)] for x in A["trade"]]; jump[kind(A)] = [[fixture_day(x, i, A, v, "size_" + j) for i, v in enumerate(q["jump_" + j])] for x, j in zip(A["trade"], ("eval", "funded"))]
+        if i % parts != part:
+            continue
         for name in ("plain", "jumps"):
             E = plain if name == "plain" else jump[kind(A)]; tot = [0] * 2
             for ix, net in zip(paths, q[name]["net"]):
@@ -32,7 +35,7 @@ def test_engine():
                 got = (a["paid"] - a["fee"]) * A["account"]; assert NEAR(got, net), (A["id"], A["slot"], k, name, got, net); n += 1; paid += a["paid"] > 0; tot = [tot[0] + a["tries"], tot[1] + a["funded"]]
             assert tot == [q[name][v] for v in ("tries", "funded")], (A["slot"], k, name, tot, q[name]); funded += tot[1]
     m = waited = 0
-    for q in FX["firms"]:
+    for q in FX["firms"][part::parts]:
         mine = [ACC[i] for i in q["ids"]]; w = f = 0
         for y, ix in enumerate(paths):
             S = dict(acc={str(A["id"]): B.new_state() for A in B.ACC}); room = lambda A, g: B.place(S, A, g)
@@ -45,7 +48,18 @@ def test_engine():
             for A, v in zip(mine, q["net"]):
                 a = S["acc"][str(A["id"])]; got = (a["paid"] - a["fee"]) * A["account"]; assert NEAR(got, v[y]), (q["book"], q["firm"], A["id"], got, v[y]); m += 1; w += a["waited"]; f += a["funded"]
         assert (w, f) == (q["waited"], q["funded"]), (q["book"], q["firm"], w, f, q["waited"], q["funded"]); waited += w
-    print(f"ok engine: {len(FX['accounts'])} kinds of accounts ({len(types)} account types), {n} years, {funded} funded, {paid} with payouts; {len(FX['firms'])} groups at one firm, {m} account years, {waited} days waited for a funded place; all equal acct9.c to the cent")
+    return n, funded, paid, m, waited, len(types)
+
+
+def engine_part(k):
+    return test_engine(k, 6)
+
+
+def test_engine_all():
+    """the same in six processes"""
+    with multiprocessing.get_context("spawn").Pool(6) as pool:
+        n, funded, paid, m, waited = (sum(v) for v in list(zip(*pool.map(engine_part, range(6))))[:5])
+    print(f"ok engine: {len(FX['accounts'])} kinds of accounts, {n} years, {funded} funded, {paid} with payouts; {len(FX['firms'])} groups at one firm, {m} account years, {waited} days waited for a funded place; all equal acct9.c to the cent")
 
 
 def account(**rules):
@@ -61,6 +75,8 @@ def live_day(A, *days, **start):
         ev += B.opening(a, A, t)
         if t == 0:
             a.update(start)
+            if start.get("flat") is False:                                            # a position is open
+                a["lots"] = {"all": [[start.get("op", 0.0), 0.0, 0]]}
         ev += B.closing(a, A, t, B.row(ret, [[v / 1e4 for v in h] for h in hours], {}, {"crypto": 1.0} if hours else {}, 0.0, 1.0))[1]
     return a, [e[0] for e in ev]
 
@@ -105,17 +121,17 @@ def test_good_days():
     closed market closes nothing; Atlas counts its daily limit from the equity at the reset, FTMO US from the closed balance at its midnight."""
     def go(ret, hours, rules=None, R=None, **start):
         A = account(**{**dict(good_days=5, good_mode=2, good_size=.005, limit_from=2, reopen_funded=.016), **(rules or {})}); A["costs"] = [[1e-4] * 6, [0.0] * 6]; a = B.new_state(); B.opening(a, A, 0)
-        a.update(dict(ph=1, funded=1, floor=-.1, flat=False, good=4, bal=.029), **start); r = {**B.row(ret, hours, {}, {"crypto": 1.0}, 0.0, 1.0), **(R or {})}; ev = [e[0] for e in B.closing(a, A, 5, r)[1]]; return a, ev
+        a.update(dict(ph=1, funded=1, floor=-.1, flat=False, good=4, bal=.029), **start); a["lots"] = {} if a["flat"] else {"all": [[a["op"], 0.0, 1]]}; r = {**B.row(ret, hours, {}, {"crypto": 1.0}, 0.0, (R or {}).get("kept", 1.0)), **(R or {})}; ev = [e[0] for e in B.closing(a, A, 5, r)[1]]; return a, ev
     up = lambda v: (v, [(0, min(v, 0), max(v, 0))])
     a, ev = go(*up(.012), rules=dict(reopen_funded=.005), op=-.007); assert a["good"] == 4 and "payout request" not in ev and "reopened" in ev, ("a loss closed at the reset is part of the day", ev, a)
     a, ev = go(*up(.012)); assert a["good"] == 5 and "payout request" in ev, ("the same day without the carried loss counts", ev)
     a, ev = go(*up(.00515)); assert a["good"] == 5 and "payout request" not in ev, ("one more round trip to close everything would spoil the day", ev, a)
     a, ev = go(0.0, [], op=.012); assert a["good"] == 4 and not ev and a["op"] == .012, "nothing is closed in a closed market"
-    a, ev = go(0.0, [], op=-.007, R=dict(kept=0.0)); assert NEAR(a["df"], -.007, 1e-9) and a["op"] == 0.0 and a["good"] == 4; r = {**B.row(.012, [(0, 0, .012)], {}, {"crypto": 1.0}, 0.0, 0.0)}      # an exit without a price is filled at the next open and spoils that day
+    a, ev = go(0.0, [], op=-.007, R=dict(kept=0.0)); assert NEAR(a["df"], -.0071, 1e-9) and a["op"] == 0.0 and a["good"] == 4; r = {**B.row(.012, [(0, 0, .012)], {}, {"crypto": 1.0}, 0.0, 0.0)}      # an exit in a closed market is booked at the last price, after its charge, and spoils the first open day
     A = account(good_days=5, good_mode=2, good_size=.005, limit_from=2, reopen_funded=.016); A["costs"] = [[1e-4] * 6, [0.0] * 6]; B.closing(a, A, 6, r); assert a["good"] == 4 and a["df"] == 0.0, a
     for carry, n in ((-.007, 4), (.007, 5)):                                       # closed market, then one market still without a price, then open: the postponed result waits for the open day
         a, ev = go(0.0, [], op=carry, R=dict(kept=0.0)); one = lambda v, shut: {**B.row(v, [(0, min(v, 0), max(v, 0))], {}, {"crypto": 1.0}, 0.0, 0.0), "shut": shut}
-        B.closing(a, A, 6, one(0.0, True)); assert NEAR(a["df"], carry, 1e-9) and a["good"] == 4, a
+        B.closing(a, A, 6, one(0.0, True)); assert NEAR(a["df"], carry - 1e-4, 1e-9) and a["good"] == 4, a
         B.closing(a, A, 7, one(.012 if carry < 0 else .001, False)); assert a["df"] == 0.0 and a["good"] == n, (carry, a)
     a, ev = go(*up(.012), R=dict(shut=True)); assert a["good"] == 4 and not ev and NEAR(a["op"], .012, 1e-9), ("part of the position cannot be closed", ev)
     a, ev = go(-.004, [(0, -.04, 0)], op=.0400, bal=.045); assert "day stop" in ev and a["good"] == 5, ("a stop closes everything; the day still made a good day", ev, a)
@@ -136,18 +152,59 @@ def test_mixed():
     hour, so a mix never looks better than its parts did in the same hour. Futures hours before midnight UTC belong to the first hour."""
     r = random.Random(5); u = lambda v: r.uniform(-v, v); n = 0
     for d in (date(2026, 11, 4), date(2026, 11, 8)):                                # a Wednesday, and a Sunday with a closed future
-        T, bars = {}, {}
+        T, bars = {}, {}; shut = {"I", "06_silver_trend"} if d.weekday() > 4 else set()      # no price that can be traded: not part of the hours
         for k, c, at in (("X", "crypto", range(24)), ("I", "index", range(24)), ("06_silver_trend", "metal", range(-9, 18) if d.weekday() < 5 else ())):
             H, end = [], []; bars[k] = []
             for h in at:
                 o, e = (sum(end[-1:]) + u(v) for v in (.003, .01)); low = min(o, e) - abs(u(.004)); H.append((o, low, max(o, e) + abs(u(.004)) if k[0] == "0" else e)); end.append(e); bars[k].append((max(h, 0), low, e))
-            T[k] = dict(B.row(sum(end[-1:]), H, {c: abs(u(1))}, {c: abs(u(1))}, u(1e-4)), open=(.5, 1.0)); T[k].update(dict(at=[datetime(d.year, d.month, d.day, tzinfo=timezone.utc) + timedelta(hours=h) for h in at], end=end) if k[0] == "0" else {})
+            v0, v1, fund = u(1), u(1), u(1e-4); T[k] = dict(B.row(sum(end[-1:]), H, {c: abs(v1 - v0)}, {c: abs(v1)}, fund, legs={k: B.part(c, sum(end[-1:]), v0, v1, fund, dead=k in shut)}), open=(.5, 1.0)); T[k].update(dict(at=[datetime(d.year, d.month, d.day, tzinfo=timezone.utc) + timedelta(hours=h) for h in at], end=end) if k[0] == "0" else {})
         for q in ({"X": 1.0, "06_silver_trend": .5}, {"X": 1.0, "I": 1.0, "06_silver_trend": 1.0}, {"I": 1.0, "06_silver_trend": 1.0}):
-            m = B.mixed(d, q, T); add = lambda f: sum(w * f(k) for k, w in q.items()); last = lambda k, h: ([0.0] + [e for t, _, e in bars[k] if t <= h])[-1]; assert len(m["hours"]) == 24 and NEAR(m["ret"], add(lambda k: T[k]["ret"]), 1e-7) and NEAR(m["fund"], add(lambda k: T[k]["fund"]), 1e-7)
+            m = B.mixed(d, q, T); add = lambda f, on=False: sum(w * f(k) for k, w in q.items() if not (on and k in shut)); last = lambda k, h: ([0.0] + [e for t, _, e in bars[k] if t <= h])[-1]; assert len(m["hours"]) == 24 * bool(set(q) - shut) and NEAR(m["ret"], add(lambda k: T[k]["ret"]), 1e-7) and NEAR(m["fund"], add(lambda k: T[k]["fund"]), 1e-7)
             assert all(NEAR(m[f].get(c, 0.0), add(lambda k: T[k][f].get(c, 0.0)), 1e-6) for f in ("traded", "held") for c in B.CLS) and m["active"] == (d.weekday() < 5 or "X" in q) and m["kept"] == (.5 if d.weekday() < 5 or "X" in q else 1.0)
             for h, (_, low, e) in enumerate(m["hours"]):
-                worst = add(lambda k: min([v for t, v, _ in bars[k] if t == h] or [last(k, h)])); assert NEAR(low, worst * 1e4) and NEAR(e, add(lambda k: last(k, h)) * 1e4) and low <= e + .01, (d, q, h, low, worst * 1e4); n += 1
+                worst = add(lambda k: min([v for t, v, _ in bars[k] if t == h] or [last(k, h)]), True); assert NEAR(low, worst * 1e4) and NEAR(e, add(lambda k: last(k, h), True) * 1e4) and low <= e + .01, (d, q, h, low, worst * 1e4); n += 1
     print(f"ok mixes: {n} hours of three mixes equal the sums of their parts, worst points included")
+
+
+def test_markets():
+    """every market on its own books. An independent ledger of quantities, prices, average entry prices and charges (a dozen lines, nothing shared with the log)
+    gives the same open results, charges and balance on 4,000 days with long and short positions that are added to, cut, closed or turned round, coins and futures at the start of the day, the index
+    at the US close. Then the single cases of the audit of 26 December 2026."""
+    side = dict(metal=2e-4, energy=5e-4, index=1e-4); M = {"GC=F": "metal", "NG=F": "energy", "^GSPC": "index"}; costs = [[side.get(c, 0.0) for c in B.CLS], [0.0] * len(B.CLS)]; rnd = random.Random(9); n = 0
+    def there(**more):
+        """a funded account that never stops, never asks and always misses a good day"""
+        A = account(**{**dict(loss_funded=1e9, daily_limit=0, good_days=1e9, good_mode=2, good_size=1e9, ask=1e9), **more}); A["costs"] = costs; a = B.new_state(); B.opening(a, A, 0); a.update(ph=1, funded=1, floor=-1e9, flat=False); return A, a
+    for run in range(20):
+        A, a = there(); L = {x: dict(q=0.0, entry=0.0, paid=0.0, price=1.0) for x in M}; closed = 0.0
+        for t in range(1, 201):
+            legs = {}
+            for x, cls in M.items():
+                b = L[x]; old, p0 = b["q"], b["price"]; new = rnd.choice((old, old, old, 0.0, old * .4, old * 1.5, -old, rnd.uniform(-1, 1))); new = max(-2.0, min(2.0, new)); at = p0 * (1 + rnd.gauss(0, .01)) if cls == "index" else p0; p1 = at * (1 + rnd.gauss(0, .01)); fee = abs(new - old) * at * side[cls]
+                legs[x] = B.part(cls, old * (at - p0) + new * (p1 - at), old * at, new * at, late=cls == "index", after=new * (p1 - at) if cls == "index" else 0.0)
+                if old * new <= 0:                                                   # everything is closed, the rest is a new position
+                    out = abs(old) * at * side[cls]; closed += old * (at - b["entry"]) - b["paid"] - out; b.update(entry=at, paid=fee - out)
+                elif abs(new) < abs(old):
+                    closed += (old - new) * (at - b["entry"]) - (1 - new / old) * b["paid"] - fee; b["paid"] *= new / old
+                else:
+                    b.update(entry=(old * b["entry"] + (new - old) * at) / new, paid=b["paid"] + fee)
+                b.update(q=new, price=p1)
+            add = lambda f: {c: sum(q[f] for q in legs.values() if q["cls"] == c) for c in side}
+            B.closing(a, A, t, B.row(sum(q["ret"] for q in legs.values()), [(0.0, 0.0, 0.0)], add("traded"), add("held"), legs=legs)); total = closed
+            for x, b in L.items():
+                v = b["q"] * (b["price"] - b["entry"]); total += v - b["paid"]; w = a["lots"].get(x); n += 1; assert (w is None) == (b["q"] == 0) and (w is None or NEAR(w[0][0], v, 2e-5) and NEAR(w[0][1], b["paid"], 2e-5)), (run, t, x, b, w)
+            assert NEAR(a["bal"], total, 1e-4), (run, t, a["bal"], total)
+    P = lambda x, ret, old, new, **k: B.part(M[x], ret, old, new, late=x == "^GSPC", **k)
+    def one(A, a, legs, hours, shut=False):
+        add = lambda f: {c: sum(q[f] for q in legs.values() if q["cls"] == c) for c in side}; bal = a["bal"]; ev = [e[0] for e in B.closing(a, A, 9, B.row(sum(q["ret"] for q in legs.values()), hours, add("traded"), add("held"), shut=shut, legs=legs))[1]]; return a["bal"] - bal, ev
+    good = dict(good_days=5, good_size=.01)                                          # 1. the strategy leaves gas, which this account never held: no charge, and the day counts
+    A, a = there(**good); a.update(good=3, lots={"^GSPC": [[0.0, 0.0, 1]]}); y, _ = one(A, a, {"^GSPC": P("^GSPC", .0103, 1.0, 1.0), "NG=F": P("NG=F", 0.0, -1.48, 0.0)}, [(0.0, 0.0, .0103)]); assert NEAR(y, .0103 - 2e-4 * .01 / (.0103 - 1e-4), 1e-9) and a["good"] == 4, (y, a["good"])      # only the round trip that takes the $1,000
+    A, a = there(**good); a.update(good=3, exit={"NG=F": 7.4e-4}, lots={"NG=F": [[.01001, 0.0, 1]]}); y, _ = one(A, a, {"^GSPC": P("^GSPC", 0.0, 0.0, 0.0), "NG=F": P("NG=F", 0.0, 0.0, 0.0)}, [(0.0, 0.0, 0.0)]); assert NEAR(y, -7.4e-4, 1e-9) and a["good"] == 3 and not a["lots"], "2. $1,001 before and $927 after the charge of closing is no good day of $1,000"
+    limits = dict(daily_limit=.05, loss_funded=.1); two = lambda: {"^GSPC": [[0.0, 0.0, 1]], "NG=F": [[0.0, 0.0, 1]]}      # 3. a loss in a closed market is booked once and stops nothing; a stop in the open one leaves the closed one open
+    A, a = there(**limits); a.update(lots=two()); y, ev = one(A, a, {"^GSPC": P("^GSPC", 0.0, 1.0, 1.0), "NG=F": P("NG=F", -.031, 1.0, 1.0, dead=True)}, [(0.0, 0.0, 0.0)], True); assert NEAR(y, -.031, 1e-9) and not ev and NEAR(a["lots"]["NG=F"][0][0], -.031, 1e-9), (y, ev)
+    A, a = there(**limits); a.update(lots=two()); y, ev = one(A, a, {"^GSPC": P("^GSPC", -.04, 1.0, 1.0), "NG=F": P("NG=F", -.01, 1.0, 1.0, dead=True)}, [(0.0, -.04, 0.0)], True); assert ev == ["day stop"] and NEAR(y, -.03 - .03 * .03 - B.CFG["slip"][B.CLS.index("index")] - .01, 1e-9) and list(a["lots"]) == ["NG=F"] and NEAR(a["lots"]["NG=F"][0][0], -.01, 1e-9), (y, ev, a["lots"])
+    A, a = there(); y, ev = one(A, a, {"NG=F": P("NG=F", 0.0, 0.0, 1.0, dead=True), "^GSPC": P("^GSPC", 0.0, 1.0, 1.0)}, [(0.0, 0.0, 0.0)], True); assert list(a["lots"]) == ["^GSPC"] and NEAR(y, -1e-4, 1e-9), "4. an opening waits for a price"
+    a = dict(B.new_state(), tally={"3": .0108}); assert B.reached(a, {"^GSPC": dict(day=True)}, 1, 9, .002, .01) == 1 and B.reached(dict(B.new_state(), tally={"3": .0108, "9": .009}), {}, 1, 9, .002, .01) == 2, "5. a sale already completed counts on the day the target is reached"
+    print(f"ok markets: {n} positions equal an independent ledger of quantities and prices; charges only for what is held, closed markets, completed sales")
 
 
 def test_idle():
@@ -207,7 +264,7 @@ class Fake:
             return None
         T = {}
         for k, q in FX["days"].items():
-            i = random.Random(f"{d}{k}").randrange(len(q["ret"])); f = fixture_day(k, i); w, b = (v / 1e4 for v in (f["hours"] or [(0.0, 0.0, 0.0)])[0][1:]); T[k] = B.row(f["ret"], [] if not f["hours"] or d.weekday() > 4 and k[0] == "0" else [(0, w / 3, b / 4), (b / 5, w, b / 2), (w / 2, w / 2, b), (b / 2, 0, f["ret"])], f["traded"], f["held"], f["fund"], f["kept"], "", f["shut"], f["opened"])
+            i = random.Random(f"{d}{k}").randrange(len(q["ret"])); f = fixture_day(k, i); w, b = (v / 1e4 for v in (f["hours"] or [(0.0, 0.0, 0.0)])[0][1:]); T[k] = B.row(f["ret"], [] if not f["hours"] or d.weekday() > 4 and k[0] == "0" else [(0, w / 3, b / 4), (b / 5, w, b / 2), (w / 2, w / 2, b), (b / 2, 0, f["ret"])], f["traded"], f["held"], f["fund"], f["kept"], "", f["shut"], f["opened"], {x: {**v, **{c: round(v[c], 8) for c in ("ret", "fund", "after")}, **{c: round(v[c], 7) for c in ("carried", "closed", "traded", "held")}, "dead": v["dead"] or not f["hours"] or d.weekday() > 4 and k[0] == "0"} for x, v in f["legs"].items()})
         return T, dict(pos, I=s.positions(d + B.DAY)[0]["I"])
 
 
@@ -274,6 +331,9 @@ def recompute(d, talk=True, minimum=1, expected_start=None):
         if not rows or rows[0] != schema or any(len(r) != len(schema) for r in rows[1:]):
             raise ValueError(n + ".csv has a wrong or incomplete schema")
         return rows[1:]
+    legs = {}
+    for r in rd("legs"):
+        legs.setdefault((int(r[1]) - 1, r[2]), {}).update([B.leg_of(r)])
     required = {k for A in B.ACC for k in A["trade"]}
     first = expected_start
     for r in rd("tape"):
@@ -284,7 +344,9 @@ def recompute(d, talk=True, minimum=1, expected_start=None):
             raise ValueError("wrong tape calendar at " + r[0])
         if r[2] in days.get((t, r[0]), {}):
             raise ValueError("duplicate strategy on " + r[0] + ": " + r[2])
-        days.setdefault((int(r[1]) - 1, r[0]), {})[r[2]] = dict(ret=float(r[3]), active=int(r[4]), kept=float(r[5]), fund=float(r[6]), traded=pairs(r[7]), held=pairs(r[8]), hours=[tuple(map(float, h.split("/"))) for h in r[9].split()], shut=r[11] == "1", opened=r[12] == "1")
+        days.setdefault((int(r[1]) - 1, r[0]), {})[r[2]] = dict(ret=float(r[3]), active=int(r[4]), kept=float(r[5]), fund=float(r[6]), traded=pairs(r[7]), held=pairs(r[8]), hours=[tuple(map(float, h.split("/"))) for h in r[9].split()], shut=r[11] == "1", opened=r[12] == "1", legs=legs.pop((int(r[1]) - 1, r[2]), {}))
+    if legs:
+        raise ValueError("legs.csv has days or strategies that tape.csv does not have")
     if not minimum <= len(days) <= B.HORIZON:
         raise ValueError(f"expected {minimum} to {B.HORIZON} complete days, got {len(days)}")
     expected = set(next(iter(days.values())))
@@ -326,6 +388,6 @@ if __name__ == "__main__":
     if "--files" in sys.argv:
         recompute(sys.argv[sys.argv.index("--files") + 1], minimum=21, expected_start=B.START)
     else:
-        test_hours(); test_payout_rules(); test_good_days(); test_mixed(); test_idle(); test_places(); test_replaced(); test_engine(); test_files()
+        test_hours(); test_payout_rules(); test_good_days(); test_mixed(); test_markets(); test_idle(); test_places(); test_replaced(); test_engine_all(); test_files()
         if "--live" in sys.argv:
             test_live()
