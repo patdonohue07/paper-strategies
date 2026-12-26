@@ -39,7 +39,7 @@ def test_engine():
             for t, i in enumerate(ix):
                 for A in mine:                                                      # all purchases and payouts of the morning first, then the accounts one after the other
                     B.opening(S["acc"][str(A["id"])], A, t, room)
-                use = B.in_use(S, mine[0])
+                B.queue(S, t); use = B.in_use(S, mine[0])
                 for A in mine:
                     a = S["acc"][str(A["id"])]; B.closing(a, A, t, jump[kind(A)][a["ph"] >= A["p"]["steps"]][i], firm=use)
             for A, v in zip(mine, q["net"]):
@@ -94,7 +94,10 @@ def test_payout_rules():
         a, ev = live_day(account(best_for_life=life), up(.04), *[(0.0, [])] * B.PAY_DAYS, bal=0.0, **on); assert "payout received" in ev and a["best"] == best and a["worst"] == 0, (life, a)
     a, ev = live_day(account(max_payouts=1, breach_wait=5), up(.04), *[(0.0, [])] * (B.PAY_DAYS + 5), **on); assert ev[-3:] == ["payout received", "ended", "purchase"] and a["tries"] == 2 and a["ph"] == 0, (ev, a)
     a, ev = live_day(account(award=.08, max_payouts=1, breach_wait=5), up(.12), *[(0.0, [])] * (B.PAY_DAYS + 5)); assert ev == ["purchase", "step passed", "payout request", "payout received", "ended", "purchase"] and NEAR(a["paid"], .08, 1e-9) and a["tries"] == 2, (ev, a)
-    print("ok payout rules: closing cost, fixed fee, worst day against best day, best day for life, last payout, one sum for passing")
+    for weekday in (False, True):                                                    # Atlas takes requests from Monday to Friday
+        A = account(weekdays=1); a = B.new_state(); B.opening(a, A, 0); a.update(on); r, h = up(.04)
+        ev = B.closing(a, A, 0, {**B.row(r, [[v / 1e4 for v in x] for x in h], {}, {"crypto": 1.0}, 0.0, 1.0), "weekday": weekday})[1]; assert pay([e[0] for e in ev]) == weekday, (weekday, ev)
+    print("ok payout rules: closing cost, fixed fee, worst day against best day, best day for life, last payout, one sum for passing, requests on weekdays")
 
 
 def test_mixed():
@@ -132,13 +135,13 @@ def test_idle():
 def test_places():
     """the firm's limits. Funded money for one account: the second one passes, waits without trading and starts three days after the first is lost.
     Evaluation money for one, or one in all: the second purchase waits for a free place and costs no try and no fee meanwhile."""
-    A = [dict(account(), id=i) for i in (1, 2)]; keep = B.ACC, B.CFG["limits"]; B.ACC = A
+    A = [dict(account(), id=i) for i in (1, 2)]; keep = B.ACC, B.CFG["limits"], B.CFG.get("queue", []); B.ACC = A
 
-    def play(limits, *days):
+    def play(limits, *days, queue=()):
         """[(events, result, stage in the evening) of both accounts] for each day; days: what the accounts earn, a loss at the first price"""
-        B.CFG["limits"] = {"test": limits}; S = dict(acc={str(Q["id"]): B.new_state() for Q in A}); room = lambda Q, g: B.place(S, Q, g); out = []
+        A = B.ACC; B.CFG["limits"] = {"test": limits}; B.CFG["queue"] = list(queue); S = dict(acc={str(Q["id"]): B.new_state() for Q in A}); room = lambda Q, g: B.place(S, Q, g); out = []
         for t, r in enumerate(days):
-            ev = [[e[0] for e in B.opening(S["acc"][str(Q["id"])], Q, t, room)] for Q in A]; out.append([]); use = B.in_use(S, A[0])
+            ev = [[e[0] for e in B.opening(S["acc"][str(Q["id"])], Q, t, room)] for Q in A]; [ev[Q["id"] - 1].append(e[0]) for Q, e in B.queue(S, t)]; out.append([]); use = B.in_use(S, A[0])
             for Q, v, e in zip(A, r, ev):
                 a = S["acc"][str(Q["id"])]; e += [x[0] for x in B.closing(a, Q, t, B.row(v, [(min(v, 0.0), min(v, 0.0), max(v, 0.0))], {}, {"crypto": 1.0}, 0.0, 1.0), firm=use)[1]]; out[-1].append((e, round(a["bal"], 9), B.stage(a, Q, t + 1), a["tries"], a["fee"]))
         return out, S
@@ -150,9 +153,14 @@ def test_places():
         B.CFG["limits"] = {"test": [1e5, 0, 0, 0]}; a = dict(B.new_state(), act=True, ph=1, hold=True); assert B.signal_rows(a, A[1], 9, None, None, None) == [[wait, "", "flat", "", "", "", "", "", ""]]
         for limits, first in (([0, 1e5, 0, 0], 1), ([0, 0, 1e5, 0], 5)):                  # room again when the first one has passed; or only when it is lost
             q, _ = play(limits, (.12, .01), *[(.01, .01)] * 3, (-.12, .01), (0.0, .01)); two = [v[1] for v in q]; assert all(v == ([], 0.0, "waits for room at the firm", 0, 0.0) for v in two[:first]) and two[first] == (["purchase"], .01, "step 1 of 1", 1, .005), two
+        # three accounts, funded money for one: account 1 has it, 3 passes on day 2, 2 on day 3, 1 is lost on day 5. By the list 2 is next; where the oldest is next (Atlas) it is 3
+        B.ACC = [dict(account(), id=i) for i in (1, 2, 3)]; days = [(.12, .01, .01), (.01, .01, .12), (.01, .12, .01), (.01, .01, .01), (-.12, .01, .01)] + [(0.0, .01, .01)] * 5
+        for q, order in (((), (2, 3)), (("test",), (3, 2))):
+            o, S = play([1e5, 0, 0, 0], *days, queue=q); first, then = ([v[k - 1] for v in o] for k in order); assert first[5][0] == ["funded place free"] and all(v[2] == wait for v in then[5:]), (q, o[5]); assert [S["acc"][str(k)]["waited"] for k in (1, 2, 3)] == ([0, 2, 8] if not q else [0, 7, 3]), (q, [S["acc"][str(k)]["waited"] for k in (1, 2, 3)])
+        big = [dict(account(), id=i, account=B_) for i, B_ in ((1, 2e5), (2, 1e5), (3, 2e5))]; B.ACC = big; o, S = play([3e5, 0, 0, 0], (.12, .01, .01), (.01, .01, .12), (.01, .12, .01), (.01, .01, .01), queue=("test",)); assert o[2][1][0][-1] == "waits for a funded place" and all(v[1][2] == wait for v in o[2:]), o      # 100,000 are free, but the older account needs 200,000: nobody jumps the queue
     finally:
-        B.ACC, B.CFG["limits"] = keep
-    print("ok places: an account that passed waits for funded money, a purchase waits for evaluation money")
+        B.ACC, B.CFG["limits"], B.CFG["queue"] = keep
+    print("ok places: an account that passed waits for funded money, a purchase waits for evaluation money; the oldest is next where the firm has a queue")
 
 
 class Fake:
@@ -187,6 +195,17 @@ def quiet(d, t, feed=Fake):
         sys.stdout.close(); sys.stdout = out
 
 
+def test_replaced():
+    """a log of a replaced list moves into a folder of its own; the log of the present list and unknown ones stay where they are."""
+    for start, moved in ((next(iter(B.CFG["replaced"])), True), (str(B.START), False), ("2025-01-01", False)):
+        with tempfile.TemporaryDirectory() as d:
+            for f, x in (("state.json", json.dumps(dict(start=start, config="x"))), ("tape.csv", "a"), ("report.md", "b")):
+                open(os.path.join(d, f), "w").write(x)
+            to = B.set_aside(d); left = sorted(os.listdir(d)); assert (to is not None) == moved and left == (["replaced_" + start] if moved else ["report.md", "state.json", "tape.csv"]), (start, left)
+            assert not moved or (sorted(os.listdir(to)) == ["report.md", "state.json", "tape.csv"] and B.set_aside(d) is None and open(os.path.join(to, "tape.csv")).read() == "a")
+    print("ok a replaced list: old log kept in its own folder, new log starts empty")
+
+
 def test_files():
     """daily, repeated, late, interrupted and resumed runs leave the same files; a hole is waited for, fails after three days and is caught up;
     a changed book.json is refused; the window ends after 360 days; every number follows from tape.csv."""
@@ -218,6 +237,7 @@ def recompute(d, talk=True):
         iso, R = next(((i, q) for (n, i), q in days.items() if n == t), (None, None)); both = []
         for A in B.ACC:
             a = S["acc"][str(A["id"])]; both += [(0, A, a["tries"], e) for e in B.opening(a, A, t, room)]
+        both += [(0, A, S["acc"][str(A["id"])]["tries"], e) for A, e in B.queue(S, t)]
         for k, v in (R or {}).items():
             S["gross"][k] = B.margin(v, S["gross"].get(k), date.fromisoformat(iso))
         use = {}
@@ -246,6 +266,6 @@ if __name__ == "__main__":
     if "--files" in sys.argv:
         recompute(sys.argv[sys.argv.index("--files") + 1])
     else:
-        test_hours(); test_payout_rules(); test_mixed(); test_idle(); test_places(); test_engine(); test_files()
+        test_hours(); test_payout_rules(); test_mixed(); test_idle(); test_places(); test_replaced(); test_engine(); test_files()
         if "--live" in sys.argv:
             test_live()

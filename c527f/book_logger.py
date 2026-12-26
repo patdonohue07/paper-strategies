@@ -313,7 +313,7 @@ def new_state():
     (AquaFunded) and its days; froz: no trading before this day; since: start of the step or payout cycle; asked: payout on its way; hold: passed,
     but the firm's funded money is used up, so it waits; waited: days of that; lock: the target of the evaluation is reached and everything is closed, only
     trading days or good days are missing"""
-    return dict(STEP, hold=False, waited=0, act=False, next=0, tries=0, floor=0.0, op=0.0, parts=[0.0] * 3, age=0, asked=0.0, froz=0, since=0, begun=0, fee=0.0, paid=0.0, first=-1, breaches=0, funded=0, extra=0)
+    return dict(STEP, hold=False, held=0, waited=0, act=False, next=0, tries=0, floor=0.0, op=0.0, parts=[0.0] * 3, age=0, asked=0.0, froz=0, since=0, begun=0, fee=0.0, paid=0.0, first=-1, breaches=0, funded=0, extra=0)
 
 
 def place(S, A, funded):
@@ -334,6 +334,8 @@ def opening(a, A, d, room=lambda A, funded: True):
         if not room(A, not p["steps"]):
             a["next"] = d + 1; return ev
         a.update(STEP, act=True, tries=a["tries"] + 1, fee=a["fee"] + p["fee"], floor=-(p["loss_eval"] if p["steps"] else p["loss_funded"]), froz=d, since=d, begun=d, funded=a["funded"] if p["steps"] else 1); ev.append(("purchase", -p["fee"], f"try {a['tries']} of {p['tries']:.0f}"))
+    if a["act"] and a["hold"] and A["firm"] in CFG.get("queue", []):
+        return ev                                                                    # let in by queue()
     if a["act"] and a["hold"]:
         if not room(A, True):
             a["waited"] += 1; return ev
@@ -428,15 +430,29 @@ def margin(R, before, d):
     R["margin"] = {c: max(R["held"].get(c, 0.0), (before or R["held"]).get(c, 0.0)) for c in CLS}; R["weekday"] = d.weekday() < 5; return R["held"]
 
 
+def queue(S, t):
+    """firms where free funded money goes to the account that has waited longest (Atlas); accounts that passed on the same day come in the order of the
+    list. While it does not fit, the others wait too. Returns [(account, event)]"""
+    out = []
+    for f, b in dict.fromkeys((A["firm"], tuple(A["books"])) for A in ACC if A["firm"] in CFG.get("queue", [])):
+        w = sorted(((a["held"], i, A, a) for i, A in enumerate(ACC) if (A["firm"], tuple(A["books"])) == (f, b) for a in [S["acc"][str(A["id"])]] if a["act"] and a["hold"]), key=lambda q: q[:2])
+        while w and place(S, w[0][2], True):
+            _, _, A, a = w.pop(0); a.update(hold=False, froz=t + 3, since=t + 3, funded=1, fee=a["fee"] + A["p"]["activation"]); out.append((A, ("funded place free", None, f"{a['waited']} days waited so far")))
+        for q in w:
+            q[3]["waited"] += 1
+    return out
+
+
 def in_use(S, A):
-    """[funded money in use at the firm of account A when the day's trading begins, 0 dollars of profit booked today], for the accounts of one book. A place that is
+    """[funded money in use at the firm of account A when the day's trading begins, 0 dollars of profit booked today, accounts that wait where the oldest is next], for the accounts of one book. A place that is
     lost during the day is free from the next morning; a place given today counts at once"""
-    return [float(sum(Q["account"] for Q in ACC if Q["firm"] == A["firm"] and Q["books"] == A["books"] for a in [S["acc"][str(Q["id"])]] if a["act"] and a["ph"] >= Q["p"]["steps"] and not a["hold"])), 0.0]
+    return [float(sum(Q["account"] for Q in ACC if Q["firm"] == A["firm"] and Q["books"] == A["books"] for a in [S["acc"][str(Q["id"])]] if a["act"] and a["ph"] >= Q["p"]["steps"] and not a["hold"])), 0.0,
+            sum(S["acc"][str(Q["id"])]["act"] and S["acc"][str(Q["id"])]["hold"] for Q in ACC if Q["firm"] == A["firm"] and Q["books"] == A["books"]) if A["firm"] in CFG.get("queue", []) else 0]
 
 
 def closing(a, A, d, R, lag=PAY_DAYS, firm=None):
     """day d of one account. Returns (P&L as a share of the account, [(event, share, note)]). firm: in_use() of its firm, shared by the accounts of the book there."""
-    p, out, B = A["p"], [], A["account"]; firm = [0.0, 0.0] if firm is None else firm; L = CFG["limits"].get(A["firm"]) or [0] * 4
+    p, out, B = A["p"], [], A["account"]; firm = [0.0, 0.0, 0] if firm is None else firm; L = CFG["limits"].get(A["firm"]) or [0] * 4
     if not trades(a, d):
         return 0.0, out
     ev, s, need, gs, mode = a["ph"] < p["steps"], size(a, A), needed(a, p), p["good_size"], p["good_mode"]; loss, kind, lock = (p[f"{k}_{'eval' if ev else 'funded'}"] for k in ("loss", "type", "lock")); late = p["late" if ev else "late_funded"]
@@ -449,8 +465,8 @@ def closing(a, A, d, R, lag=PAY_DAYS, firm=None):
         firm[1] += q * B; a.update(ph=a["ph"] + 1, bal=0.0, peak=0.0, best=0.0, worst=0.0, base=0.0, days=0, good=0, strikes=0, flat=True, lock=False, froz=d + 3, since=d + 3); a["floor"] = -(p["loss_eval"] if a["ph"] < p["steps"] else p["loss_funded"]); out.append(("step passed", None, f"step {a['ph']}, {at}"))
         if a["ph"] == p["steps"] and p["award"] > 0:                                 # passing pays one fixed sum, then the account ends
             a.update(funded=1, asked=p["award"], due=d + lag); out.append(("payout request", a["asked"], "one fixed sum for passing"))
-        elif a["ph"] == p["steps"] and L[0] and firm[0] + B > L[0] + 1:
-            a["hold"] = True; out.append(("waits for a funded place", None, "the firm's funded money is used up"))
+        elif a["ph"] == p["steps"] and L[0] and (firm[0] + B > L[0] + 1 or firm[2]):
+            a.update(hold=True, held=d); firm[2] += A["firm"] in CFG.get("queue", []); out.append(("waits for a funded place", None, "the firm's funded money is used up"))
         elif a["ph"] == p["steps"]:
             firm[0] += B; a.update(funded=1, fee=a["fee"] + p["activation"])
         return q, out
@@ -532,7 +548,7 @@ def closing(a, A, d, R, lag=PAY_DAYS, firm=None):
     if a["bal"] <= a["floor"]:
         y = a["bal"] - bal; a["bal"] = bal; firm[1] -= y * B; return lost(y, "maximum loss at the end of the day")
     nb = a["bal"] - (0.0 if a["flat"] else whole)                                    # what is left once everything is closed: the request, its conditions and its amount use this
-    if a["ph"] == p["steps"] and nb >= p["keep"] + p["ask"] and d - a["since"] >= p["cycle_wait" if a["npay"] else "first_wait"] and a["good"] >= need and (p["cons_funded"] <= 0 or a["best"] <= p["cons_funded"] * (nb - a["base"]) + 1e-9) and a["taken"] < p["total_cap"] and (p["min_new"] <= 0 or nb - a["base"] >= p["min_new"] - 1e-12) and (p["win_ge_loss"] <= 0 or a["best"] >= -a["worst"]):
+    if a["ph"] == p["steps"] and nb >= p["keep"] + p["ask"] and d - a["since"] >= p["cycle_wait" if a["npay"] else "first_wait"] and a["good"] >= need and (p["cons_funded"] <= 0 or a["best"] <= p["cons_funded"] * (nb - a["base"]) + 1e-9) and a["taken"] < p["total_cap"] and (p["min_new"] <= 0 or nb - a["base"] >= p["min_new"] - 1e-12) and (p["win_ge_loss"] <= 0 or a["best"] >= -a["worst"]) and (p["weekdays"] <= 0 or R.get("weekday", True)):
         most, split = p["cap"] + a["npay"] * p["cap_step"] if p["cap_first"] <= 0 or a["npay"] < p["cap_first"] else 1e9, p["strike_split"] if p["strike_split"] > 0 and a["strikes"] else p["split"]; most = min(most, p["cap_max"]) if p["cap_max"] > 0 else most
         if p["payout_steps"] > 0:
             k = 3 if a["good"] >= 13 else 2 if a["good"] >= 8 else 1; most, split = p["cap"] * k / 3, p["split"] * (1, .8, .9, 1)[k]
@@ -639,10 +655,23 @@ def put_csv(stdir, name, rows, k0):
 
 
 # ---------------------------------------------------------------- run
+def set_aside(stdir):
+    """A list that was replaced (book.json, "replaced": first day and reason) may have been logged already. Its files are kept in a folder of their own, and
+    the new list starts with an empty log. Anything else that does not fit book.json is an error further down."""
+    sp = os.path.join(stdir, "state.json"); old = json.load(open(sp))["start"] if os.path.exists(sp) else None
+    if old is None or old == str(START) or old not in CFG.get("replaced", {}):
+        return None
+    to = os.path.join(stdir, "replaced_" + old); os.makedirs(to, exist_ok=True)
+    for f in sorted(x for x in os.listdir(stdir) if not x.startswith(("replaced_", ".")) and x != "state.json") + ["state.json"]:      # state.json last: a run that stops half way starts here again
+        os.replace(os.path.join(stdir, f), os.path.join(to, f))
+    print(f"the log of the list that started {old} is kept in {os.path.basename(to)}: {CFG['replaced'][old]}"); return to
+
+
 def run(stdir, feed, now):
     os.makedirs(stdir, exist_ok=True); sp = os.path.join(stdir, "state.json"); T = (now.astimezone(timezone.utc).date() - START).days; na = len(CFG["amendments"])
     if T < 0:
         print(f"the log starts {START}"); return
+    set_aside(stdir)
     for f, h in CFG["borrowed"].items():                                            # the C450F / C348F code used here is frozen too
         if hashlib.sha256(open(os.path.join(HERE, "..", f), "rb").read()).hexdigest()[:16] != h:
             raise SystemExit(f"::error::C527F: {f} changed since the registration; nothing logged (check it, then a dated amendment)")
@@ -667,7 +696,11 @@ def run(stdir, feed, now):
                 break
             S["held"], px = q; S["held"]["I"] = S["old"]["I"]; k0 = k0 or (iso, "00:00")      # index: what is held overnight; it changes at the next US close
             for A in ACC:
-                a = S["acc"][str(A["id"])]; note(t, "00:00", A, opening(a, A, t, room)); out["signals"] += [[iso, t + 1, A["id"], A["slot"], A["firm"], A["strategy"]] + r for r in signal_rows(a, A, t, S["held"], px, S["old"], S["gross"])]
+                note(t, "00:00", A, opening(S["acc"][str(A["id"])], A, t, room))
+            for A, e in queue(S, t):
+                note(t, "00:00", A, [e])
+            for A in ACC:
+                a = S["acc"][str(A["id"])]; out["signals"] += [[iso, t + 1, A["id"], A["slot"], A["firm"], A["strategy"]] + r for r in signal_rows(a, A, t, S["held"], px, S["old"], S["gross"])]
             S["opened"] = t
         r = F.day(d, S["held"], S["old"]) if t < T else None
         if not r:
