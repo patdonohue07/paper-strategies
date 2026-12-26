@@ -2,27 +2,35 @@
 tables of README.md. Run it again after any change in the lab (before the log starts; afterwards only with a dated amendment), then run the test.
 Usage: PYTHON_WITH_NUMPY c527f/freeze.py RESEARCH_DIR [BOOKS.json]
 BOOKS.json: {"books": {"P": [[account type, strategy, size, ask level, tries], ...], "P2": ..., "F": ...}}; the order inside a firm says who gets a
-free funded place first; a strategy written A//B@z trades A in the evaluation and B at size z once funded. Default: reports/c529/a2/log_books.json."""
+free funded place first; a strategy written A//B@z trades A in the evaluation and B at size z once funded. Default: reports/c529/a3/log_books.json."""
 import csv, hashlib, json, os, random, sys
 from datetime import date, timedelta
-HERE = os.path.dirname(os.path.abspath(__file__)); LAB = os.path.abspath(sys.argv[1]); R = LAB + "/reports/c527/"; sys.dont_write_bytecode = True; sys.path[:0] = [LAB + "/code/c529b", LAB + "/code/c528", LAB + "/code/c527", LAB + "/.pylibs"]
-if os.path.getmtime(LAB + "/code/c529b/acct9.c") > os.path.getmtime(LAB + "/code/c529b/acct9.dylib"):
+HERE = os.path.dirname(os.path.abspath(__file__)); LAB = os.path.abspath(sys.argv[1]); R = LAB + "/reports/c527/"; sys.dont_write_bytecode = True; sys.path[:0] = [LAB + "/code/c529c", LAB + "/code/c528", LAB + "/code/c527", LAB + "/.pylibs"]
+if os.path.getmtime(LAB + "/code/c529c/acct9.c") > os.path.getmtime(LAB + "/code/c529c/acct9.dylib"):
     sys.exit("acct9.c is newer than its compiled copy: let the lab compile it first")
 import numpy as np, core, slots, firm5, firm9, grow9, paths9                          # grow9 sets the rules for buying a lost account again
 
 RULES = ("fee steps target1 target2 target3 loss_eval loss_funded type_eval lock_eval daily_limit split first_wait cycle_wait min_days ask cap refund_at floor_to_start keep tries size_eval size_funded cost_multiple refusal stop_share cons_eval cons_funded "
          "good_days good_size start_day activation monthly breach_wait max_payouts type_funded lock_funded last_day total_cap take daycap_funded min_new payout_steps limit_from reopen_eval stop_open_loss firm_open_loss strikes good_mode good_eval good_first "
-         "cap_first forfeit late ruin_jump stop_share_funded reopen_funded strike_split close_eval late_funded close_funded lock_target coast cap_step daily_funded strikes_eval cap_max reanchor win_ge_loss pay_fee best_for_life award weekdays").split()                     # the 72 numbers of acct9.c, in order
+         "cap_first forfeit late ruin_jump stop_share_funded reopen_funded strike_split close_eval late_funded close_funded lock_target coast cap_step daily_funded strikes_eval cap_max reanchor win_ge_loss pay_fee best_for_life award weekdays open_days day_rule").split()  # the 74 numbers of acct9.c, in order
 TEXT = {"X": "coins: BTC and ETH trend", "I": "US index swing: S&P 500 and Nasdaq 100", "XI": "coins and US index swing together", "06_oil_trend": "crude oil trend", "06_gas_trend": "natural gas trend", "06_gold_trend": "gold trend", "06_silver_trend": "silver trend", "06_copper_trend": "copper trend",
         "06_fx_trend_fair": "currency trend: euro, pound, yen, Australian dollar", "06_commod_trend_fair": "commodity basket trend"}
 E = json.load(open(R + "teams/06/evidence.json")); K = {k: v["k"] for k, v in E.items() if k[0] != "_"}
-path = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2][:2] != "--" else LAB + "/reports/c529/a2/log_books.json"
-B = json.load(open(path)); sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest(); ENGINE = ("code/c529b/acct9.c", "code/c529b/firm9.py", "code/c529b/firm5.py", "code/c529b/plans5.py", "code/c527/slots.py", "code/c527/core.py"); moved = [f for f in ENGINE if B.get("sha256", {}).get(f) != sha(f"{LAB}/{f}")]
+path = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2][:2] != "--" else LAB + "/reports/c529/a3/log_books.json"
+B = json.load(open(path)); sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest(); ENGINE = ("code/c529c/acct9.c", "code/c529c/firm9.py", "code/c529c/firm5.py", "code/c529c/plans5.py", "code/c527/slots.py", "code/c527/core.py"); moved = [f for f in ENGINE if B.get("sha256", {}).get(f) != sha(f"{LAB}/{f}")]
 if moved:                                                                            # a missing digest counts as a change
     raise SystemExit(f"changed in the lab since the account list was frozen, or without a digest in it: {moved}")
 failed = [k for k in ("P", "P2", "F") if B.get("passed", {}).get(k) is not True]      # every list needs its own yes
-if failed and "--also-failed" not in sys.argv:
-    raise SystemExit(f"lists that did not pass their final check: {failed}; add --also-failed to log them all the same, only to watch them")
+if failed:
+    raise SystemExit(f"lists that did not pass their final check: {failed}")
+# This export targets A2 only. Bind both inputs to their reviewed bytes,
+# including the exact ordering and the attached pass flags. A later release
+# needs independently reviewed inputs before updating these identities.
+if sha(path) != "426f32564c158b3fde6083e4d527ae3c87b95f9898c67c9239b0edc359571c35":
+    raise SystemExit("The account list differs from the reviewed A2 export")
+shift_file = os.path.join(os.path.dirname(os.path.abspath(path)), "shifts.json")
+if sha(shift_file) != "157a4a01526f0a4fd9c1cd5eb52a1cfeb73d846058450647d71321909cc19ccb":
+    raise SystemExit("The shifts differ from the reviewed A2 inputs")
 B = {b: [tuple(r) for r in B["books"][b]] for b in ("P", "P2", "F")}; stages = lambda k: firm9.two(k)[:2]            # strategy in the evaluation, strategy once funded
 def pieces(k):
     """{strategy the log knows: share}; I~06_gold_trend*0.5 = the index swing and half a unit of gold in one account; I>06_gold_trend*1 = the index
@@ -78,8 +86,8 @@ rng, stat = {}, {}
 for b, v in B.items():
     rng[b], stat[b] = {}, {}
     for c in ("base", "zero"):
-        q = [firm9.firm(w, G, c, months=True) for w in firm5.split(v).values()]; x = sum(np.cumsum((y["paid_m"] - y["fee_m"]).sum(0), 1) for y in q); rng[b][c] = [[int(round(y)) for y in np.percentile(x[:, m], (10, 50, 90))] for m in range(12)]; net = sum(y["net"].sum(0) for y in q); assert np.abs(net - x[:, -1]).max() < 1; stat[b][c] = [round(100 * float((net > 0).mean())), round(float(np.median(net))), round(float(net.mean()))]
-CFG.update(books={b: len(v) for b, v in B.items()}, accounts=ACC, sim_range=rng, amendments=old.get("amendments", []), replaced={"2026-12-26": "the first lists, replaced on 25 December 2026 because firm rules and the simulator had errors (README, Amendments)"}, research=dict(account_list=os.path.relpath(path, LAB), engine="code/c529b/acct9.c, firm9.py", sha256={f: sha(f"{LAB}/{f}")[:16] for f in (*ENGINE, os.path.relpath(path, LAB))}, range="6,120 one-year training paths from 2021-2026"))
+        q = [firm9.firm(w, G, c, months=True) for w in firm5.split(v).values()]; x = sum(np.cumsum((y["paid_m"] - y["fee_m"]).sum(0), 1) for y in q); rng[b][c] = [[round(float(y), 2) for y in np.percentile(x[:, m], (10, 50, 90))] for m in range(12)]; net = sum(y["net"].sum(0) for y in q); assert np.abs(net - x[:, -1]).max() < 1; stat[b][c] = [round(100 * float((net > 0).mean())), round(float(np.median(net))), round(float(net.mean()))]
+CFG.update(books={b: len(v) for b, v in B.items()}, accounts=ACC, sim_range=rng, amendments=old.get("amendments", []), replaced={"2026-12-26": "the first lists, replaced on 25 December 2026 because firm rules and the simulator had errors (README, Amendments)"}, research=dict(account_list=os.path.relpath(path, LAB), engine="code/c529c/acct9.c, firm9.py", sha256={f: sha(f"{LAB}/{f}")[:16] for f in (*ENGINE, os.path.relpath(path, LAB))}, range="6,120 one-year training paths from 2021-2026"))
 flat = lambda v: json.dumps(v, ensure_ascii=False); block = lambda v: "{\n" + ",\n".join(f"  {json.dumps(k)}: {flat(x)}" for k, x in v.items()) + "\n }"
 body = ",\n".join(f' {json.dumps(k)}: ' + ("[\n" + ",\n".join("  " + flat(x) for x in v) + "\n ]" if k == "accounts" else block(v) if k in ("futures", "trends", "rates", "sim_range", "research") else flat(v)) for k, v in CFG.items())
 json.loads("{" + body + "}"); open(os.path.join(HERE, "book.json"), "w").write("{\n" + body + "\n}\n")
@@ -91,7 +99,7 @@ NS.update(stays=lambda s, f=slots.stays: ro(f(s), 6), edge2=lambda s, G, c: np.z
 for k in NAMES:                                                                      # 150 days in a row of the best stretch (passes, payouts) and 100 days from anywhere (losses)
     s = full(firm5.sl(k)); s = dict(s, **{q: ro(s[q]) for q in ("ret", "lo", "hi", "turn", "gross", "fund")}); c = np.convolve(s["ret"], np.ones(150), "valid"); i = int(c.argmax()); pick[k] = np.r_[np.arange(i, i + 150), random.Random(k).sample(range(ND), D - 150)]; firm5.SLV[k] = s; j = pick[k]
     tab = lambda v: {core.CLS[c]: v[j, c].tolist() for c in range(6) if v[j, c].any()}
-    F["days"][k] = dict(ret=s["ret"][j].tolist(), low=s["lo"][j].tolist(), high=s["hi"][j].tolist(), fund=s["fund"][j].tolist(), kept=NS["stays"](s)[j].tolist(), traded=tab(s["turn"]), held=tab(s["gross"]), margin=tab(np.maximum(s["gross"], np.vstack([s["gross"][:1], s["gross"][:-1]]))), weekday=[int(v) for v in ~slots.WEEKEND[j]], active=[int(v) for v in (((s["gross"].sum(1) > 0) | (s["turn"].sum(1) > 0)) & ~(slots.WEEKEND & (s["gross"][:, 0] == 0)))[j]])
+    F["days"][k] = dict(ret=s["ret"][j].tolist(), low=s["lo"][j].tolist(), high=s["hi"][j].tolist(), fund=s["fund"][j].tolist(), kept=NS["stays"](s)[j].tolist(), traded=tab(s["turn"]), held=tab(s["gross"]), margin=tab(np.maximum(s["gross"], np.vstack([s["gross"][:1], s["gross"][:-1]]))), weekday=[int(v) for v in ~slots.WEEKEND[j]], flag=[int(v) for v in NS["flags"](s, NS["stays"](s))[j]], active=[int(v) for v in (((s["gross"].sum(1) > 0) | (s["turn"].sum(1) > 0)) & ~(slots.WEEKEND & (s["gross"][:, 0] == 0)))[j]])
 rnd = random.Random(F["seed"]); P = np.array([[int(rnd.random() * D) for _ in range(360)] for _ in range(N)]); T = dict(idx=P, era=np.zeros(N, int), lag=np.full(N, CFG["payout_days"]), denial=np.ones((N, 360)), noise=np.zeros((N, 64)), kind="fixture", firm_u={s["firm"]: np.full((N, 2), .5) for s in slots.SLOTS})
 
 
