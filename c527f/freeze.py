@@ -26,7 +26,7 @@ if failed:
 # This export targets A4 only. Bind both inputs to their reviewed bytes,
 # including the exact ordering and the attached pass flags. A later release
 # needs independently reviewed inputs before updating these identities.
-IDS = {"log_books.json": "LIST", "shifts.json": "SHIFTS"}
+IDS = {"log_books.json": "b13d609355a0ad8b9734a75d73051f3f37c0dfa70fe90f8f2704303c99e07307", "shifts.json": "9d785615b7865dc43cb46db65ba4f2b0056786f7a6d4225f36376b3472a31f02"}
 if sha(path) != IDS["log_books.json"]:
     raise SystemExit("The account list differs from the A4 export")
 shift_file = os.path.join(os.path.dirname(os.path.abspath(path)), "shifts.json")
@@ -36,9 +36,12 @@ B = {b: [tuple(r) for r in B["books"][b]] for b in ("P", "P2", "F")}; stages = l
 def final_text(books):
     """one sentence from the finished final check of the same lists; nothing is typed in by hand"""
     D = os.path.dirname(os.path.abspath(path)); R = json.load(open(D + "/final_result.json")); rows = json.load(open(D + "/final_books.json"))["books"]; u = lambda v: f"{'-' if v < 0 else '+'}${abs(v):,.0f}"
-    if not R.get("complete") or any([tuple(r) for r in rows[b]] != books[b] for b in books):
+    if "kept_rows" in R:
+        rows["F"] = R["kept_rows"]
+        R["F"] = R["F_kept"]
+    if not R.get("complete") or not all(R["verdict"].get(k) is True for k in ("passed", "P", "P2")) or any([tuple(r) for r in rows[b]] != books[b] for b in books):
         raise SystemExit("the final check is not finished or was made with other lists")
-    return "The simulated columns come from the 6,120 training paths. The final check of study C529 on 12,240 new paths gave these averages (measured edge / half the edge / no edge / stress): " + "; ".join(f"{b} " + " / ".join(u(R[b][f"{c} list"]["mean"]) for c in ("base", "half", "zero", "joint")) for b in books) + ". Stress means half the edge, double costs, payouts after 21 days and one request in ten refused."
+    return "The simulated columns come from the 6,120 training paths. The final check of study C529 on 12,240 new paths gave these averages (75% of measured edge plus estimation uncertainty / half the edge / no edge / stress): " + "; ".join(f"{b} " + " / ".join(u(R[b][f"{c} list"]["mean"]) for c in ("base", "half", "zero", "joint")) for b in books) + ". Stress means half the edge, double costs, payouts after 21 days and one request in ten refused."
 def pieces(k):
     """{strategy the log knows: share}; I~06_gold_trend*0.5 = the index swing and half a unit of gold in one account; I>06_gold_trend*1 = the index
     swing, and gold only while the index rule is flat"""
@@ -108,7 +111,9 @@ NS.update(edge2=lambda s, G, c: np.zeros(len(G["era"])), table=lambda T, xs=(): 
 for k in NAMES:                                                                      # 150 days in a row of the best stretch (passes, payouts) and 100 days from anywhere (losses)
     s = full(firm5.sl(k)); c = np.convolve(s["ret"], np.ones(150), "valid"); i = int(c.argmax()); pick[k] = np.r_[np.arange(i, i + 150), random.Random(k).sample(range(ND), D - 150)]; firm5.SLV[k] = s; j = pick[k]; fl = NS["flags"](s, NS["stays"](s)); legs = firm9.legs_of(s); zero = np.zeros(ND)
     tab = lambda v: {core.CLS[c]: v[j, c].tolist() for c in range(6) if v[j, c].any()}; day = firm9.alive(np.column_stack([s["ret"], zero, s["lo"], s["hi"], s["adj"], zero, zero, zero, zero, zero, fl]), s, np.ones(ND), 1.0, None)      # low and high of the markets with a price
-    F["days"][k] = dict(ret=s["ret"][j].tolist(), low=day[j, 2].tolist(), high=day[j, 3].tolist(), fund=s["fund"][j].tolist(), kept=NS["stays"](s)[j].round(6).tolist(), traded=tab(s["turn"]), held=tab(s["gross"]), margin=tab(np.maximum(s["gross"], np.vstack([s["gross"][:1], s["gross"][:-1]]))), weekday=[int(v) for v in ~slots.WEEKEND[j]], flag=[int(v) for v in fl[j]], active=[int(v) for v in (((s["gross"].sum(1) > 0) | (s["turn"].sum(1) > 0)) & ~(slots.WEEKEND & (s["gross"][:, 0] == 0)))[j]],
+    active = ((s["gross"].sum(1) > 0) | (s["turn"].sum(1) > 0)) & ~(slots.WEEKEND & (s["gross"][:, 0] == 0))
+    active &= np.any([~q["dead"] & (q["held"] + q["turn"] >= 1e-12) for q in legs], 0)
+    F["days"][k] = dict(ret=s["ret"][j].tolist(), low=day[j, 2].tolist(), high=day[j, 3].tolist(), fund=s["fund"][j].tolist(), kept=NS["stays"](s)[j].round(6).tolist(), traded=tab(s["turn"]), held=tab(s["gross"]), margin=tab(np.maximum(s["gross"], np.vstack([s["gross"][:1], s["gross"][:-1]]))), weekday=[int(v) for v in ~slots.WEEKEND[j]], flag=[int(v) for v in fl[j]], active=[int(v) for v in active[j]],
                         legs={TICKER[q["name"]]: dict(cls=core.CLS[q["cls"]], late=bool(q["late"]), dead=[int(v) for v in q["dead"][j]], **{a: q[b][j].tolist() for a, b in (("ret", "ret"), ("carried", "carried"), ("closed", "gone"), ("traded", "turn"), ("held", "held"), ("fund", "fund"), ("after", "after")) if b in q}) for q in legs})
 rnd = random.Random(F["seed"]); P = np.array([[int(rnd.random() * D) for _ in range(360)] for _ in range(N)]); T = dict(idx=P, era=np.zeros(N, int), lag=np.full(N, CFG["payout_days"]), denial=np.ones((N, 360)), noise=np.zeros((N, 64)), kind="fixture", firm_u={s["firm"]: np.full((N, 2), .5) for s in slots.SLOTS})
 

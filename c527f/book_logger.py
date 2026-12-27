@@ -169,6 +169,18 @@ def mixed(d, parts, T):
             {x: {**v, **{f: round(w * v[f], 8) for f in ("ret", "carried", "closed", "traded", "held", "fund", "after")}} for w, r in q for x, v in r["legs"].items()}); assert len(m["legs"]) == sum(len(r["legs"]) for _, r in q), "a market in two parts of one strategy"; return m
 
 
+def index_and_coin(d, c, i):
+    """Build the standalone and combined tapes from tradable hours and all market marks."""
+    z = dict(legs={}, H=[[0.0] * 3] * 24, turn=0.0, held=0.0, fund=0.0, open=(0.0, 0.0)); T = {}
+    for k, a, b in (("X", c, z), ("I", z, i), ("XI", c, i)):
+        H = [[p + q for p, q in zip(*h)] for h in zip(a["H"], b["H"])]; o, y = (p + q for p, q in zip(a["open"], b["open"]))
+        markets = {**a["legs"], **b["legs"]}
+        unavailable = any(v["dead"] and (v["held"] or v["traded"]) for v in markets.values())
+        T[k] = row(sum(v["ret"] for v in markets.values()), [] if k == "I" and i["quiet"] else H, dict(crypto=a["turn"], index=b["turn"]), dict(crypto=a["held"], index=b["held"]), a["fund"] + b["fund"], 1.0 if k == "I" and d.weekday() > 4 else o / y if y else 0.0, "", unavailable, a["held"] - a["open"][0] > 1e-6 and a["turn"] > 1e-6 or b["held"] - b["open"][0] > 1e-6 and b["turn"] > 1e-6, markets)
+        T[k]["open"] = (o, y)
+    return T
+
+
 class Live:
     """public data for the complete UTC days first..last: positions(D) to hold on a day, day(d, ...) = that day's strategy rows."""
     def __init__(s, first, last, now):
@@ -266,16 +278,19 @@ class Live:
             L, ends = s.line[x]; n = bisect_left(L, (T,)); b = L[n:bisect_left(L, (T + 86400,))]; last = prev = L[n - 1][4]; tc = ends.get(d); a, p0, u = 0.0, prev, u0[x]
             if n == 0 or d in s.C[x] and not [q for q in b if tc - 7200 <= q[0] < tc]:
                 s.why = f"hours of {x} on {d} missing"; return None
+            # A Sunday futures mark changes the retained index lot. It cannot trigger a live stop.
+            unavailable = d.weekday() > 4 or not b
             for h in range(24):
                 if T + 3600 * h == tc:                                              # the US close: old units out, new ones in
                     C = s.C[x][d]; a, p0, u, last = u * (C - prev), C, u1[x], C
                 q = [z for z in b if (z[0] - T) // 3600 == h]; o, hi, lo, cl = (q[0][1], max(z[2] for z in q), min(z[3] for z in q), q[-1][4]) if q else (last,) * 4
                 for j, p in enumerate((o, lo if u > 0 else hi, cl)):
-                    H[h][j] += a + u * (p - p0)
+                    if not unavailable:
+                        H[h][j] += a + u * (p - p0)
                 last = cl
             at[x] = p0 if tc in range(T, T + 86400) else last; turn += abs(u1[x] - u0[x]) * at[x]; night = max(u1[x], 0.0) * at[x] * CFG["index"]["night_long"]; fund += night
-            legs[x] = part("index", a + u * (last - p0), u0[x] * at[x], u1[x] * at[x], night, True, d.weekday() > 4 or not b, u * (last - p0) if tc in range(T, T + 86400) else 0.0)
-        return dict(legs=legs, H=H, quiet=not b, turn=turn, held=sum(abs(u1[x]) * at[x] for x in IDX), fund=fund, new=u1, open=still_open({x: u0[x] * at[x] for x in IDX}, {x: u1[x] * at[x] for x in IDX}))
+            legs[x] = part("index", a + u * (last - p0), u0[x] * at[x], u1[x] * at[x], night, True, unavailable, u * (last - p0) if tc in range(T, T + 86400) else 0.0)
+        return dict(legs=legs, H=H, quiet=all(v["dead"] for v in legs.values()), turn=turn, held=sum(abs(u1[x]) * at[x] for x in IDX), fund=fund, new=u1, open=still_open({x: u0[x] * at[x] for x in IDX}, {x: u1[x] * at[x] for x in IDX}))
 
     def leg(s, x, d, hourly):
         """{hour: (open, high, low, close)} of future x on trading day d as a change since the last settlement. Yahoo's hours are often on another
@@ -321,11 +336,7 @@ class Live:
         c = s.coin_day(d, pos["X"], old["X"]); i = s.index_day(d, old["I"], s.index(d + DAY)) if c else None
         if i is None:
             return None
-        z = dict(legs={}, H=[[0.0] * 3] * 24, turn=0.0, held=0.0, fund=0.0, open=(0.0, 0.0)); T = {}
-        for k, a, b in (("X", c, z), ("I", z, i), ("XI", c, i)):
-            H = [[p + q for p, q in zip(*h)] for h in zip(a["H"], b["H"])]; o, y = (p + q for p, q in zip(a["open"], b["open"]))
-            T[k] = row(H[-1][2], [] if k == "I" and i["quiet"] else H, dict(crypto=a["turn"], index=b["turn"]), dict(crypto=a["held"], index=b["held"]), a["fund"] + b["fund"], 1.0 if k == "I" and d.weekday() > 4 else o / y if y else 0.0, "", b["held"] > 0 and (d.weekday() > 4 or b.get("quiet", False)), a["held"] - a["open"][0] > 1e-6 and a["turn"] > 1e-6 or b["held"] - b["open"][0] > 1e-6 and b["turn"] > 1e-6, {**a["legs"], **b["legs"]})
-            T[k]["open"] = (o, y)
+        T = index_and_coin(d, c, i)
         T.update({k: s.trend_day(k, d, pos[k], old[k]) for k in (*TREND, *IDLE)}); T.update({k: mixed(d, q, T) for k, q in CFG["parts"].items() if k != "XI"})
         return {k: v for k, v in T.items() if k not in IDLE}, dict(X=c["new"], I=i["new"], **{k: pos[k] if d.weekday() < 5 else old[k] for k in (*TREND, *IDLE)})
 
@@ -400,11 +411,14 @@ def lived(A, R, z):
     f = leverage(A, R.get("margin", R["held"]), z); side, night = A["costs"]; add = lambda q, w: sum(v * w[CLS.index(c)] for c, v in q.items()); top = A["daycap"] / z if A["daycap"] else INF; g = f / 1e4; legs = {}
     for x, q in R["legs"].items():                                                  # every market: result, share still open, charges of the day, of these for closing, of opening what was carried, of closing all of it
         c = CLS.index(q["cls"]); old = q["carried"] + q["closed"]; k = q["carried"] / old if old > 1e-12 else -1.0      # -1: nothing was held yesterday
-        legs[x] = dict(ret=q["ret"] * f, after=q["after"] * f, kept=0.0 if 0 <= k < 1e-6 else k, cost=(q["traded"] * side[c] + q["held"] * night[c] + q["fund"]) * f, close=q["closed"] * side[c] * f, carry=q["carried"] * side[c] * f, entry=q["held"] * side[c] * f, on=q["held"] > 1e-9, day=q["held"] > 1e-9 or q["late"] and old > 1e-9, late=q["late"], dead=q["dead"])
+        # The tape includes the exchange surcharge in fund for scheduled trades.
+        # Costs of real sales, missing trades and re-entry need the full per-side rate.
+        per_side = side[c] + FUT.get(x, {}).get("extra", 0.)
+        legs[x] = dict(ret=q["ret"] * f, after=q["after"] * f, kept=0.0 if 0 <= k < 1e-6 else k, cost=(q["traded"] * side[c] + q["held"] * night[c] + q["fund"]) * f, close=q["closed"] * per_side * f, carry=q["carried"] * per_side * f, entry=q["held"] * per_side * f, on=q["held"] > 1e-9, day=q["held"] > 1e-9 or q["late"] and old > 1e-9, late=q["late"], dead=q["dead"])
     live = {x: q for x, q in R["legs"].items() if not (R["shut"] and q["dead"])}; ret = sum(q["ret"] for q in live.values()) if R["shut"] else R["ret"]; held = {c: sum(q["held"] for q in live.values() if q["cls"] == c) for c in CLS} if R["shut"] else R["held"]      # a market without a price is not part of the day's path
     if ret * f > top:
         legs[max(live, key=lambda x: legs[x]["ret"])]["ret"] -= ret * f - top
-    return min(ret * f, top), [(o * g, w * g, min(b * g, top)) for o, w, b in R["hours"]], add(held, CFG["slip"]) * f, add(R["held"], side) * f, legs
+    return min(ret * f, top), [(o * g, w * g, min(b * g, top)) for o, w, b in R["hours"]], add(held, CFG["slip"]) * f, sum(q["entry"] for q in legs.values()), legs
 
 
 def levels(a, p, op, base=None):
@@ -528,7 +542,7 @@ def halt(a, mode, legs, n, d, y, fee):
             y += fee[x]
         else:
             w += lots(a, x, n if q["day"] else 0, d)
-    won = sum(v[0] - v[1] + y / len(w) for v in w)
+    won = sum(v[0] - v[1] + y / len(w) for v in w) if w else y
     for v in w if mode == 1 else []:
         a["tally"][str(v[2])] = a["tally"].get(str(v[2]), 0.0) + v[0] - v[1] + y / len(w)
     a["lots"] = {x: v for x, v in a["lots"].items() if legs[x]["dead"]}; total(a); return won
@@ -547,17 +561,19 @@ def reached(a, legs, n, d, q, gs):
     return sum(v >= gs for v in t.values())
 
 
-def settle(a, gs, need):
+def settle(a, gs, need, defer=None):
     """AquaFunded counts a good day by the day a trade was opened: an opening day counts once, when everything opened on it is closed and made the size"""
     on = {str(v[2]) for w in a["lots"].values() for v in w}
-    for t in [t for t in a["tally"] if t not in on]:
+    for t in [t for t in a["tally"] if t not in on and t != str(defer)]:
         a["good"] += a["good"] < need and a["tally"][t] >= gs; del a["tally"][t]
 
 
 def by_day(a, legs, u, gs, need, d):
     """AquaFunded, while good days are missing: the best opening day is closed and opened again. Returns the charges of that, None when nothing was done"""
-    settle(a, gs, need); q = [(x, v) for x in legs for v in a["lots"].get(x, [])]
+    # A replacement could still join today's opening group.
+    settle(a, gs, need, defer=d); q = [(x, v) for x in legs for v in a["lots"].get(x, [])]
     if a["good"] >= need or not q:
+        settle(a, gs, need)
         return None
     fee = lambda x: u * legs[x]["entry"] / len(a["lots"][x]); best = None
     for t in dict.fromkeys(v[2] for _, v in q):
@@ -566,13 +582,15 @@ def by_day(a, legs, u, gs, need, d):
             best = v, t, c
     v, t, c = best
     if v < gs:
+        settle(a, gs, need)
         return None
     for x, w in q:
         if w[2] == t:
             w[:] = [0.0, fee(x), d]
-    a["good"] += 1; a["bal"] -= 2 * c; a["extra"] += 1; a["tally"].pop(str(t), None)
-    if t == d:
-        a["tally"][str(d)] = -1e9                                                   # today has had its good day
+    a["bal"] -= 2 * c; a["extra"] += 1
+    # Only the sale fee belongs to the closed total. The new lot carries the entry fee.
+    a["tally"][str(t)] = v + c
+    settle(a, gs, need)
     total(a); return 2 * c
 
 
@@ -647,12 +665,16 @@ def closing(a, A, d, R, lag=PAY_DAYS, firm=None):
         elif a["ph"] == p["steps"]:
             firm[0] += B; a.update(funded=1, fee=a["fee"] + p["activation"])
         return q, out
-    if ev and a["lock"]:                                                            # the target is reached, only good days or trading days are missing
+    if ev and a["lock"]:  # target reached, only good days or trading days are missing
+        reset_floor = levels(a, p, a["op"], bal - a["op"])[1]
         if a["good"] < need and bal >= goal - .02:                                   # a small position, closed at the size of a good day
             z = min(s, p["coast"]); k = z * m; fee, _ = charges(a, legs, k); won, _, paid = early(a, 0, legs, k, fee); a["exit"] = {x: k * q["entry"] for x, q in legs.items()}
             if not R["active"] or not hours or R["shut"]:                            # nothing is opened or counted; what is open keeps its result
                 paid += sum(fee[x] for x in a["lots"]); y = rest(a, 0, legs, z, fee, True) - paid; a["bal"] += y
-                return lost(y, "maximum loss with the small position") if a["bal"] <= a["floor"] else (y, out)
+                if a["bal"] <= max(a["floor"], reset_floor):
+                    return lost(y, "loss limit with the small position")
+                firm[1] += y * B
+                return y, out
             cc, co = paid + sum(fee.values()), k * entry; u = max(gs - (won + a["op"] - a["ch"]) + cc + co, 1e-4)
             x = small_loss(a, p); a["days"] += 1; y = None
             for i, (o, w, b) in enumerate(hours):
@@ -662,8 +684,9 @@ def closing(a, A, d, R, lag=PAY_DAYS, firm=None):
                     y = u - cc - co; a.update(flatten, bal=bal + y, good=a["good"] + 1); out.append(("good day", y, f"good day {a['good']} of {need}, hour {i + 1} of {len(hours)}")); break
             if y is None:
                 y = z * ret - cc; a.update(bal=bal + y, flat=False); mark(a, 0, legs, 1, d, z, k, fee)
-            if a["bal"] <= a["floor"]:
-                return lost(y, "maximum loss with the small position")
+            if a["bal"] <= max(a["floor"], reset_floor):
+                return lost(y, "loss limit with the small position")
+            firm[1] += y * B
             if a["good"] >= need and a["days"] >= p["min_days"] and a["bal"] >= goal:
                 passed(goal - a["bal"], "all good days complete")
             return y, out
@@ -671,12 +694,14 @@ def closing(a, A, d, R, lag=PAY_DAYS, firm=None):
             a["days"] += bool(R.get("weekday", True) and hours and not R["shut"]); return passed(goal - bal, "all trading days complete") if a["days"] >= p["min_days"] else (0.0, out)
         a.update(lock=False, flat=True); wipe(a)
     if not hours or not any(not q["dead"] and (q["day"] or a["lots"].get(x) or q["cost"] > 0) for x, q in legs.items()):      # closed all day: what is open costs its fee and keeps its own result
+        reset_floor = levels(a, p, a["op"], bal - a["op"])[1]
         fee, _ = charges(a, legs, u); _, _, paid = early(a, mode, legs, u, fee); paid += sum(fee[x] for x in a["lots"]); y = rest(a, mode, legs, s, fee, True) - paid; a["exit"] = {x: u * q["entry"] for x, q in legs.items()}; a["bal"] += y; firm[1] += y * B
-        if a["bal"] <= a["floor"]:
-            firm[1] -= y * B; return lost(y, "maximum loss, holding cost")
+        a["best"], a["worst"] = max(a["best"], y), min(a["worst"], y)
+        if a["bal"] <= max(a["floor"], reset_floor):
+            firm[1] -= y * B; return lost(y, "loss limit while markets closed")
         return y, out
     was_flat, today, net, shut = a["flat"], False, 0.0, R["shut"]; late = 0.0 if shut else a["df"]; a["df"] -= late
-    won, paid, c, fee, buy, again, base = morning(a, p, legs, u, mode, shut); won += late; c += sum(fee.values())      # won: closed today, each market by itself; paid: today's charges of closing; c: all charges of the day
+    won, paid, c, fee, buy, again, base = morning(a, p, legs, u, mode, shut); won += late; sold_cost = c; c += sum(fee.values())      # won: closed today, each market by itself; paid: today's charges of closing; c: all charges of the day
     if again is not None:
         out.append(("reopened", -again, "carried loss closed and reopened at the reset"))
     closed = bal - a["op"]; stop, hard, G = levels(a, p, a["op"], base); a["days"] += R["active"] and (p["open_days"] <= 0 or was_flat or buy or again is not None or R["opened"]); n = parts_open(a, p, need); full, z = s * ret, s * n / 3; cap = min(cap, max(0.0, L[3] / B - a["op"])) if L[3] else cap
@@ -695,7 +720,7 @@ def closing(a, A, d, R, lag=PAY_DAYS, firm=None):
                 if a["strikes"] >= p["strikes_eval" if ev else "strikes"]:
                     return lost(min(stop, first) - bal, f"strike {a['strikes']}, {at}")
             y = min(stop, first) - bal - .03 * (G if G < 1e8 else 0) - c - z * slip
-            net = won + halt(a, mode, legs, n if mode == 1 else 1, d, y, fee); y += rest(a, mode, legs, s, fee) if shut else 0.0      # a market without a price today stays open
+            net = won + halt(a, mode, legs, n if mode == 1 else 1, d, y + (sold_cost if mode == 1 else 0.), fee); y += rest(a, mode, legs, s, fee) if shut else 0.0      # a market without a price today stays open
             a.update(bal=bal + y, flat=True); firm[1] += y * B; stopped = True; out.append(("day stop", y, at + (", still open: " + ", ".join(NAME.get(x, x) for x in a["lots"])) * bool(a["lots"])))
             if a["bal"] <= max(a["floor"], hard):
                 firm[1] -= y * B; return lost(y, f"maximum loss after a day stop, {at}")
@@ -707,17 +732,19 @@ def closing(a, A, d, R, lag=PAY_DAYS, firm=None):
             if p["lock_target"] > 0:                                                 # everything is closed at the target; the missing days follow with small trades
                 firm[1] += q * B
                 if a["good"] < need:
-                    a["good"] += q >= gs if mode == 0 else reached(a, legs, n, d, q, gs) if mode == 1 else won + a["op"] - a["ch"] + q >= gs
+                    a["good"] += q >= gs if mode == 0 else reached(a, legs, n, d, q + sold_cost, gs) if mode == 1 else won + a["op"] - a["ch"] + q >= gs
                 a.update(flatten, bal=goal, lock=True); out.append(("target reached", q, f"{a['days']:.0f} of {p['min_days']:.0f} trading days, {a['good']} of {need} good days, {at}"))
                 if a["days"] >= p["min_days"] and a["good"] >= need:
                     passed(0.0, at)
                 return q, out
     if not stopped:
-        g = z * ret; cut = g > cap; g = min(g, cap); y = min(g - c, p["daycap_funded"]) if not ev and p["daycap_funded"] > 0 else g - c; dg = rest(a, mode, legs, s, fee) if shut else 0.0; y += dg; a["bal"] += y - whole * cut; a["flat"] = cut; firm[1] += y * B; a["age"] += 1
+        g = z * ret; cut = g > cap; g = min(g, cap); y = min(g - c, p["daycap_funded"]) if not ev and p["daycap_funded"] > 0 else g - c; dg = rest(a, mode, legs, s, fee) if shut else 0.0; y += dg
+        a["age"] += 1
         q = mark(a, mode, legs, n if mode == 1 else 1, d, z, u, fee); won += q[0]; paid += q[1]
         if cut:
+            y -= u * sum(q["entry"] for x, q in legs.items() if not q["dead"] and a["lots"].get(x)) if shut else whole
             stay = {x: v for x, v in a["lots"].items() if shut and legs[x]["dead"]}; wipe(a); a["lots"] = stay; total(a)
-    a["best"], a["worst"] = max(a["best"], y), min(a["worst"], y)
+        a["bal"] += y; a["flat"] = cut; firm[1] += y * B
     if mode == 0:
         a["good"] += y >= gs and y > 0
     elif mode == 2 and a["good"] < need and not shut:                                # a good day needs that much closed profit after all charges of the day, losses closed that day included
@@ -733,16 +760,19 @@ def closing(a, A, d, R, lag=PAY_DAYS, firm=None):
                 q = 0.0; today = True; a["good"] += 1; a["extra"] += 1
                 for x, k in cuts.items():
                     v, fee = a["lots"][x][0], u * legs[x]["entry"] * k; q += 2 * fee; v[0] *= 1 - k; v[1] = v[1] * (1 - k) + fee
-                net -= q; a["bal"] -= q; total(a); out.append(("profit realised", -q, f"good day {a['good']} of {need}: " + ", ".join(f"{k:.0%} of {NAME.get(x, x)}" for x, k in cuts.items())))
+                net -= q; a["bal"] -= q; y -= q; firm[1] -= q * B; total(a); out.append(("profit realised", -q, f"good day {a['good']} of {need}: " + ", ".join(f"{k:.0%} of {NAME.get(x, x)}" for x, k in cuts.items())))
     elif mode == 1 and stopped and not shut:
         settle(a, gs, need)
     elif mode == 1 and not stopped and not shut and not cut:
+        prior_good = a["good"]
         q = by_day(a, legs, u, gs, need, d)
         if q is not None:
-            out.append(("profit realised", -q, f"good day {a['good']} of {need}"))
+            y -= q; firm[1] -= q * B
+            out.append(("profit realised", -q, "opening day pending" if a["good"] == prior_good else f"good day {a['good']} of {need}"))
+    a["best"], a["worst"] = max(a["best"], y), min(a["worst"], y)
     if kind == 1:
         a["peak"] = max(a["peak"], a["bal"]); a["floor"] = max(a["floor"], min(a["peak"] - loss, lock))
-    if a["bal"] <= a["floor"] or dg < 0 and a["bal"] <= hard:
+    if a["bal"] <= max(a["floor"], hard):
         y = a["bal"] - bal; a["bal"] = bal; firm[1] -= y * B; return lost(y, "maximum loss at the end of the day")
     nb = a["bal"] - (0.0 if a["flat"] else whole)                                    # what is left once everything is closed: the request, its conditions and its amount use this
     if a["ph"] == p["steps"] and not shut and not (mode == 2 and today and net < gs - 1e-12) and nb >= p["keep"] + p["ask"] and d - a["since"] >= p["cycle_wait" if a["npay"] else "first_wait"] and a["good"] >= need and (p["cons_funded"] <= 0 or a["best"] <= p["cons_funded"] * (nb - a["base"]) + 1e-9) and a["taken"] < p["total_cap"] and (p["min_new"] <= 0 or nb - a["base"] >= p["min_new"] - 1e-12) and (p["win_ge_loss"] <= 0 or a["best"] >= -a["worst"]) and (p["weekdays"] <= 0 or R.get("weekday", True)):
@@ -752,6 +782,10 @@ def closing(a, A, d, R, lag=PAY_DAYS, firm=None):
         want = (nb - p["keep"]) * p["take"]; q = min(want, most, p["total_cap"] - a["taken"]); refund = p["refund_at"] > 0 and a["npay"] == p["refund_at"] - 1; left = nb - (want if p["forfeit"] > 0 and want > most else q)
         if p["reanchor"] > 0:
             a.update(peak=left, floor=left - p["loss_funded"])
+        # The transfer is not trading P&L. The cost of liquidating the position is.
+        if not a["flat"]:
+            y -= whole
+            firm[1] -= whole * B
         a.update(taken=a["taken"] + q, asked=max(0.0, split * q - p["pay_fee"]) + (p["fee"] if refund else 0.0), bal=left, due=d + lag, flat=True); wipe(a); out.append(("payout request", a["asked"], f"profit share of {split:.0%}" + " with the fee refund" * refund))
     return y, out
 
@@ -805,7 +839,7 @@ def book_row(d, day, b, S):
 
 def account_row(a, A, t, y):
     B, p = A["account"], A["p"]; on = a["act"]; goal = p[f"target{a['ph'] + 1}"] if a["ph"] < p["steps"] else p["keep"] + p["ask"]
-    return [A["id"], A["slot"], A["strategy"], a["tries"], stage(a, A, t + 1), money(y * B), money(a["bal"] * B), money(a["op"] * B) if on and not a["flat"] else 0.0, money((goal - a["bal"]) * B) if on else "", money((a["bal"] - a["floor"]) * B) if on else "", a["days"], a["good"], money(a["fee"] * B), money(a["paid"] * B), money(a["asked"] * B) if on and a["due"] >= 0 else 0.0, "; ".join(f"{NAME.get(x, x)} {money(sum(v[0] for v in w) * B)}" for x, w in a["lots"].items()) if on else ""]
+    return [A["id"], A["slot"], A["strategy"], a["tries"], stage(a, A, t + 1), money(y * B), money(a["bal"] * B), money(a["op"] * B) if on else 0.0, money((goal - a["bal"]) * B) if on else "", money((a["bal"] - a["floor"]) * B) if on else "", a["days"], a["good"], money(a["fee"] * B), money(a["paid"] * B), money(a["asked"] * B) if on and a["due"] >= 0 else 0.0, "; ".join(f"{NAME.get(x, x)} {money(sum(v[0] for v in w) * B)}" for x, w in a["lots"].items()) if on else ""]
 
 
 def text(q):
@@ -829,6 +863,13 @@ def leg_of(r):
 
 
 
+def trading_state_digest(state):
+    """Catch accidental edits to inventory, lot fees, timing and the inputs for a restart."""
+    fields = ("next", "opened", "acc", "old", "held", "gross")
+    payload = json.dumps({k: state.get(k) for k in fields}, sort_keys=True, allow_nan=False)
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
 def range_source(state, day):
     for rev in state.get("revision_history", []):
         if rev.get("closed_through", rev["completed_days"]) >= day:
@@ -847,6 +888,7 @@ def reconcile_snapshot(folder, state, expected_days=None):
             raise ValueError("C527F state disagrees with " + field)
     require(0 <= n <= HORIZON and state["opened"] in (n - 1, n), "day counter")
     require(expected_days is None or n == expected_days, "tape length")
+    require(state.get("trading_digest") == trading_state_digest(state), "saved account and position state")
     def read(name):
         with open(os.path.join(folder, name + ".csv"), newline="") as f:
             rows = csv.reader(f)
@@ -1048,7 +1090,7 @@ def run(stdir, feed, now):
     for f, h in CFG["borrowed"].items():                                            # the C450F / C348F code used here is frozen too
         if hashlib.sha256(open(os.path.join(HERE, "..", f), "rb").read()).hexdigest()[:16] != h:
             raise SystemExit(f"::error::C527F: {f} changed since the registration; nothing logged (check it, then a dated amendment)")
-    S = json.load(open(sp)) if os.path.exists(sp) else dict(start=str(START), config=SHA, amendments=na, next=0, opened=-1, held=None, old=None, blocks={b: [] for b in BOOKS}, acc={str(A["id"]): new_state() for A in ACC})
+    S = json.load(open(sp)) if os.path.exists(sp) else dict(start=str(START), config=SHA, trading_digest=None, amendments=na, next=0, opened=-1, held=None, old=None, blocks={b: [] for b in BOOKS}, acc={str(A["id"]): new_state() for A in ACC})
     resumed = os.path.exists(sp)
     if resumed:
         try:
@@ -1104,6 +1146,7 @@ def run(stdir, feed, now):
         if (t + 1) % 30 == 0:
             S["economic_check"] = registered_result(S)
     if k0:
+        S["trading_digest"] = trading_state_digest(S)
         for k in HEAD:
             put_csv(stdir, k, out[k], k0)
         put(os.path.join(stdir, "summary.md"), summary(S)); put(sp, json.dumps(S, indent=1) + "\n")
