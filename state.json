@@ -1,0 +1,207 @@
+{
+ "start": "2026-12-23",
+ "config": "14a921b51c09f441",
+ "amendments": 0,
+ "next": 9,
+ "opened": 9,
+ "books": {
+  "3000": {
+   "cash": 2139.7400000000002,
+   "got": 0.0,
+   "fees": 860.26,
+   "buys": 3,
+   "pend": [],
+   "path": [
+    2139.74
+   ],
+   "slots": [
+    {
+     "acc": {
+      "st": 0,
+      "bal": -475.8047251530886,
+      "hw": 69.8532364296581,
+      "td": 9,
+      "best": 114.6973309565882,
+      "age": 9,
+      "since": 0,
+      "wins": 0,
+      "cyc": 0.0,
+      "cbest": 0.0,
+      "npay": 0,
+      "refd": false,
+      "fz": false,
+      "wq": 0,
+      "cash": -107.16,
+      "fees": 107.16,
+      "payouts": 0.0,
+      "attempts": 1,
+      "dead": false,
+      "restart": false,
+      "first_fund": null,
+      "first_pay": null,
+      "n": 9,
+      "cash360": null
+     },
+     "n": 1
+    },
+    {
+     "acc": {
+      "st": 0,
+      "bal": -791.0253555670098,
+      "hw": 116.13100556430658,
+      "td": 9,
+      "best": 190.6843127153279,
+      "age": 9,
+      "since": 0,
+      "wins": 0,
+      "cyc": 0.0,
+      "cbest": 0.0,
+      "npay": 0,
+      "refd": false,
+      "fz": false,
+      "wq": 0,
+      "cash": -314.1,
+      "fees": 314.1,
+      "payouts": 0.0,
+      "attempts": 1,
+      "dead": false,
+      "restart": false,
+      "first_fund": null,
+      "first_pay": null,
+      "n": 9,
+      "cash360": null
+     },
+     "n": 1
+    },
+    {
+     "acc": {
+      "st": 0,
+      "bal": 849.3271090136764,
+      "hw": 849.3271090136764,
+      "td": 9,
+      "best": 455.3701008843132,
+      "age": 9,
+      "since": 0,
+      "wins": 0,
+      "cyc": 0.0,
+      "cbest": 0.0,
+      "npay": 0,
+      "refd": false,
+      "fz": false,
+      "wq": 0,
+      "cash": -439.0,
+      "fees": 439.0,
+      "payouts": 0.0,
+      "attempts": 1,
+      "dead": false,
+      "restart": false,
+      "first_fund": null,
+      "first_pay": null,
+      "n": 9,
+      "cash360": null
+     },
+     "n": 1
+    }
+   ]
+  },
+  "5000": {
+   "cash": 3030.7400000000002,
+   "got": 0.0,
+   "fees": 1969.26,
+   "buys": 3,
+   "pend": [],
+   "path": [
+    3030.74
+   ],
+   "slots": [
+    {
+     "acc": {
+      "st": 0,
+      "bal": -475.8047251530886,
+      "hw": 69.8532364296581,
+      "td": 9,
+      "best": 114.6973309565882,
+      "age": 9,
+      "since": 0,
+      "wins": 0,
+      "cyc": 0.0,
+      "cbest": 0.0,
+      "npay": 0,
+      "refd": false,
+      "fz": false,
+      "wq": 0,
+      "cash": -107.16,
+      "fees": 107.16,
+      "payouts": 0.0,
+      "attempts": 1,
+      "dead": false,
+      "restart": false,
+      "first_fund": null,
+      "first_pay": null,
+      "n": 9,
+      "cash360": null
+     },
+     "n": 1
+    },
+    {
+     "acc": {
+      "st": 0,
+      "bal": -1903.2189006123544,
+      "hw": 279.4129457186324,
+      "td": 9,
+      "best": 458.7893238263528,
+      "age": 9,
+      "since": 0,
+      "wins": 0,
+      "cyc": 0.0,
+      "cbest": 0.0,
+      "npay": 0,
+      "refd": false,
+      "fz": false,
+      "wq": 0,
+      "cash": -1169.1,
+      "fees": 1169.1,
+      "payouts": 0.0,
+      "attempts": 1,
+      "dead": false,
+      "restart": false,
+      "first_fund": null,
+      "first_pay": null,
+      "n": 9,
+      "cash360": null
+     },
+     "n": 1
+    },
+    {
+     "acc": {
+      "st": 0,
+      "bal": 1698.6542180273527,
+      "hw": 1698.6542180273527,
+      "td": 9,
+      "best": 910.7402017686264,
+      "age": 9,
+      "since": 0,
+      "wins": 0,
+      "cyc": 0.0,
+      "cbest": 0.0,
+      "npay": 0,
+      "refd": false,
+      "fz": false,
+      "wq": 0,
+      "cash": -693.0,
+      "fees": 693.0,
+      "payouts": 0.0,
+      "attempts": 1,
+      "dead": false,
+      "restart": false,
+      "first_fund": null,
+      "first_pay": null,
+      "n": 9,
+      "cash360": null
+     },
+     "n": 1
+    }
+   ]
+  }
+ }
+}
