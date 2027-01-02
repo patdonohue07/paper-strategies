@@ -1,0 +1,9 @@
+Futures shadow log (C91 rule), updated 2027-01-01 21:42
+TY: 3 closed months, total $-921, mean $-307/contract-month
+US: 3 closed months, total $-2,952, mean $-984/contract-month
+  2026-10 TYZ26: closed; entry corrected 106.046875 -> 106.109375 (v1.1 date fix) entry 106.109375 exit 106.640625 pnl 495.0
+  2026-10 USZ26: closed; entry corrected 107.46875 -> 107.5 (v1.1 date fix) entry 107.5 exit 107.65625 pnl 88.75
+  2026-11 TYH27: closed entry 106.625 exit 106.375 pnl -286.25
+  2026-11 USH27: closed entry 107.375 exit 106.8125 pnl -630.0
+  2026-12 TYH27: closed entry 105.890625 exit 104.796875 pnl -1130.0
+  2026-12 USH27: closed entry 105.71875 exit 103.375 pnl -2411.25
