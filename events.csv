@@ -1,0 +1,172 @@
+date,time_utc,day,account,slot,strategy,try,event,amount,note
+2026-12-28,00:00,1,1,FundingPips 1-Step 100K,I>06_silver_trend*1//I~06_silver_trend*1@3,1,purchase,-732.6,try 1 of 3
+2026-12-28,00:00,1,2,Atlas 2-Step 200K,I>06_gas_trend*1//I>06_gas_trend*1@2.22,1,purchase,-917.0,try 1 of 3
+2026-12-28,00:00,1,3,Atlas 1-Step 200K,06_gas_trend//I>06_silver_trend*1@2.22,1,purchase,-867.0,try 1 of 8
+2026-12-28,00:00,1,4,Atlas 2-Step 200K,I>06_gas_trend*1//I>06_gas_trend*1@2.22,1,purchase,-917.0,try 1 of 3
+2026-12-28,00:00,1,5,Atlas 1-Step 200K +split,I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22,1,purchase,-1040.4,try 1 of 8
+2026-12-28,00:00,1,6,Atlas 1-Step 200K +split,I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22,1,purchase,-1040.4,try 1 of 8
+2026-12-28,00:00,1,7,Atlas 1-Step Pro 200K,I>06_gold_trend*1//I~06_fx_trend_fair*1@2.22,1,purchase,-884.0,try 1 of 8
+2026-12-28,00:00,1,8,Atlas 1-Step 200K +split,06_gas_trend//I~06_fx_trend_fair*1@2.22,1,purchase,-1040.4,try 1 of 8
+2026-12-28,00:00,1,9,Atlas 1-Step 200K +split,I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22,1,purchase,-1040.4,try 1 of 8
+2026-12-28,00:00,1,10,Atlas 1-Step Pro 200K +days,I>06_oil_trend*1//I~06_fx_trend_fair*1@2.22,1,purchase,-1060.8,try 1 of 8
+2026-12-28,00:00,1,11,Atlas 2-Step 200K +days,I>06_oil_trend*1//I~06_fx_trend_fair*1@3,1,purchase,-1100.4,try 1 of 8
+2026-12-28,00:00,1,12,Atlas 1-Step 200K +split,I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22,1,purchase,-1040.4,try 1 of 8
+2026-12-28,00:00,1,13,Atlas 1-Step Pro 200K +split,I~06_gold_trend*1//I~06_silver_trend*1@2.22,1,purchase,-1060.8,try 1 of 8
+2026-12-28,00:00,1,14,Atlas 1-Step 200K +split,I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22,1,purchase,-1040.4,try 1 of 8
+2026-12-28,00:00,1,15,Atlas 1-Step Pro 200K +days,I>06_gold_trend*1//I~06_fx_trend_fair*1@2.22,1,purchase,-1060.8,try 1 of 8
+2026-12-28,00:00,1,16,Atlas 1-Step 200K +days,I~06_oil_trend*1//I~06_fx_trend_fair*1@2.22,1,purchase,-1040.4,try 1 of 8
+2026-12-28,00:00,1,17,Atlas 2-Step 200K +days,I>06_oil_trend*1//I~06_fx_trend_fair*1@3,1,purchase,-1100.4,try 1 of 8
+2026-12-28,00:00,1,18,FundingPips 1-Step 100K,I~06_silver_trend*1,1,purchase,-732.6,try 1 of 8
+2026-12-28,00:00,1,19,FundingPips 1-Step 100K,I~06_silver_trend*1,1,purchase,-732.6,try 1 of 8
+2026-12-28,00:00,1,20,FundingPips 1-Step 100K,I~06_silver_trend*1,1,purchase,-732.6,try 1 of 8
+2026-12-28,00:00,1,21,FundingPips 1-Step 100K,I~06_silver_trend*1,1,purchase,-732.6,try 1 of 8
+2026-12-28,00:00,1,22,Blue Guardian 2-Step 200K,I>06_oil_trend*1//I>06_oil_trend*1@2.22,1,purchase,-930.0,try 1 of 4
+2026-12-28,00:00,1,23,Blue Guardian 2-Step 200K,I>06_gold_trend*1//I>06_gold_trend*1@2.22,1,purchase,-930.0,try 1 of 8
+2026-12-28,00:00,1,24,Blue Guardian 2-Step 200K,06_silver_trend,1,purchase,-930.0,try 1 of 4
+2026-12-28,00:00,1,25,Blue Guardian 2-Step 200K,I>06_oil_trend*1//I>06_oil_trend*1@2.22,1,purchase,-930.0,try 1 of 8
+2026-12-28,00:00,1,26,Blue Guardian 2-Step 200K,06_silver_trend,1,purchase,-930.0,try 1 of 8
+2026-12-28,00:00,1,27,Blue Guardian 2-Step 200K,I>06_oil_trend*1//I>06_oil_trend*1@2.22,1,purchase,-930.0,try 1 of 4
+2026-12-28,00:00,1,28,Blue Guardian 2-Step 200K,I>06_silver_trend*1,1,purchase,-930.0,try 1 of 8
+2026-12-28,00:00,1,29,AquaFunded 200K,I~06_gold_trend*1,1,purchase,-947.0,try 1 of 8
+2026-12-28,00:00,1,30,AquaFunded 200K,I~06_oil_trend*1,1,purchase,-947.0,try 1 of 8
+2026-12-28,00:00,1,31,AquaFunded 200K,I>06_oil_trend*1,1,purchase,-947.0,try 1 of 4
+2026-12-28,00:00,1,32,AquaFunded 200K,I~06_gold_trend*1,1,purchase,-947.0,try 1 of 8
+2026-12-28,00:00,1,33,AquaFunded 200K,I~06_oil_trend*1,1,purchase,-947.0,try 1 of 1
+2026-12-28,00:00,1,34,AquaFunded 200K,06_gold_trend,1,purchase,-947.0,try 1 of 1
+2026-12-28,00:00,1,35,FTMO US 200K,I~06_gold_trend*1//I~06_silver_trend*1@3,1,purchase,-1249.0,try 1 of 8
+2026-12-28,00:00,1,36,FTMO US 200K,I~06_gold_trend*1//I~06_silver_trend*1@3,1,purchase,-1249.0,try 1 of 8
+2026-12-28,00:00,1,37,Propr 2-Step 100K,X//I>06_gas_trend*1@3,1,purchase,-749.0,try 1 of 8
+2026-12-28,00:00,1,38,Propr 2-Step 100K,X//06_gas_trend@3,1,purchase,-749.0,try 1 of 8
+2026-12-28,00:00,1,41,CFT 100K,X~06_gold_trend*1//XI@1.33,1,purchase,-660.0,try 1 of 8
+2026-12-28,00:00,1,42,CFT 50K,06_silver_trend//06_silver_trend@2.22,1,purchase,-389.0,try 1 of 8
+2026-12-28,00:00,1,43,CFT 50K,I~06_gold_trend*1//06_silver_trend@2.22,1,purchase,-389.0,try 1 of 8
+2026-12-28,00:00,1,44,City Traders 100K,I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3,1,purchase,-549.0,try 1 of 8
+2026-12-28,00:00,1,45,City Traders 100K,I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3,1,purchase,-549.0,try 1 of 8
+2026-12-28,00:00,1,46,Goat 2-Step 100K,I>06_oil_trend*1//I>06_oil_trend*1@1.33,1,purchase,-497.0,try 1 of 4
+2026-12-28,00:00,1,47,Goat 2-Step 100K,I>06_gold_trend*1//I>06_gold_trend*1@1.33,1,purchase,-497.0,try 1 of 8
+2026-12-28,00:00,1,48,Goat 2-Step 100K,I>06_oil_trend*1//I>06_oil_trend*1@1.33,1,purchase,-497.0,try 1 of 8
+2026-12-28,00:00,1,49,Goat 2-Step 100K,I>06_oil_trend*1//I>06_oil_trend*1@1.33,1,purchase,-497.0,try 1 of 8
+2026-12-28,00:00,1,50,Goat 2-Step 100K,I~06_gold_trend*0.5//I~06_gold_trend*0.5@1.67,1,purchase,-497.0,try 1 of 2
+2026-12-28,00:00,1,51,Velotrade 100K,06_gas_trend,1,purchase,-769.0,try 1 of 8
+2026-12-28,00:00,1,52,Velotrade 100K,06_gas_trend//06_gas_trend@3,1,purchase,-769.0,try 1 of 2
+2026-12-28,00:00,1,53,FunderPro 200K,I>06_fx_trend_fair*1,1,purchase,-1564.55,try 1 of 8
+2026-12-28,00:00,1,54,SFX Instant Flex 100K,I>06_silver_trend*1,1,purchase,-999.0,try 1 of 8
+2026-12-28,00:00,1,55,SFX Instant Flex 100K,06_gas_trend,1,purchase,-999.0,try 1 of 8
+2026-12-28,00:00,1,56,SFX Instant Flex 100K,X~06_gold_trend*1,1,purchase,-999.0,try 1 of 8
+2026-12-28,00:00,1,57,Hyro One 200K,X,1,purchase,-1299.0,try 1 of 8
+2026-12-28,00:00,1,58,Hypernova Standard 100K,XI,1,purchase,-1350.0,try 1 of 8
+2026-12-28,00:00,1,59,Lark Career 100K,I>06_silver_trend*1//06_silver_trend@2.22,1,purchase,-880.0,try 1 of 8
+2026-12-28,24:00,1,2,Atlas 2-Step 200K,I>06_gas_trend*1//I>06_gas_trend*1@2.22,1,profit realised,-12.22,good day 1 of 3: 10% of natural gas
+2026-12-28,24:00,1,3,Atlas 1-Step 200K,06_gas_trend//I>06_silver_trend*1@2.22,1,profit realised,-12.22,good day 1 of 3: 10% of natural gas
+2026-12-28,24:00,1,4,Atlas 2-Step 200K,I>06_gas_trend*1//I>06_gas_trend*1@2.22,1,profit realised,-12.22,good day 1 of 3: 10% of natural gas
+2026-12-28,24:00,1,5,Atlas 1-Step 200K +split,I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22,1,profit realised,-12.22,good day 1 of 3: 10% of natural gas
+2026-12-28,24:00,1,6,Atlas 1-Step 200K +split,I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22,1,profit realised,-12.22,good day 1 of 3: 10% of natural gas
+2026-12-28,24:00,1,7,Atlas 1-Step Pro 200K,I>06_gold_trend*1//I~06_fx_trend_fair*1@2.22,1,profit realised,-25.18,good day 1 of 3: 63% of gold
+2026-12-28,24:00,1,8,Atlas 1-Step 200K +split,06_gas_trend//I~06_fx_trend_fair*1@2.22,1,profit realised,-12.22,good day 1 of 3: 10% of natural gas
+2026-12-28,24:00,1,9,Atlas 1-Step 200K +split,I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22,1,profit realised,-12.22,good day 1 of 3: 10% of natural gas
+2026-12-28,24:00,1,12,Atlas 1-Step 200K +split,I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22,1,profit realised,-12.22,good day 1 of 3: 10% of natural gas
+2026-12-28,24:00,1,13,Atlas 1-Step Pro 200K +split,I~06_gold_trend*1//I~06_silver_trend*1@2.22,1,profit realised,-25.18,good day 1 of 3: 71% of gold
+2026-12-28,24:00,1,14,Atlas 1-Step 200K +split,I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22,1,profit realised,-12.22,good day 1 of 3: 10% of natural gas
+2026-12-28,24:00,1,22,Blue Guardian 2-Step 200K,I>06_oil_trend*1//I>06_oil_trend*1@2.22,1,profit realised,-67.51,good day 1 of 3: 87% of crude oil
+2026-12-28,24:00,1,23,Blue Guardian 2-Step 200K,I>06_gold_trend*1//I>06_gold_trend*1@2.22,1,profit realised,-25.18,good day 1 of 3: 53% of gold
+2026-12-28,24:00,1,24,Blue Guardian 2-Step 200K,06_silver_trend,1,profit realised,-40.03,good day 1 of 3: 58% of silver
+2026-12-28,24:00,1,25,Blue Guardian 2-Step 200K,I>06_oil_trend*1//I>06_oil_trend*1@2.22,1,profit realised,-67.51,good day 1 of 3: 87% of crude oil
+2026-12-28,24:00,1,26,Blue Guardian 2-Step 200K,06_silver_trend,1,profit realised,-40.03,good day 1 of 3: 58% of silver
+2026-12-28,24:00,1,27,Blue Guardian 2-Step 200K,I>06_oil_trend*1//I>06_oil_trend*1@2.22,1,profit realised,-67.51,good day 1 of 3: 87% of crude oil
+2026-12-28,24:00,1,28,Blue Guardian 2-Step 200K,I>06_silver_trend*1,1,profit realised,-40.03,good day 1 of 3: 70% of silver
+2026-12-28,24:00,1,44,City Traders 100K,I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3,1,profit realised,-21.71,good day 1 of 3: 22% of Japanese yen
+2026-12-28,24:00,1,45,City Traders 100K,I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3,1,profit realised,-21.71,good day 1 of 3: 22% of Japanese yen
+2026-12-28,24:00,1,46,Goat 2-Step 100K,I>06_oil_trend*1//I>06_oil_trend*1@1.33,1,profit realised,-33.75,good day 1 of 3: 87% of crude oil
+2026-12-28,24:00,1,47,Goat 2-Step 100K,I>06_gold_trend*1//I>06_gold_trend*1@1.33,1,profit realised,-12.59,good day 1 of 3: 53% of gold
+2026-12-28,24:00,1,48,Goat 2-Step 100K,I>06_oil_trend*1//I>06_oil_trend*1@1.33,1,profit realised,-33.75,good day 1 of 3: 87% of crude oil
+2026-12-28,24:00,1,49,Goat 2-Step 100K,I>06_oil_trend*1//I>06_oil_trend*1@1.33,1,profit realised,-33.75,good day 1 of 3: 87% of crude oil
+2026-12-28,24:00,1,51,Velotrade 100K,06_gas_trend,1,profit realised,-11.03,good day 1 of 5: 15% of natural gas
+2026-12-28,24:00,1,52,Velotrade 100K,06_gas_trend//06_gas_trend@3,1,profit realised,-11.03,good day 1 of 5: 18% of natural gas
+2026-12-28,24:00,1,55,SFX Instant Flex 100K,06_gas_trend,1,profit realised,-9.17,good day 1 of 7: 72% of natural gas
+2026-12-29,24:00,2,7,Atlas 1-Step Pro 200K,I>06_gold_trend*1//I~06_fx_trend_fair*1@2.22,1,profit realised,-19.99,good day 2 of 3: 50% of gold
+2026-12-29,24:00,2,13,Atlas 1-Step Pro 200K +split,I~06_gold_trend*1//I~06_silver_trend*1@2.22,1,profit realised,-21.37,good day 2 of 3: 60% of gold
+2026-12-29,24:00,2,22,Blue Guardian 2-Step 200K,I>06_oil_trend*1//I>06_oil_trend*1@2.22,1,profit realised,-63.24,good day 2 of 3: 82% of crude oil
+2026-12-29,24:00,2,23,Blue Guardian 2-Step 200K,I>06_gold_trend*1//I>06_gold_trend*1@2.22,1,profit realised,-18.41,good day 2 of 3: 38% of gold
+2026-12-29,24:00,2,24,Blue Guardian 2-Step 200K,06_silver_trend,1,profit realised,-44.52,good day 2 of 3: 65% of silver
+2026-12-29,24:00,2,25,Blue Guardian 2-Step 200K,I>06_oil_trend*1//I>06_oil_trend*1@2.22,1,profit realised,-63.24,good day 2 of 3: 82% of crude oil
+2026-12-29,24:00,2,26,Blue Guardian 2-Step 200K,06_silver_trend,1,profit realised,-44.52,good day 2 of 3: 65% of silver
+2026-12-29,24:00,2,27,Blue Guardian 2-Step 200K,I>06_oil_trend*1//I>06_oil_trend*1@2.22,1,profit realised,-63.24,good day 2 of 3: 82% of crude oil
+2026-12-29,24:00,2,28,Blue Guardian 2-Step 200K,I>06_silver_trend*1,1,profit realised,-51.47,good day 2 of 3: 90% of silver
+2026-12-29,24:00,2,44,City Traders 100K,I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3,1,profit realised,-12.81,good day 2 of 3: 18% of euro
+2026-12-29,24:00,2,45,City Traders 100K,I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3,1,profit realised,-12.81,good day 2 of 3: 18% of euro
+2026-12-29,24:00,2,46,Goat 2-Step 100K,I>06_oil_trend*1//I>06_oil_trend*1@1.33,1,profit realised,-31.62,good day 2 of 3: 82% of crude oil
+2026-12-29,24:00,2,47,Goat 2-Step 100K,I>06_gold_trend*1//I>06_gold_trend*1@1.33,1,profit realised,-9.2,good day 2 of 3: 38% of gold
+2026-12-29,24:00,2,48,Goat 2-Step 100K,I>06_oil_trend*1//I>06_oil_trend*1@1.33,1,profit realised,-31.62,good day 2 of 3: 82% of crude oil
+2026-12-29,24:00,2,49,Goat 2-Step 100K,I>06_oil_trend*1//I>06_oil_trend*1@1.33,1,profit realised,-31.62,good day 2 of 3: 82% of crude oil
+2026-12-29,24:00,2,50,Goat 2-Step 100K,I~06_gold_trend*0.5//I~06_gold_trend*0.5@1.67,1,profit realised,-6.6,good day 1 of 3: 55% of gold
+2026-12-30,24:00,3,7,Atlas 1-Step Pro 200K,I>06_gold_trend*1//I~06_fx_trend_fair*1@2.22,1,profit realised,-27.86,good day 3 of 3: 23% of gold
+2026-12-30,24:00,3,13,Atlas 1-Step Pro 200K +split,I~06_gold_trend*1//I~06_silver_trend*1@2.22,1,profit realised,-29.6,good day 3 of 3: 27% of gold
+2026-12-30,24:00,3,22,Blue Guardian 2-Step 200K,I>06_oil_trend*1//I>06_oil_trend*1@2.22,1,profit realised,-23.5,good day 3 of 3: 30% of crude oil
+2026-12-30,24:00,3,23,Blue Guardian 2-Step 200K,I>06_gold_trend*1//I>06_gold_trend*1@2.22,1,profit realised,-25.87,good day 3 of 3: 17% of gold
+2026-12-30,24:00,3,24,Blue Guardian 2-Step 200K,06_silver_trend,1,profit realised,-36.05,good day 3 of 3: 17% of silver
+2026-12-30,24:00,3,25,Blue Guardian 2-Step 200K,I>06_oil_trend*1//I>06_oil_trend*1@2.22,1,profit realised,-23.5,good day 3 of 3: 30% of crude oil
+2026-12-30,24:00,3,26,Blue Guardian 2-Step 200K,06_silver_trend,1,profit realised,-36.05,good day 3 of 3: 17% of silver
+2026-12-30,24:00,3,27,Blue Guardian 2-Step 200K,I>06_oil_trend*1//I>06_oil_trend*1@2.22,1,profit realised,-23.5,good day 3 of 3: 30% of crude oil
+2026-12-30,24:00,3,28,Blue Guardian 2-Step 200K,I>06_silver_trend*1,1,profit realised,-38.81,good day 3 of 3: 22% of silver
+2026-12-30,24:00,3,29,AquaFunded 200K,I~06_gold_trend*1,1,profit realised,-32.96,good day 1 of 3
+2026-12-30,24:00,3,30,AquaFunded 200K,I~06_oil_trend*1,1,profit realised,-17.23,good day 1 of 3
+2026-12-30,24:00,3,31,AquaFunded 200K,I>06_oil_trend*1,1,profit realised,-17.23,good day 1 of 3
+2026-12-30,24:00,3,32,AquaFunded 200K,I~06_gold_trend*1,1,profit realised,-32.96,good day 1 of 3
+2026-12-30,24:00,3,33,AquaFunded 200K,I~06_oil_trend*1,1,profit realised,-17.23,good day 1 of 3
+2026-12-30,24:00,3,34,AquaFunded 200K,06_gold_trend,1,profit realised,-32.96,good day 1 of 3
+2026-12-30,24:00,3,44,City Traders 100K,I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3,1,target reached,681.88,"3 of 3 trading days, 3 of 3 good days, hour 9 of 24"
+2026-12-30,24:00,3,44,City Traders 100K,I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3,1,step passed,,"step 1, hour 9 of 24"
+2026-12-30,24:00,3,45,City Traders 100K,I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3,1,target reached,681.88,"3 of 3 trading days, 3 of 3 good days, hour 9 of 24"
+2026-12-30,24:00,3,45,City Traders 100K,I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3,1,step passed,,"step 1, hour 9 of 24"
+2026-12-30,24:00,3,46,Goat 2-Step 100K,I>06_oil_trend*1//I>06_oil_trend*1@1.33,1,profit realised,-11.75,good day 3 of 3: 30% of crude oil
+2026-12-30,24:00,3,47,Goat 2-Step 100K,I>06_gold_trend*1//I>06_gold_trend*1@1.33,1,profit realised,-12.93,good day 3 of 3: 17% of gold
+2026-12-30,24:00,3,48,Goat 2-Step 100K,I>06_oil_trend*1//I>06_oil_trend*1@1.33,1,profit realised,-11.75,good day 3 of 3: 30% of crude oil
+2026-12-30,24:00,3,49,Goat 2-Step 100K,I>06_oil_trend*1//I>06_oil_trend*1@1.33,1,profit realised,-11.75,good day 3 of 3: 30% of crude oil
+2026-12-30,24:00,3,50,Goat 2-Step 100K,I~06_gold_trend*0.5//I~06_gold_trend*0.5@1.67,1,profit realised,-12.9,good day 2 of 3: 35% of gold
+2026-12-30,24:00,3,54,SFX Instant Flex 100K,I>06_silver_trend*1,1,profit realised,-20.04,good day 1 of 7: 70% of silver
+2026-12-30,24:00,3,59,Lark Career 100K,I>06_silver_trend*1//06_silver_trend@2.22,1,day stop,-1622.13,hour 7 of 24
+2026-12-31,24:00,4,1,FundingPips 1-Step 100K,I>06_silver_trend*1//I~06_silver_trend*1@3,1,day stop,-1894.4,hour 3 of 24
+2026-12-31,24:00,4,2,Atlas 2-Step 200K,I>06_gas_trend*1//I>06_gas_trend*1@2.22,1,profit realised,-11.51,good day 2 of 3: 9% of natural gas
+2026-12-31,24:00,4,3,Atlas 1-Step 200K,06_gas_trend//I>06_silver_trend*1@2.22,1,profit realised,-11.51,good day 2 of 3: 9% of natural gas
+2026-12-31,24:00,4,4,Atlas 2-Step 200K,I>06_gas_trend*1//I>06_gas_trend*1@2.22,1,profit realised,-11.51,good day 2 of 3: 9% of natural gas
+2026-12-31,24:00,4,5,Atlas 1-Step 200K +split,I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22,1,profit realised,-11.51,good day 2 of 3: 9% of natural gas
+2026-12-31,24:00,4,6,Atlas 1-Step 200K +split,I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22,1,profit realised,-11.51,good day 2 of 3: 9% of natural gas
+2026-12-31,24:00,4,7,Atlas 1-Step Pro 200K,I>06_gold_trend*1//I~06_fx_trend_fair*1@2.22,1,day stop,-5067.61,hour 3 of 24
+2026-12-31,24:00,4,8,Atlas 1-Step 200K +split,06_gas_trend//I~06_fx_trend_fair*1@2.22,1,profit realised,-11.51,good day 2 of 3: 9% of natural gas
+2026-12-31,24:00,4,9,Atlas 1-Step 200K +split,I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22,1,profit realised,-11.51,good day 2 of 3: 9% of natural gas
+2026-12-31,24:00,4,10,Atlas 1-Step Pro 200K +days,I>06_oil_trend*1//I~06_fx_trend_fair*1@2.22,1,day stop,-5002.14,hour 9 of 24
+2026-12-31,24:00,4,11,Atlas 2-Step 200K +days,I>06_oil_trend*1//I~06_fx_trend_fair*1@3,1,day stop,-6238.14,hour 12 of 24
+2026-12-31,24:00,4,12,Atlas 1-Step 200K +split,I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22,1,profit realised,-11.51,good day 2 of 3: 9% of natural gas
+2026-12-31,24:00,4,13,Atlas 1-Step Pro 200K +split,I~06_gold_trend*1//I~06_silver_trend*1@2.22,1,day stop,-5053.77,hour 3 of 24
+2026-12-31,24:00,4,14,Atlas 1-Step 200K +split,I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22,1,profit realised,-11.51,good day 2 of 3: 9% of natural gas
+2026-12-31,24:00,4,15,Atlas 1-Step Pro 200K +days,I>06_gold_trend*1//I~06_fx_trend_fair*1@2.22,1,day stop,-5092.33,hour 3 of 24
+2026-12-31,24:00,4,16,Atlas 1-Step 200K +days,I~06_oil_trend*1//I~06_fx_trend_fair*1@2.22,1,day stop,-5002.14,hour 9 of 24
+2026-12-31,24:00,4,17,Atlas 2-Step 200K +days,I>06_oil_trend*1//I~06_fx_trend_fair*1@3,1,day stop,-6238.14,hour 12 of 24
+2026-12-31,24:00,4,18,FundingPips 1-Step 100K,I~06_silver_trend*1,1,day stop,-1894.4,hour 3 of 24
+2026-12-31,24:00,4,19,FundingPips 1-Step 100K,I~06_silver_trend*1,1,day stop,-1894.4,hour 3 of 24
+2026-12-31,24:00,4,20,FundingPips 1-Step 100K,I~06_silver_trend*1,1,day stop,-1894.4,hour 3 of 24
+2026-12-31,24:00,4,21,FundingPips 1-Step 100K,I~06_silver_trend*1,1,day stop,-1894.4,hour 3 of 24
+2026-12-31,24:00,4,22,Blue Guardian 2-Step 200K,I>06_oil_trend*1//I>06_oil_trend*1@2.22,1,day stop,-5002.14,hour 9 of 24
+2026-12-31,24:00,4,23,Blue Guardian 2-Step 200K,I>06_gold_trend*1//I>06_gold_trend*1@2.22,1,day stop,-5092.33,hour 3 of 24
+2026-12-31,24:00,4,24,Blue Guardian 2-Step 200K,06_silver_trend,1,day stop,-5024.8,hour 7 of 23
+2026-12-31,24:00,4,25,Blue Guardian 2-Step 200K,I>06_oil_trend*1//I>06_oil_trend*1@2.22,1,day stop,-5002.14,hour 9 of 24
+2026-12-31,24:00,4,26,Blue Guardian 2-Step 200K,06_silver_trend,1,day stop,-5024.8,hour 7 of 23
+2026-12-31,24:00,4,27,Blue Guardian 2-Step 200K,I>06_oil_trend*1//I>06_oil_trend*1@2.22,1,day stop,-5002.14,hour 9 of 24
+2026-12-31,24:00,4,28,Blue Guardian 2-Step 200K,I>06_silver_trend*1,1,day stop,-5011.33,hour 3 of 24
+2026-12-31,24:00,4,29,AquaFunded 200K,I~06_gold_trend*1,1,day stop,-6278.89,hour 15 of 24
+2026-12-31,24:00,4,32,AquaFunded 200K,I~06_gold_trend*1,1,day stop,-6278.89,hour 15 of 24
+2026-12-31,24:00,4,34,AquaFunded 200K,06_gold_trend,1,day stop,-6278.89,hour 19 of 23
+2026-12-31,24:00,4,35,FTMO US 200K,I~06_gold_trend*1//I~06_silver_trend*1@3,1,day stop,-6303.61,hour 4 of 24
+2026-12-31,24:00,4,36,FTMO US 200K,I~06_gold_trend*1//I~06_silver_trend*1@3,1,day stop,-6303.61,hour 4 of 24
+2026-12-31,24:00,4,41,CFT 100K,X~06_gold_trend*1//XI@1.33,1,day stop,-3177.82,hour 3 of 24
+2026-12-31,24:00,4,42,CFT 50K,06_silver_trend//06_silver_trend@2.22,1,day stop,-1565.2,hour 7 of 23
+2026-12-31,24:00,4,43,CFT 50K,I~06_gold_trend*1//06_silver_trend@2.22,1,day stop,-1575.9,hour 4 of 24
+2026-12-31,24:00,4,46,Goat 2-Step 100K,I>06_oil_trend*1//I>06_oil_trend*1@1.33,1,day stop,-2501.07,hour 9 of 24
+2026-12-31,24:00,4,47,Goat 2-Step 100K,I>06_gold_trend*1//I>06_gold_trend*1@1.33,1,day stop,-2546.17,hour 3 of 24
+2026-12-31,24:00,4,48,Goat 2-Step 100K,I>06_oil_trend*1//I>06_oil_trend*1@1.33,1,day stop,-2501.07,hour 9 of 24
+2026-12-31,24:00,4,49,Goat 2-Step 100K,I>06_oil_trend*1//I>06_oil_trend*1@1.33,1,day stop,-2501.07,hour 9 of 24
+2026-12-31,24:00,4,50,Goat 2-Step 100K,I~06_gold_trend*0.5//I~06_gold_trend*0.5@1.67,1,day stop,-2509.08,hour 15 of 24
+2026-12-31,24:00,4,51,Velotrade 100K,06_gas_trend,1,profit realised,-11.01,good day 2 of 5: 15% of natural gas
+2026-12-31,24:00,4,52,Velotrade 100K,06_gas_trend//06_gas_trend@3,1,profit realised,-11.36,good day 2 of 5: 19% of natural gas
+2026-12-31,24:00,4,54,SFX Instant Flex 100K,I>06_silver_trend*1,1,day stop,-1246.77,hour 4 of 24
+2026-12-31,24:00,4,59,Lark Career 100K,I>06_silver_trend*1//06_silver_trend@2.22,1,day stop,-1634.39,hour 3 of 24

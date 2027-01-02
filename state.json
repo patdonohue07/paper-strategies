@@ -1,0 +1,10146 @@
+{
+ "start": "2026-12-28",
+ "config": "f633fd7de8b1c7ad",
+ "trading_digest": "b9dabec3672deff425ed15963df89f664e3946c3e9677751c0cf78b30dbaa922",
+ "amendments": 0,
+ "next": 4,
+ "opened": 4,
+ "held": {
+  "X": {
+   "BTC-USD": -0.049182203403767326,
+   "ETH-USD": -0.04663493453600499
+  },
+  "I": {
+   "^GSPC": 0.0,
+   "^NDX": 0.0
+  },
+  "06_oil_trend": {
+   "CL=F": -0.16149971915348427
+  },
+  "06_gas_trend": {
+   "NG=F": -0.13266749651749693
+  },
+  "06_gold_trend": {
+   "GC=F": -0.8240777119455182
+  },
+  "06_silver_trend": {
+   "SI=F": -0.44886838450555605
+  },
+  "06_copper_trend": {
+   "HG=F": 0.15156164758719662
+  },
+  "06_fx_trend_fair": {
+   "6E=F": -1.1850507485157697,
+   "6B=F": -1.4681201809957096,
+   "6J=F": -1.6647773726635227,
+   "6A=F": -1.0393203262427535
+  },
+  "idle|06_fx_trend_fair": {
+   "6E=F": -1.1850507485157697,
+   "6B=F": -1.4681201809957096,
+   "6J=F": -1.6647773726635227,
+   "6A=F": -1.0393203262427535
+  },
+  "idle|06_gas_trend": {
+   "NG=F": -0.13266749651749693
+  },
+  "idle|06_gold_trend": {
+   "GC=F": -0.8240777119455182
+  },
+  "idle|06_oil_trend": {
+   "CL=F": -0.16149971915348427
+  },
+  "idle|06_silver_trend": {
+   "SI=F": -0.44886838450555605
+  }
+ },
+ "old": {
+  "X": {
+   "BTC-USD": -9.657005391922846e-07,
+   "ETH-USD": -2.8496454505550695e-05
+  },
+  "I": {
+   "^GSPC": 0.0,
+   "^NDX": 0.0
+  },
+  "06_oil_trend": {
+   "CL=F": -0.16149971915348427
+  },
+  "06_gas_trend": {
+   "NG=F": -0.13266749651749693
+  },
+  "06_gold_trend": {
+   "GC=F": -0.8240777119455182
+  },
+  "06_silver_trend": {
+   "SI=F": -0.44886838450555605
+  },
+  "06_copper_trend": {
+   "HG=F": -0.8325718299796551
+  },
+  "06_fx_trend_fair": {
+   "6E=F": -1.1850507485157697,
+   "6B=F": -1.4681201809957096,
+   "6J=F": -1.6647773726635227,
+   "6A=F": -1.0393203262427535
+  },
+  "idle|06_fx_trend_fair": {
+   "6E=F": -1.1850507485157697,
+   "6B=F": -1.4681201809957096,
+   "6J=F": -1.6647773726635227,
+   "6A=F": -1.0393203262427535
+  },
+  "idle|06_gas_trend": {
+   "NG=F": -0.13266749651749693
+  },
+  "idle|06_gold_trend": {
+   "GC=F": -0.8240777119455182
+  },
+  "idle|06_oil_trend": {
+   "CL=F": -0.16149971915348427
+  },
+  "idle|06_silver_trend": {
+   "SI=F": -0.44886838450555605
+  }
+ },
+ "blocks": {
+  "P": [],
+  "P2": [],
+  "F": []
+ },
+ "acc": {
+  "1": {
+   "ph": 0,
+   "bal": 0.02190306429000001,
+   "peak": 0.0,
+   "best": 0.027779389710000005,
+   "worst": -0.018943981559999996,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.12,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "SI=F": 0.0005386420799999999
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.007326,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "2": {
+   "ph": 0,
+   "bal": 0.060602464146549594,
+   "peak": 0.0,
+   "best": 0.05235362958530864,
+   "worst": -7.960049999999999e-05,
+   "base": 0.0,
+   "days": 2,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.05120355167265492,
+   "ch": 0.0006010875261053168,
+   "lots": {
+    "NG=F": [
+     [
+      0.05120355167265492,
+      0.0006010875261053168,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "NG=F": 0.00031840199999999996
+   },
+   "age": 2,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.004585,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 2
+  },
+  "3": {
+   "ph": 0,
+   "bal": 0.060602464146549594,
+   "peak": 0.0,
+   "best": 0.05235362958530864,
+   "worst": -7.960049999999999e-05,
+   "base": 0.0,
+   "days": 2,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.07,
+   "op": 0.05120355167265492,
+   "ch": 0.0006010875261053168,
+   "lots": {
+    "NG=F": [
+     [
+      0.05120355167265492,
+      0.0006010875261053168,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "NG=F": 0.00031840199999999996
+   },
+   "age": 2,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.004335,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 2
+  },
+  "4": {
+   "ph": 0,
+   "bal": 0.060602464146549594,
+   "peak": 0.0,
+   "best": 0.05235362958530864,
+   "worst": -7.960049999999999e-05,
+   "base": 0.0,
+   "days": 2,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.05120355167265492,
+   "ch": 0.0006010875261053168,
+   "lots": {
+    "NG=F": [
+     [
+      0.05120355167265492,
+      0.0006010875261053168,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "NG=F": 0.00031840199999999996
+   },
+   "age": 2,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.004585,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 2
+  },
+  "5": {
+   "ph": 0,
+   "bal": 0.060602464146549594,
+   "peak": 0.0,
+   "best": 0.05235362958530864,
+   "worst": -7.960049999999999e-05,
+   "base": 0.0,
+   "days": 2,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.07,
+   "op": 0.05120355167265492,
+   "ch": 0.0006010875261053168,
+   "lots": {
+    "NG=F": [
+     [
+      0.05120355167265492,
+      0.0006010875261053168,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "NG=F": 0.00031840199999999996
+   },
+   "age": 2,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.005202,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 2
+  },
+  "6": {
+   "ph": 0,
+   "bal": 0.060602464146549594,
+   "peak": 0.0,
+   "best": 0.05235362958530864,
+   "worst": -7.960049999999999e-05,
+   "base": 0.0,
+   "days": 2,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.07,
+   "op": 0.05120355167265492,
+   "ch": 0.0006010875261053168,
+   "lots": {
+    "NG=F": [
+     [
+      0.05120355167265492,
+      0.0006010875261053168,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "NG=F": 0.00031840199999999996
+   },
+   "age": 2,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.005202,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 2
+  },
+  "7": {
+   "ph": 0,
+   "bal": 0.007012161578278199,
+   "peak": 0.0,
+   "best": 0.017376863339702734,
+   "worst": -0.025338058275,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.06,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "GC=F": 0.0003090291375
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00442,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 3
+  },
+  "8": {
+   "ph": 0,
+   "bal": 0.060602464146549594,
+   "peak": 0.0,
+   "best": 0.05235362958530864,
+   "worst": -7.960049999999999e-05,
+   "base": 0.0,
+   "days": 2,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.07,
+   "op": 0.05120355167265492,
+   "ch": 0.0006010875261053168,
+   "lots": {
+    "NG=F": [
+     [
+      0.05120355167265492,
+      0.0006010875261053168,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "NG=F": 0.00031840199999999996
+   },
+   "age": 2,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.005202,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 2
+  },
+  "9": {
+   "ph": 0,
+   "bal": 0.060602464146549594,
+   "peak": 0.0,
+   "best": 0.05235362958530864,
+   "worst": -7.960049999999999e-05,
+   "base": 0.0,
+   "days": 2,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.07,
+   "op": 0.05120355167265492,
+   "ch": 0.0006010875261053168,
+   "lots": {
+    "NG=F": [
+     [
+      0.05120355167265492,
+      0.0006010875261053168,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "NG=F": 0.00031840199999999996
+   },
+   "age": 2,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.005202,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 2
+  },
+  "10": {
+   "ph": 0,
+   "bal": 0.0023284214400000024,
+   "peak": 0.0,
+   "best": 0.01567863018,
+   "worst": -0.025010699459999997,
+   "base": 0.0,
+   "days": 4,
+   "good": 0,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.06,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "CL=F": 0.00019379964000000002
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.005304,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "11": {
+   "ph": 0,
+   "bal": -0.003851578559999999,
+   "peak": 0.0,
+   "best": 0.01567863018,
+   "worst": -0.03119069946,
+   "base": 0.0,
+   "days": 4,
+   "good": 0,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "CL=F": 0.00019379964000000002
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.005502000000000001,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "12": {
+   "ph": 0,
+   "bal": 0.060602464146549594,
+   "peak": 0.0,
+   "best": 0.05235362958530864,
+   "worst": -7.960049999999999e-05,
+   "base": 0.0,
+   "days": 2,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.07,
+   "op": 0.05120355167265492,
+   "ch": 0.0006010875261053168,
+   "lots": {
+    "NG=F": [
+     [
+      0.05120355167265492,
+      0.0006010875261053168,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "NG=F": 0.00031840199999999996
+   },
+   "age": 2,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.005202,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 2
+  },
+  "13": {
+   "ph": 0,
+   "bal": 0.003401676746035035,
+   "peak": 0.0,
+   "best": 0.015406393466574431,
+   "worst": -0.0252688357482,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.06,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "GC=F": 0.0002744178741
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.005304,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 3
+  },
+  "14": {
+   "ph": 0,
+   "bal": 0.060602464146549594,
+   "peak": 0.0,
+   "best": 0.05235362958530864,
+   "worst": -7.960049999999999e-05,
+   "base": 0.0,
+   "days": 2,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.07,
+   "op": 0.05120355167265492,
+   "ch": 0.0006010875261053168,
+   "lots": {
+    "NG=F": [
+     [
+      0.05120355167265492,
+      0.0006010875261053168,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "NG=F": 0.00031840199999999996
+   },
+   "age": 2,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.005202,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 2
+  },
+  "15": {
+   "ph": 0,
+   "bal": 0.013796803395000001,
+   "peak": 0.0,
+   "best": 0.021019425525,
+   "worst": -0.02546166993,
+   "base": 0.0,
+   "days": 4,
+   "good": 0,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.06,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "GC=F": 0.00037083496499999995
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.005304,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "16": {
+   "ph": 0,
+   "bal": 0.0023284214400000024,
+   "peak": 0.0,
+   "best": 0.01567863018,
+   "worst": -0.025010699459999997,
+   "base": 0.0,
+   "days": 4,
+   "good": 0,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.07,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "CL=F": 0.00019379964000000002
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.005202,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "17": {
+   "ph": 0,
+   "bal": -0.003851578559999999,
+   "peak": 0.0,
+   "best": 0.01567863018,
+   "worst": -0.03119069946,
+   "base": 0.0,
+   "days": 4,
+   "good": 0,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "CL=F": 0.00019379964000000002
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.005502000000000001,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "18": {
+   "ph": 0,
+   "bal": 0.02190306429000001,
+   "peak": 0.0,
+   "best": 0.027779389710000005,
+   "worst": -0.018943981559999996,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.12,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "SI=F": 0.0005386420799999999
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.007326,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "19": {
+   "ph": 0,
+   "bal": 0.02190306429000001,
+   "peak": 0.0,
+   "best": 0.027779389710000005,
+   "worst": -0.018943981559999996,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.12,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "SI=F": 0.0005386420799999999
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.007326,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "20": {
+   "ph": 0,
+   "bal": 0.02190306429000001,
+   "peak": 0.0,
+   "best": 0.027779389710000005,
+   "worst": -0.018943981559999996,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.12,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "SI=F": 0.0005386420799999999
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.007326,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "21": {
+   "ph": 0,
+   "bal": 0.02190306429000001,
+   "peak": 0.0,
+   "best": 0.027779389710000005,
+   "worst": -0.018943981559999996,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.12,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "SI=F": 0.0005386420799999999
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.007326,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "22": {
+   "ph": 0,
+   "bal": 0.0015571788888605678,
+   "peak": 0.0,
+   "best": 0.01556111597683369,
+   "worst": -0.025010699459999997,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "CL=F": 0.00019379964000000002
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00465,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 3
+  },
+  "23": {
+   "ph": 0,
+   "bal": 0.013449489992753132,
+   "peak": 0.0,
+   "best": 0.02089007805306447,
+   "worst": -0.02546166993,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "GC=F": 0.00037083496499999995
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00465,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 3
+  },
+  "24": {
+   "ph": 0,
+   "bal": 0.015120108256551096,
+   "peak": 0.0,
+   "best": 0.027599155549090405,
+   "worst": -0.025123981559999998,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "SI=F": 0.0005386420799999999
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00465,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 3
+  },
+  "25": {
+   "ph": 0,
+   "bal": 0.0015571788888605678,
+   "peak": 0.0,
+   "best": 0.01556111597683369,
+   "worst": -0.025010699459999997,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "CL=F": 0.00019379964000000002
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00465,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 3
+  },
+  "26": {
+   "ph": 0,
+   "bal": 0.015120108256551096,
+   "peak": 0.0,
+   "best": 0.027599155549090405,
+   "worst": -0.025123981559999998,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "SI=F": 0.0005386420799999999
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00465,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 3
+  },
+  "27": {
+   "ph": 0,
+   "bal": 0.0015571788888605678,
+   "peak": 0.0,
+   "best": 0.01556111597683369,
+   "worst": -0.025010699459999997,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "CL=F": 0.00019379964000000002
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00465,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 3
+  },
+  "28": {
+   "ph": 0,
+   "bal": 0.008331012755352637,
+   "peak": 0.0,
+   "best": 0.02295545191501697,
+   "worst": -0.0250566513,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "SI=F": 0.0004488684
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00465,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 3
+  },
+  "29": {
+   "ph": 0,
+   "bal": -0.011683446609999999,
+   "peak": 0.0,
+   "best": 0.013848134810000001,
+   "worst": -0.03139444662,
+   "base": 0.0,
+   "days": 4,
+   "good": 1,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "GC=F": 0.00024722331
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.004735,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 1
+  },
+  "30": {
+   "ph": 0,
+   "bal": -0.005062705786666665,
+   "peak": 0.0,
+   "best": 0.010366286946666666,
+   "worst": -0.019141719879999998,
+   "base": 0.0,
+   "days": 4,
+   "good": 1,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": -0.010771999999999999,
+   "ch": 0.00018303299333333333,
+   "lots": {
+    "CL=F": [
+     [
+      -0.00635904,
+      6.459988e-05,
+      2
+     ],
+     [
+      -0.001559593333333333,
+      7.536652666666667e-05,
+      1
+     ],
+     [
+      -0.0028533666666666663,
+      4.3066586666666667e-05,
+      2
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "CL=F": 0.00012919976
+   },
+   "age": 4,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.004735,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 1
+  },
+  "31": {
+   "ph": 0,
+   "bal": -0.005062705786666665,
+   "peak": 0.0,
+   "best": 0.010366286946666666,
+   "worst": -0.019141719879999998,
+   "base": 0.0,
+   "days": 4,
+   "good": 1,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": -0.010771999999999999,
+   "ch": 0.00018303299333333333,
+   "lots": {
+    "CL=F": [
+     [
+      -0.00635904,
+      6.459988e-05,
+      2
+     ],
+     [
+      -0.001559593333333333,
+      7.536652666666667e-05,
+      1
+     ],
+     [
+      -0.0028533666666666663,
+      4.3066586666666667e-05,
+      2
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "CL=F": 0.00012919976
+   },
+   "age": 4,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.004735,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 1
+  },
+  "32": {
+   "ph": 0,
+   "bal": -0.011683446609999999,
+   "peak": 0.0,
+   "best": 0.013848134810000001,
+   "worst": -0.03139444662,
+   "base": 0.0,
+   "days": 4,
+   "good": 1,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "GC=F": 0.00024722331
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.004735,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 1
+  },
+  "33": {
+   "ph": 0,
+   "bal": -0.005062705786666665,
+   "peak": 0.0,
+   "best": 0.010366286946666666,
+   "worst": -0.019141719879999998,
+   "base": 0.0,
+   "days": 4,
+   "good": 1,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": -0.010771999999999999,
+   "ch": 0.00018303299333333333,
+   "lots": {
+    "CL=F": [
+     [
+      -0.00635904,
+      6.459988e-05,
+      2
+     ],
+     [
+      -0.001559593333333333,
+      7.536652666666667e-05,
+      1
+     ],
+     [
+      -0.0028533666666666663,
+      4.3066586666666667e-05,
+      2
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "CL=F": 0.00012919976
+   },
+   "age": 4,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.004735,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 1
+  },
+  "34": {
+   "ph": 0,
+   "bal": -0.011683446609999999,
+   "peak": 0.0,
+   "best": 0.013848134810000001,
+   "worst": -0.03139444662,
+   "base": 0.0,
+   "days": 4,
+   "good": 1,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "GC=F": 0.00024722331
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.004735,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 1
+  },
+  "35": {
+   "ph": 0,
+   "bal": 0.0011973361625000067,
+   "peak": 0.0,
+   "best": 0.0175161879375,
+   "worst": -0.031518058275,
+   "base": 0.0,
+   "days": 2,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "GC=F": 0.0003090291375
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.006245,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "36": {
+   "ph": 0,
+   "bal": 0.0011973361625000067,
+   "peak": 0.0,
+   "best": 0.0175161879375,
+   "worst": -0.031518058275,
+   "base": 0.0,
+   "days": 2,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "GC=F": 0.0003090291375
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.006245,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "37": {
+   "ph": 0,
+   "bal": -0.011187304830000001,
+   "peak": 0.0,
+   "best": 0.00570473067,
+   "worst": -0.015533175120000003,
+   "base": 0.0,
+   "days": 4,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": -0.007505702103421391,
+   "ch": -2.7687075737856505e-05,
+   "lots": {
+    "BTC-USD": [
+     [
+      -0.0001224899999999994,
+      -2.6056529999999992e-05,
+      0
+     ]
+    ],
+    "ETH-USD": [
+     [
+      -0.007383212103421391,
+      -1.630545737856513e-06,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "BTC-USD": 8.130606e-05,
+    "ETH-USD": 7.692333e-05
+   },
+   "age": 4,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00749,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "38": {
+   "ph": 0,
+   "bal": -0.011187304830000001,
+   "peak": 0.0,
+   "best": 0.00570473067,
+   "worst": -0.015533175120000003,
+   "base": 0.0,
+   "days": 4,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": -0.007505702103421391,
+   "ch": -2.7687075737856505e-05,
+   "lots": {
+    "BTC-USD": [
+     [
+      -0.0001224899999999994,
+      -2.6056529999999992e-05,
+      0
+     ]
+    ],
+    "ETH-USD": [
+     [
+      -0.007383212103421391,
+      -1.630545737856513e-06,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "BTC-USD": 8.130606e-05,
+    "ETH-USD": 7.692333e-05
+   },
+   "age": 4,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00749,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "39": {
+   "ph": 0,
+   "bal": 0.0,
+   "peak": 0.0,
+   "best": 0.0,
+   "worst": 0.0,
+   "base": 0.0,
+   "days": 0,
+   "good": 0,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": false,
+   "next": 5,
+   "tries": 0,
+   "floor": 0.0,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {},
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.0,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "40": {
+   "ph": 0,
+   "bal": 0.0,
+   "peak": 0.0,
+   "best": 0.0,
+   "worst": 0.0,
+   "base": 0.0,
+   "days": 0,
+   "good": 0,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": false,
+   "next": 5,
+   "tries": 0,
+   "floor": 0.0,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {},
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.0,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "41": {
+   "ph": 0,
+   "bal": -0.006922838012500002,
+   "peak": 0.0,
+   "best": 0.011828797575000001,
+   "worst": -0.031778164225,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "BTC-USD": 7.39146e-05,
+    "ETH-USD": 6.99303e-05,
+    "GC=F": 0.0003090291375
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.0066,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "42": {
+   "ph": 0,
+   "bal": 0.009543064290000007,
+   "peak": 0.0,
+   "best": 0.027779389710000005,
+   "worst": -0.03130398156,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "SI=F": 0.0005386420799999999
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00778,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "43": {
+   "ph": 0,
+   "bal": 0.0011973361625000067,
+   "peak": 0.0,
+   "best": 0.0175161879375,
+   "worst": -0.031518058275,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "GC=F": 0.0003090291375
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00778,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "44": {
+   "ph": 1,
+   "bal": 0.0,
+   "peak": 0.0,
+   "best": 0.0,
+   "worst": 0.0,
+   "base": 0.0,
+   "days": 0,
+   "good": 0,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "6E=F": 0.00035551520999999996,
+    "6B=F": 0.00044043606,
+    "6J=F": 0.0004994332199999999,
+    "6A=F": 0.00031179608999999995
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 5,
+   "since": 5,
+   "begun": 0,
+   "fee": 0.00549,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 2
+  },
+  "45": {
+   "ph": 1,
+   "bal": 0.0,
+   "peak": 0.0,
+   "best": 0.0,
+   "worst": 0.0,
+   "base": 0.0,
+   "days": 0,
+   "good": 0,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "6E=F": 0.00035551520999999996,
+    "6B=F": 0.00044043606,
+    "6J=F": 0.0004994332199999999,
+    "6A=F": 0.00031179608999999995
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 5,
+   "since": 5,
+   "begun": 0,
+   "fee": 0.00549,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 2
+  },
+  "46": {
+   "ph": 0,
+   "bal": 0.0015571788888605678,
+   "peak": 0.0,
+   "best": 0.01556111597683369,
+   "worst": -0.025010699459999997,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "CL=F": 0.00019379964000000002
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00497,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 3
+  },
+  "47": {
+   "ph": 0,
+   "bal": 0.013449489992753132,
+   "peak": 0.0,
+   "best": 0.02089007805306447,
+   "worst": -0.02546166993,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "GC=F": 0.00037083496499999995
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00497,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 3
+  },
+  "48": {
+   "ph": 0,
+   "bal": 0.0015571788888605678,
+   "peak": 0.0,
+   "best": 0.01556111597683369,
+   "worst": -0.025010699459999997,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "CL=F": 0.00019379964000000002
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00497,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 3
+  },
+  "49": {
+   "ph": 0,
+   "bal": 0.0015571788888605678,
+   "peak": 0.0,
+   "best": 0.01556111597683369,
+   "worst": -0.025010699459999997,
+   "base": 0.0,
+   "days": 4,
+   "good": 3,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "CL=F": 0.00019379964000000002
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00497,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 3
+  },
+  "50": {
+   "ph": 0,
+   "bal": -0.005656577479917428,
+   "peak": 0.0,
+   "best": 0.010380766815851868,
+   "worst": -0.025090834995000002,
+   "base": 0.0,
+   "days": 4,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "GC=F": 0.00018541748249999997
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00497,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 2
+  },
+  "51": {
+   "ph": 0,
+   "bal": 0.0603017472988581,
+   "peak": 0.0,
+   "best": 0.05222488203487812,
+   "worst": -0.00011940074999999999,
+   "base": 0.0,
+   "days": 2,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.04504859779024326,
+   "ch": 0.0007468504913851531,
+   "lots": {
+    "NG=F": [
+     [
+      0.04504859779024326,
+      0.0007468504913851531,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "NG=F": 0.00035820224999999993
+   },
+   "age": 2,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00769,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 2
+  },
+  "52": {
+   "ph": 0,
+   "bal": 0.05021118690040422,
+   "peak": 0.0,
+   "best": 0.043502357534878126,
+   "worst": -9.950062499999999e-05,
+   "base": 0.0,
+   "days": 2,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.03481704955699605,
+   "ch": 0.000605862656591825,
+   "lots": {
+    "NG=F": [
+     [
+      0.03481704955699605,
+      0.000605862656591825,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "NG=F": 0.000298501875
+   },
+   "age": 2,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00769,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 2
+  },
+  "53": {
+   "ph": 0,
+   "bal": 0.05735042685446087,
+   "peak": 0.0,
+   "best": 0.018418720759306336,
+   "worst": 0.0,
+   "base": 0.0,
+   "days": 4,
+   "good": 4,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.1,
+   "op": 0.058910426854460865,
+   "ch": 0.00156,
+   "lots": {
+    "6E=F": [
+     [
+      0.020986022616077155,
+      0.000345078664153595,
+      0
+     ]
+    ],
+    "6B=F": [
+     [
+      0.016755769908568703,
+      0.00042750656780584045,
+      0
+     ]
+    ],
+    "6J=F": [
+     [
+      0.013566588765028507,
+      0.00048477180031630297,
+      0
+     ]
+    ],
+    "6A=F": [
+     [
+      0.007602045564786504,
+      0.0003026429677242615,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "6E=F": 0.00013272256313599806,
+    "6B=F": 0.0001644256030022463,
+    "6J=F": 0.00018645069242934726,
+    "6A=F": 0.00011640114143240826
+   },
+   "age": 4,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00782275,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "54": {
+   "ph": 0,
+   "bal": -0.0017756281836319825,
+   "peak": 0.011679108304000003,
+   "best": 0.007207391928368016,
+   "worst": -0.012467728416,
+   "base": 0.0,
+   "days": 4,
+   "good": 1,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.038320891696,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "SI=F": 0.00014363788799999998
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00999,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 1,
+   "extra": 1
+  },
+  "55": {
+   "ph": 0,
+   "bal": 0.012052546327962974,
+   "peak": 0.014617632427962974,
+   "best": 0.010391272627962975,
+   "worst": -1.59201e-05,
+   "base": 0.0,
+   "days": 2,
+   "good": 1,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.03538236757203703,
+   "op": 0.004668447518958349,
+   "ch": 0.00011590119099537223,
+   "lots": {
+    "NG=F": [
+     [
+      0.004668447518958349,
+      0.00011590119099537223,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "NG=F": 6.36804e-05
+   },
+   "age": 2,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00999,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 1,
+   "extra": 1
+  },
+  "56": {
+   "ph": 0,
+   "bal": -0.0022544213780000006,
+   "peak": 0.006055599040000002,
+   "best": 0.0018925019800000004,
+   "worst": -0.006209032948000001,
+   "base": 0.0,
+   "days": 4,
+   "good": 0,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.043944400960000005,
+   "op": -0.001510024280456186,
+   "ch": 0.00021171733521155496,
+   "lots": {
+    "BTC-USD": [
+     [
+      -1.633199999999998e-05,
+      4.0630220000000004e-05,
+      0
+     ]
+    ],
+    "ETH-USD": [
+     [
+      -0.0009844282804561855,
+      3.445511721155493e-05,
+      0
+     ]
+    ],
+    "GC=F": [
+     [
+      -0.0005092640000000006,
+      0.000136631998,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "BTC-USD": 1.971056e-05,
+    "ETH-USD": 1.8648080000000004e-05,
+    "GC=F": 4.9444662e-05
+   },
+   "age": 4,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.00999,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 1,
+   "extra": 0
+  },
+  "57": {
+   "ph": 0,
+   "bal": -0.005011503374500002,
+   "peak": 0.0,
+   "best": 0.0025289216505,
+   "worst": -0.006899773468000001,
+   "base": 0.0,
+   "days": 4,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.08,
+   "op": -0.003327527932516816,
+   "ch": 1.2184349703593244e-05,
+   "lots": {
+    "BTC-USD": [
+     [
+      -5.4303899999999885e-05,
+      1.1023705000000059e-06,
+      0
+     ]
+    ],
+    "ETH-USD": [
+     [
+      -0.0032732240325168164,
+      1.1081979203593238e-05,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "BTC-USD": 4.9153209e-05,
+    "ETH-USD": 4.65036495e-05
+   },
+   "age": 4,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.006495,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "58": {
+   "ph": 0,
+   "bal": -0.004959705141300002,
+   "peak": 0.0,
+   "best": 0.0025290972637,
+   "worst": -0.006886374303200001,
+   "base": 0.0,
+   "days": 4,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": false,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.07,
+   "op": -0.003327527932516816,
+   "ch": -1.2274603577116387e-05,
+   "lots": {
+    "BTC-USD": [
+     [
+      -5.4303899999999885e-05,
+      -1.15517283e-05,
+      0
+     ]
+    ],
+    "ETH-USD": [
+     [
+      -0.0032732240325168164,
+      -7.228752771163877e-07,
+      0
+     ]
+    ]
+   },
+   "tally": {},
+   "exit": {
+    "BTC-USD": 3.6045686600000004e-05,
+    "ETH-USD": 3.4102676300000004e-05,
+    "^GSPC": 0.0,
+    "^NDX": 0.0
+   },
+   "age": 4,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.0135,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  },
+  "59": {
+   "ph": 0,
+   "bal": -0.019497564702814503,
+   "peak": 0.0,
+   "best": 0.00873108345,
+   "worst": -0.0163438995128145,
+   "base": 0.0,
+   "days": 4,
+   "good": 2,
+   "npay": 0,
+   "taken": 0.0,
+   "due": -1,
+   "flat": true,
+   "strikes": 0,
+   "lock": false,
+   "df": 0.0,
+   "hold": false,
+   "held": 0,
+   "waited": 0,
+   "act": true,
+   "next": 0,
+   "tries": 1,
+   "floor": -0.07,
+   "op": 0.0,
+   "ch": 0.0,
+   "lots": {},
+   "tally": {},
+   "exit": {
+    "^GSPC": 0.0,
+    "^NDX": 0.0,
+    "SI=F": 0.0005386420799999999
+   },
+   "age": 0,
+   "asked": 0.0,
+   "froz": 0,
+   "since": 0,
+   "begun": 0,
+   "fee": 0.0088,
+   "paid": 0.0,
+   "first": -1,
+   "breaches": 0,
+   "funded": 0,
+   "extra": 0
+  }
+ },
+ "range_sources": {
+  "f633fd7de8b1c7ad": {
+   "start": "2026-12-28",
+   "horizon_days": 360,
+   "payout_days": 10,
+   "main_book": "P",
+   "history_from": "2021-12-01",
+   "hours_tolerance": 0.004,
+   "borrowed": {
+    "c450f/book_logger.py": "0ff423fb5773aedc",
+    "c348f/book_logger.py": "9fd71dcd7fc86e9a"
+   },
+   "classes": [
+    "crypto",
+    "index",
+    "metal",
+    "fx",
+    "energy",
+    "rates"
+   ],
+   "slip": [
+    0.0005,
+    0.0002,
+    0.0002,
+    0.0001,
+    0.0004,
+    0.0001
+   ],
+   "coin": {
+    "scale": 0.01246875,
+    "cap": 1.4
+   },
+   "index": {
+    "night_long": 0.00015
+   },
+   "class_cap": {
+    "metal": 2.0,
+    "fx": 6.0,
+    "energy": 1.5
+   },
+   "parts": {
+    "XI": {
+     "X": 1.0,
+     "I": 1.0
+    },
+    "I>06_fx_trend_fair*1": {
+     "I": 1.0,
+     "idle|06_fx_trend_fair": 1.0
+    },
+    "I>06_gas_trend*1": {
+     "I": 1.0,
+     "idle|06_gas_trend": 1.0
+    },
+    "I>06_gold_trend*1": {
+     "I": 1.0,
+     "idle|06_gold_trend": 1.0
+    },
+    "I>06_oil_trend*1": {
+     "I": 1.0,
+     "idle|06_oil_trend": 1.0
+    },
+    "I>06_silver_trend*1": {
+     "I": 1.0,
+     "idle|06_silver_trend": 1.0
+    },
+    "I~06_fx_trend_fair*1": {
+     "I": 1.0,
+     "06_fx_trend_fair": 1.0
+    },
+    "I~06_gold_trend*0.5": {
+     "I": 1.0,
+     "06_gold_trend": 0.5
+    },
+    "I~06_gold_trend*1": {
+     "I": 1.0,
+     "06_gold_trend": 1.0
+    },
+    "I~06_oil_trend*1": {
+     "I": 1.0,
+     "06_oil_trend": 1.0
+    },
+    "I~06_silver_trend*1": {
+     "I": 1.0,
+     "06_silver_trend": 1.0
+    },
+    "X~06_gold_trend*1": {
+     "X": 1.0,
+     "06_gold_trend": 1.0
+    }
+   },
+   "limits": {
+    "AquaFunded": [
+     400000,
+     0,
+     0,
+     0
+    ],
+    "Atlas Funded": [
+     400000,
+     0,
+     0,
+     0
+    ],
+    "Blue Guardian": [
+     400000,
+     0,
+     0,
+     0
+    ],
+    "City Traders Imperium": [
+     200000,
+     200000,
+     200000,
+     0
+    ],
+    "Crypto Fund Trader": [
+     300000,
+     0,
+     0,
+     10000
+    ],
+    "FTMO US": [
+     400000,
+     400000,
+     400000,
+     0
+    ],
+    "FunderPro": [
+     200000,
+     200000,
+     200000,
+     0
+    ],
+    "FundingPips": [
+     400000,
+     400000,
+     400000,
+     0
+    ],
+    "Goat Funded Trader": [
+     400000,
+     0,
+     0,
+     0
+    ],
+    "Hypernova": [
+     200000,
+     200000,
+     200000,
+     10000
+    ],
+    "HyroTrader": [
+     200000,
+     400000,
+     0,
+     0
+    ],
+    "Lark Funding": [
+     200000,
+     0,
+     0,
+     10000
+    ],
+    "Propr": [
+     300000,
+     200000,
+     0,
+     0
+    ],
+    "SFX Funded": [
+     500000,
+     0,
+     0,
+     0
+    ],
+    "Velotrade": [
+     200000,
+     0,
+     0,
+     0
+    ]
+   },
+   "queue": [
+    "Atlas Funded"
+   ],
+   "rule_names": [
+    "fee",
+    "steps",
+    "target1",
+    "target2",
+    "target3",
+    "loss_eval",
+    "loss_funded",
+    "type_eval",
+    "lock_eval",
+    "daily_limit",
+    "split",
+    "first_wait",
+    "cycle_wait",
+    "min_days",
+    "ask",
+    "cap",
+    "refund_at",
+    "floor_to_start",
+    "keep",
+    "tries",
+    "size_eval",
+    "size_funded",
+    "cost_multiple",
+    "refusal",
+    "stop_share",
+    "cons_eval",
+    "cons_funded",
+    "good_days",
+    "good_size",
+    "start_day",
+    "activation",
+    "monthly",
+    "breach_wait",
+    "max_payouts",
+    "type_funded",
+    "lock_funded",
+    "last_day",
+    "total_cap",
+    "take",
+    "daycap_funded",
+    "min_new",
+    "payout_steps",
+    "limit_from",
+    "reopen_eval",
+    "stop_open_loss",
+    "firm_open_loss",
+    "strikes",
+    "good_mode",
+    "good_eval",
+    "good_first",
+    "cap_first",
+    "forfeit",
+    "late",
+    "ruin_jump",
+    "stop_share_funded",
+    "reopen_funded",
+    "strike_split",
+    "close_eval",
+    "late_funded",
+    "close_funded",
+    "lock_target",
+    "coast",
+    "cap_step",
+    "daily_funded",
+    "strikes_eval",
+    "cap_max",
+    "reanchor",
+    "win_ge_loss",
+    "pay_fee",
+    "best_for_life",
+    "award",
+    "weekdays",
+    "open_days",
+    "day_rule",
+    "markets_eval",
+    "markets_funded"
+   ],
+   "futures": {
+    "CL=F": {
+     "name": "crude oil",
+     "unit": "barrels",
+     "cls": "energy",
+     "settle": 14,
+     "extra": 0.0,
+     "roll": "CL",
+     "open_share": 1.0
+    },
+    "BZ=F": {
+     "name": "Brent oil",
+     "unit": "barrels",
+     "cls": "energy",
+     "settle": 14,
+     "extra": 0.0,
+     "roll": null,
+     "open_share": 1.0
+    },
+    "NG=F": {
+     "name": "natural gas",
+     "unit": "million BTU",
+     "cls": "energy",
+     "settle": 14,
+     "extra": 0.0004,
+     "roll": "NG",
+     "open_share": 1.0
+    },
+    "GC=F": {
+     "name": "gold",
+     "unit": "ounces",
+     "cls": "metal",
+     "settle": 13,
+     "extra": 0.0,
+     "roll": null,
+     "open_share": 1.0
+    },
+    "SI=F": {
+     "name": "silver",
+     "unit": "ounces",
+     "cls": "metal",
+     "settle": 13,
+     "extra": 0.00025,
+     "roll": null,
+     "open_share": 0.4
+    },
+    "HG=F": {
+     "name": "copper",
+     "unit": "pounds",
+     "cls": "metal",
+     "settle": 13,
+     "extra": 0.00025,
+     "roll": null,
+     "open_share": 0.4
+    },
+    "6E=F": {
+     "name": "euro",
+     "unit": "EUR",
+     "cls": "fx",
+     "settle": 15,
+     "extra": 3e-05,
+     "roll": "FX",
+     "open_share": 1.0
+    },
+    "6B=F": {
+     "name": "British pound",
+     "unit": "GBP",
+     "cls": "fx",
+     "settle": 15,
+     "extra": 3e-05,
+     "roll": "FX",
+     "open_share": 1.0
+    },
+    "6J=F": {
+     "name": "Japanese yen",
+     "unit": "JPY",
+     "cls": "fx",
+     "settle": 15,
+     "extra": 3e-05,
+     "roll": "FX",
+     "open_share": 1.0
+    },
+    "6A=F": {
+     "name": "Australian dollar",
+     "unit": "AUD",
+     "cls": "fx",
+     "settle": 15,
+     "extra": 3e-05,
+     "roll": "FX",
+     "open_share": 1.0
+    }
+   },
+   "trends": {
+    "06_oil_trend": {
+     "k": 1.2794801526108877,
+     "legs": {
+      "CL=F": 1.0
+     }
+    },
+    "06_gas_trend": {
+     "k": 1.3436321020707083,
+     "legs": {
+      "NG=F": 1.0
+     }
+    },
+    "06_gold_trend": {
+     "k": 1.2980486704617349,
+     "legs": {
+      "GC=F": 1.0
+     }
+    },
+    "06_silver_trend": {
+     "k": 1.291731289687869,
+     "legs": {
+      "SI=F": 1.0
+     }
+    },
+    "06_copper_trend": {
+     "k": 1.3640496761845633,
+     "legs": {
+      "HG=F": 1.0
+     }
+    },
+    "06_fx_trend_fair": {
+     "k": 2.1876504773741474,
+     "legs": {
+      "6E=F": 0.25,
+      "6B=F": 0.25,
+      "6J=F": 0.25,
+      "6A=F": 0.25
+     }
+    }
+   },
+   "rates": {
+    "from": [
+     2021,
+     12
+    ],
+    "USD": [
+     0.06,
+     0.1495,
+     0.3258,
+     0.4435,
+     0.763,
+     0.9833,
+     1.4948,
+     2.2325,
+     2.6309,
+     3.1267,
+     3.717,
+     4.1515,
+     4.2524,
+     4.5375,
+     4.6547,
+     4.6917,
+     4.9245,
+     5.1355,
+     5.1581,
+     5.254,
+     5.2965,
+     5.3195,
+     5.3352,
+     5.27,
+     5.2415,
+     5.2248,
+     5.2385,
+     5.239,
+     5.2414,
+     5.2527,
+     5.2442,
+     5.1995,
+     5.0473,
+     4.722,
+     4.5105,
+     4.4184,
+     4.2705,
+     4.21,
+     4.2158,
+     4.1995,
+     4.209,
+     4.2471,
+     4.2335,
+     4.2477,
+     4.1238,
+     3.9176,
+     3.8177,
+     3.7789,
+     3.5905,
+     3.5655,
+     3.6016,
+     3.6127,
+     3.6095,
+     3.5995,
+     3.6624,
+     3.7309,
+     3.7248,
+     3.9424,
+     4.0505
+    ],
+    "6E=F": [
+     -0.582,
+     -0.5601,
+     -0.5315,
+     -0.4954,
+     -0.4479,
+     -0.3857,
+     -0.2392,
+     0.0366,
+     0.3947,
+     1.0109,
+     1.4277,
+     1.8252,
+     2.0635,
+     2.3449,
+     2.6404,
+     2.9106,
+     3.167,
+     3.3664,
+     3.5359,
+     3.6718,
+     3.7803,
+     3.88,
+     3.9676,
+     3.9716,
+     3.9331,
+     3.9253,
+     3.9232,
+     3.9224,
+     3.8864,
+     3.8137,
+     3.7245,
+     3.6848,
+     3.5476,
+     3.4337,
+     3.1666,
+     3.0068,
+     2.8161,
+     2.7031,
+     2.525,
+     2.4424,
+     2.2482,
+     2.0913,
+     1.9836,
+     1.9863,
+     2.0211,
+     2.0273,
+     2.0344,
+     2.0417,
+     2.0458,
+     2.0277
+    ],
+    "6B=F": [
+     0.16,
+     0.53,
+     0.81,
+     0.99,
+     1.13,
+     1.31,
+     1.57,
+     1.84,
+     2.23,
+     2.91,
+     3.39,
+     3.52,
+     3.78,
+     4.01,
+     4.21,
+     4.33,
+     4.52,
+     4.73,
+     5.09,
+     5.49,
+     5.53,
+     5.52,
+     5.4,
+     5.36,
+     5.22,
+     5.2,
+     5.21,
+     5.2,
+     5.18,
+     5.16,
+     5.16,
+     5.09,
+     4.91,
+     4.84,
+     4.75,
+     4.68,
+     4.64,
+     4.55,
+     4.44,
+     4.39,
+     4.26,
+     4.19,
+     4.15,
+     4.05,
+     3.98,
+     3.97,
+     3.93,
+     3.84,
+     3.75,
+     3.71
+    ],
+    "6J=F": [
+     -0.049,
+     -0.049,
+     -0.049,
+     -0.049,
+     -0.049,
+     -0.049,
+     0.005,
+     -0.031,
+     -0.02,
+     -0.016,
+     -0.016,
+     -0.016,
+     -0.015,
+     -0.006,
+     0.001,
+     -0.008,
+     -0.001,
+     -0.019,
+     -0.003,
+     -0.003,
+     -0.003,
+     0.024,
+     -0.012,
+     0.024,
+     0.052,
+     0.025,
+     0.027,
+     0.109,
+     0.109,
+     0.129,
+     0.149,
+     0.166,
+     0.255,
+     0.256,
+     0.256,
+     0.362,
+     0.386,
+     0.7673,
+     0.7918,
+     0.8209,
+     0.7836,
+     0.7754,
+     0.7727,
+     0.7727,
+     0.7727,
+     0.8182,
+     0.8091,
+     0.8064,
+     1.0727,
+     1.1164,
+     1.2291,
+     1.2688,
+     1.2418,
+     1.2741,
+     1.412,
+     1.4585,
+     1.5599
+    ],
+    "6A=F": [
+     0.06,
+     0.07,
+     0.07,
+     0.17,
+     0.41,
+     1.0,
+     1.6,
+     2.07,
+     2.31,
+     2.76,
+     2.95,
+     3.06,
+     3.17,
+     3.32,
+     3.46,
+     3.64,
+     3.66,
+     3.9,
+     4.25,
+     4.3,
+     4.15,
+     4.13,
+     4.21,
+     4.38,
+     4.35,
+     4.35,
+     4.34,
+     4.35,
+     4.37,
+     4.36,
+     4.39,
+     4.46,
+     4.38,
+     4.42,
+     4.41,
+     4.42,
+     4.44,
+     4.33,
+     4.17,
+     4.12,
+     4.02,
+     3.78,
+     3.69,
+     3.68,
+     3.61,
+     3.58,
+     3.56,
+     3.65,
+     3.71,
+     3.77,
+     3.96,
+     4.19,
+     4.34,
+     4.43,
+     4.46,
+     4.48,
+     4.51
+    ]
+   },
+   "books": {
+    "P": 2,
+    "P2": 2,
+    "F": 55
+   },
+   "accounts": [
+    {
+     "id": 1,
+     "slot": "FundingPips 1-Step 100K",
+     "firm": "FundingPips",
+     "strategy": "I>06_silver_trend*1//I~06_silver_trend*1@3",
+     "trade": [
+      "I>06_silver_trend*1",
+      "I~06_silver_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.05,
+     "tries": 3,
+     "books": [
+      "P"
+     ],
+     "account": 100000.0,
+     "list_price": 732.6,
+     "sale_price": 571.4,
+     "haircut": {
+      "base": 0.8029,
+      "zero": 0.7469
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.0,
+      "index": 5.0,
+      "metal": 5.0,
+      "energy": 5.0,
+      "fx": 30.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.007326,
+      "steps": 1.0,
+      "target1": 0.12,
+      "loss_eval": 0.12,
+      "loss_funded": 0.12,
+      "lock_eval": 9.0,
+      "daily_limit": 0.03,
+      "split": 0.8,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "ask": 0.05,
+      "cap": 90000.0,
+      "tries": 3.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "min_new": 0.01,
+      "limit_from": 2.0,
+      "reopen_eval": 0.009,
+      "strikes": 1.0,
+      "reopen_funded": 0.009,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "pay_fee": 0.0001,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 2,
+     "slot": "Atlas 2-Step 200K",
+     "firm": "Atlas Funded",
+     "strategy": "I>06_gas_trend*1//I>06_gas_trend*1@2.22",
+     "trade": [
+      "I>06_gas_trend*1",
+      "I>06_gas_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 3,
+     "books": [
+      "P"
+     ],
+     "account": 200000.0,
+     "list_price": 917.0,
+     "sale_price": 917.0,
+     "haircut": {
+      "base": 0.86,
+      "zero": 0.8
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.004585,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.05,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.9,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 45000.0,
+      "tries": 3.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 5.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.015,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "weekdays": 1.0,
+      "day_rule": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 3,
+     "slot": "Atlas 1-Step 200K",
+     "firm": "Atlas Funded",
+     "strategy": "06_gas_trend//I>06_silver_trend*1@2.22",
+     "trade": [
+      "06_gas_trend",
+      "I>06_silver_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "P2"
+     ],
+     "account": 200000.0,
+     "list_price": 867.0,
+     "sale_price": 867.0,
+     "haircut": {
+      "base": 0.8,
+      "zero": 0.7469
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.004335,
+      "steps": 1.0,
+      "target1": 0.1,
+      "loss_eval": 0.07,
+      "loss_funded": 0.07,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.9,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 45000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 5.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "weekdays": 1.0,
+      "day_rule": 1.0,
+      "markets_eval": 1.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 4,
+     "slot": "Atlas 2-Step 200K",
+     "firm": "Atlas Funded",
+     "strategy": "I>06_gas_trend*1//I>06_gas_trend*1@2.22",
+     "trade": [
+      "I>06_gas_trend*1",
+      "I>06_gas_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 3,
+     "books": [
+      "P2"
+     ],
+     "account": 200000.0,
+     "list_price": 917.0,
+     "sale_price": 917.0,
+     "haircut": {
+      "base": 0.86,
+      "zero": 0.8
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.004585,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.05,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.9,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 45000.0,
+      "tries": 3.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 5.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.015,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "weekdays": 1.0,
+      "day_rule": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 5,
+     "slot": "Atlas 1-Step 200K +split",
+     "firm": "Atlas Funded",
+     "strategy": "I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22",
+     "trade": [
+      "I>06_gas_trend*1",
+      "I~06_fx_trend_fair*1"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1040.4,
+     "sale_price": 1040.4,
+     "haircut": {
+      "base": 0.8309,
+      "zero": 0.773
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.005202,
+      "steps": 1.0,
+      "target1": 0.1,
+      "loss_eval": 0.07,
+      "loss_funded": 0.07,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 1.0,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 45000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 5.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "weekdays": 1.0,
+      "day_rule": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 6.0
+     }
+    },
+    {
+     "id": 6,
+     "slot": "Atlas 1-Step 200K +split",
+     "firm": "Atlas Funded",
+     "strategy": "I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22",
+     "trade": [
+      "I>06_gas_trend*1",
+      "I~06_fx_trend_fair*1"
+     ],
+     "size": 3.0,
+     "ask": 0.05,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1040.4,
+     "sale_price": 1040.4,
+     "haircut": {
+      "base": 0.8309,
+      "zero": 0.773
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.005202,
+      "steps": 1.0,
+      "target1": 0.1,
+      "loss_eval": 0.07,
+      "loss_funded": 0.07,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 1.0,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.05,
+      "cap": 45000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 5.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "weekdays": 1.0,
+      "day_rule": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 6.0
+     }
+    },
+    {
+     "id": 7,
+     "slot": "Atlas 1-Step Pro 200K",
+     "firm": "Atlas Funded",
+     "strategy": "I>06_gold_trend*1//I~06_fx_trend_fair*1@2.22",
+     "trade": [
+      "I>06_gold_trend*1",
+      "I~06_fx_trend_fair*1"
+     ],
+     "size": 2.5,
+     "ask": 0.05,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 884.0,
+     "sale_price": 884.0,
+     "haircut": {
+      "base": 0.8309,
+      "zero": 0.773
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00442,
+      "steps": 1.0,
+      "target1": 0.08,
+      "loss_eval": 0.06,
+      "loss_funded": 0.06,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.9,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.05,
+      "cap": 45000.0,
+      "tries": 8.0,
+      "size_eval": 2.5,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "daily_funded": 0.04,
+      "weekdays": 1.0,
+      "day_rule": 2.0,
+      "markets_eval": 3.0,
+      "markets_funded": 6.0
+     }
+    },
+    {
+     "id": 8,
+     "slot": "Atlas 1-Step 200K +split",
+     "firm": "Atlas Funded",
+     "strategy": "06_gas_trend//I~06_fx_trend_fair*1@2.22",
+     "trade": [
+      "06_gas_trend",
+      "I~06_fx_trend_fair*1"
+     ],
+     "size": 3.0,
+     "ask": 0.05,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1040.4,
+     "sale_price": 1040.4,
+     "haircut": {
+      "base": 0.8,
+      "zero": 0.773
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.005202,
+      "steps": 1.0,
+      "target1": 0.1,
+      "loss_eval": 0.07,
+      "loss_funded": 0.07,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 1.0,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.05,
+      "cap": 45000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 5.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "weekdays": 1.0,
+      "day_rule": 1.0,
+      "markets_eval": 1.0,
+      "markets_funded": 6.0
+     }
+    },
+    {
+     "id": 9,
+     "slot": "Atlas 1-Step 200K +split",
+     "firm": "Atlas Funded",
+     "strategy": "I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22",
+     "trade": [
+      "I>06_gas_trend*1",
+      "I~06_fx_trend_fair*1"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1040.4,
+     "sale_price": 1040.4,
+     "haircut": {
+      "base": 0.8309,
+      "zero": 0.773
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.005202,
+      "steps": 1.0,
+      "target1": 0.1,
+      "loss_eval": 0.07,
+      "loss_funded": 0.07,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 1.0,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 45000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 5.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "weekdays": 1.0,
+      "day_rule": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 6.0
+     }
+    },
+    {
+     "id": 10,
+     "slot": "Atlas 1-Step Pro 200K +days",
+     "firm": "Atlas Funded",
+     "strategy": "I>06_oil_trend*1//I~06_fx_trend_fair*1@2.22",
+     "trade": [
+      "I>06_oil_trend*1",
+      "I~06_fx_trend_fair*1"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1060.8,
+     "sale_price": 1060.8,
+     "haircut": {
+      "base": 0.8297,
+      "zero": 0.7718
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.005304,
+      "steps": 1.0,
+      "target1": 0.08,
+      "loss_eval": 0.06,
+      "loss_funded": 0.06,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.9,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "ask": 0.03,
+      "cap": 45000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "daily_funded": 0.04,
+      "weekdays": 1.0,
+      "day_rule": 2.0,
+      "markets_eval": 3.0,
+      "markets_funded": 6.0
+     }
+    },
+    {
+     "id": 11,
+     "slot": "Atlas 2-Step 200K +days",
+     "firm": "Atlas Funded",
+     "strategy": "I>06_oil_trend*1//I~06_fx_trend_fair*1@3",
+     "trade": [
+      "I>06_oil_trend*1",
+      "I~06_fx_trend_fair*1"
+     ],
+     "size": 3.0,
+     "ask": 0.05,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1100.4,
+     "sale_price": 1100.4,
+     "haircut": {
+      "base": 0.8297,
+      "zero": 0.7718
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.005502000000000001,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.05,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.9,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "ask": 0.05,
+      "cap": 45000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 5.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.015,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "weekdays": 1.0,
+      "day_rule": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 6.0
+     }
+    },
+    {
+     "id": 12,
+     "slot": "Atlas 1-Step 200K +split",
+     "firm": "Atlas Funded",
+     "strategy": "I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22",
+     "trade": [
+      "I>06_gas_trend*1",
+      "I~06_fx_trend_fair*1"
+     ],
+     "size": 3.0,
+     "ask": 0.05,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1040.4,
+     "sale_price": 1040.4,
+     "haircut": {
+      "base": 0.8309,
+      "zero": 0.773
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.005202,
+      "steps": 1.0,
+      "target1": 0.1,
+      "loss_eval": 0.07,
+      "loss_funded": 0.07,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 1.0,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.05,
+      "cap": 45000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 5.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "weekdays": 1.0,
+      "day_rule": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 6.0
+     }
+    },
+    {
+     "id": 13,
+     "slot": "Atlas 1-Step Pro 200K +split",
+     "firm": "Atlas Funded",
+     "strategy": "I~06_gold_trend*1//I~06_silver_trend*1@2.22",
+     "trade": [
+      "I~06_gold_trend*1",
+      "I~06_silver_trend*1"
+     ],
+     "size": 2.22,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1060.8,
+     "sale_price": 1060.8,
+     "haircut": {
+      "base": 0.8029,
+      "zero": 0.7469
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.005304,
+      "steps": 1.0,
+      "target1": 0.08,
+      "loss_eval": 0.06,
+      "loss_funded": 0.06,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 1.0,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.015,
+      "cap": 45000.0,
+      "tries": 8.0,
+      "size_eval": 2.22,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "daily_funded": 0.04,
+      "weekdays": 1.0,
+      "day_rule": 2.0,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 14,
+     "slot": "Atlas 1-Step 200K +split",
+     "firm": "Atlas Funded",
+     "strategy": "I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22",
+     "trade": [
+      "I>06_gas_trend*1",
+      "I~06_fx_trend_fair*1"
+     ],
+     "size": 3.0,
+     "ask": 0.05,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1040.4,
+     "sale_price": 1040.4,
+     "haircut": {
+      "base": 0.8309,
+      "zero": 0.773
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.005202,
+      "steps": 1.0,
+      "target1": 0.1,
+      "loss_eval": 0.07,
+      "loss_funded": 0.07,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 1.0,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.05,
+      "cap": 45000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 5.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "weekdays": 1.0,
+      "day_rule": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 6.0
+     }
+    },
+    {
+     "id": 15,
+     "slot": "Atlas 1-Step Pro 200K +days",
+     "firm": "Atlas Funded",
+     "strategy": "I>06_gold_trend*1//I~06_fx_trend_fair*1@2.22",
+     "trade": [
+      "I>06_gold_trend*1",
+      "I~06_fx_trend_fair*1"
+     ],
+     "size": 3.0,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1060.8,
+     "sale_price": 1060.8,
+     "haircut": {
+      "base": 0.8309,
+      "zero": 0.773
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.005304,
+      "steps": 1.0,
+      "target1": 0.08,
+      "loss_eval": 0.06,
+      "loss_funded": 0.06,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.9,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "ask": 0.015,
+      "cap": 45000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "daily_funded": 0.04,
+      "weekdays": 1.0,
+      "day_rule": 2.0,
+      "markets_eval": 3.0,
+      "markets_funded": 6.0
+     }
+    },
+    {
+     "id": 16,
+     "slot": "Atlas 1-Step 200K +days",
+     "firm": "Atlas Funded",
+     "strategy": "I~06_oil_trend*1//I~06_fx_trend_fair*1@2.22",
+     "trade": [
+      "I~06_oil_trend*1",
+      "I~06_fx_trend_fair*1"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1040.4,
+     "sale_price": 1040.4,
+     "haircut": {
+      "base": 0.8296,
+      "zero": 0.7718
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.005202,
+      "steps": 1.0,
+      "target1": 0.1,
+      "loss_eval": 0.07,
+      "loss_funded": 0.07,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.9,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "ask": 0.03,
+      "cap": 45000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 5.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "weekdays": 1.0,
+      "day_rule": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 6.0
+     }
+    },
+    {
+     "id": 17,
+     "slot": "Atlas 2-Step 200K +days",
+     "firm": "Atlas Funded",
+     "strategy": "I>06_oil_trend*1//I~06_fx_trend_fair*1@3",
+     "trade": [
+      "I>06_oil_trend*1",
+      "I~06_fx_trend_fair*1"
+     ],
+     "size": 3.0,
+     "ask": 0.05,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1100.4,
+     "sale_price": 1100.4,
+     "haircut": {
+      "base": 0.8297,
+      "zero": 0.7718
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.005502000000000001,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.05,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.9,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "ask": 0.05,
+      "cap": 45000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 5.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.015,
+      "stop_open_loss": 0.012,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "reopen_funded": 0.006,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "weekdays": 1.0,
+      "day_rule": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 6.0
+     }
+    },
+    {
+     "id": 18,
+     "slot": "FundingPips 1-Step 100K",
+     "firm": "FundingPips",
+     "strategy": "I~06_silver_trend*1",
+     "trade": [
+      "I~06_silver_trend*1",
+      "I~06_silver_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 732.6,
+     "sale_price": 571.4,
+     "haircut": {
+      "base": 0.8029,
+      "zero": 0.7469
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.0,
+      "index": 5.0,
+      "metal": 5.0,
+      "energy": 5.0,
+      "fx": 30.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.007326,
+      "steps": 1.0,
+      "target1": 0.12,
+      "loss_eval": 0.12,
+      "loss_funded": 0.12,
+      "lock_eval": 9.0,
+      "daily_limit": 0.03,
+      "split": 0.8,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "ask": 0.015,
+      "cap": 90000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "min_new": 0.01,
+      "limit_from": 2.0,
+      "reopen_eval": 0.009,
+      "strikes": 1.0,
+      "reopen_funded": 0.009,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "pay_fee": 0.0001,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 19,
+     "slot": "FundingPips 1-Step 100K",
+     "firm": "FundingPips",
+     "strategy": "I~06_silver_trend*1",
+     "trade": [
+      "I~06_silver_trend*1",
+      "I~06_silver_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 732.6,
+     "sale_price": 571.4,
+     "haircut": {
+      "base": 0.8029,
+      "zero": 0.7469
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.0,
+      "index": 5.0,
+      "metal": 5.0,
+      "energy": 5.0,
+      "fx": 30.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.007326,
+      "steps": 1.0,
+      "target1": 0.12,
+      "loss_eval": 0.12,
+      "loss_funded": 0.12,
+      "lock_eval": 9.0,
+      "daily_limit": 0.03,
+      "split": 0.8,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "ask": 0.015,
+      "cap": 90000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "min_new": 0.01,
+      "limit_from": 2.0,
+      "reopen_eval": 0.009,
+      "strikes": 1.0,
+      "reopen_funded": 0.009,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "pay_fee": 0.0001,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 20,
+     "slot": "FundingPips 1-Step 100K",
+     "firm": "FundingPips",
+     "strategy": "I~06_silver_trend*1",
+     "trade": [
+      "I~06_silver_trend*1",
+      "I~06_silver_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 732.6,
+     "sale_price": 571.4,
+     "haircut": {
+      "base": 0.8029,
+      "zero": 0.7469
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.0,
+      "index": 5.0,
+      "metal": 5.0,
+      "energy": 5.0,
+      "fx": 30.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.007326,
+      "steps": 1.0,
+      "target1": 0.12,
+      "loss_eval": 0.12,
+      "loss_funded": 0.12,
+      "lock_eval": 9.0,
+      "daily_limit": 0.03,
+      "split": 0.8,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "ask": 0.015,
+      "cap": 90000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "min_new": 0.01,
+      "limit_from": 2.0,
+      "reopen_eval": 0.009,
+      "strikes": 1.0,
+      "reopen_funded": 0.009,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "pay_fee": 0.0001,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 21,
+     "slot": "FundingPips 1-Step 100K",
+     "firm": "FundingPips",
+     "strategy": "I~06_silver_trend*1",
+     "trade": [
+      "I~06_silver_trend*1",
+      "I~06_silver_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 732.6,
+     "sale_price": 571.4,
+     "haircut": {
+      "base": 0.8029,
+      "zero": 0.7469
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.0,
+      "index": 5.0,
+      "metal": 5.0,
+      "energy": 5.0,
+      "fx": 30.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.007326,
+      "steps": 1.0,
+      "target1": 0.12,
+      "loss_eval": 0.12,
+      "loss_funded": 0.12,
+      "lock_eval": 9.0,
+      "daily_limit": 0.03,
+      "split": 0.8,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "ask": 0.015,
+      "cap": 90000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "min_new": 0.01,
+      "limit_from": 2.0,
+      "reopen_eval": 0.009,
+      "strikes": 1.0,
+      "reopen_funded": 0.009,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "pay_fee": 0.0001,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 22,
+     "slot": "Blue Guardian 2-Step 200K",
+     "firm": "Blue Guardian",
+     "strategy": "I>06_oil_trend*1//I>06_oil_trend*1@2.22",
+     "trade": [
+      "I>06_oil_trend*1",
+      "I>06_oil_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.015,
+     "tries": 4,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 930.0,
+     "sale_price": 697.5,
+     "haircut": {
+      "base": 0.8297,
+      "zero": 0.7718
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00465,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.04,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.8245,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.015,
+      "cap": 0.05,
+      "tries": 4.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.018,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.009,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 23,
+     "slot": "Blue Guardian 2-Step 200K",
+     "firm": "Blue Guardian",
+     "strategy": "I>06_gold_trend*1//I>06_gold_trend*1@2.22",
+     "trade": [
+      "I>06_gold_trend*1",
+      "I>06_gold_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 930.0,
+     "sale_price": 697.5,
+     "haircut": {
+      "base": 0.8584,
+      "zero": 0.7986
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00465,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.04,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.8245,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 0.05,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.018,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.009,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 24,
+     "slot": "Blue Guardian 2-Step 200K",
+     "firm": "Blue Guardian",
+     "strategy": "06_silver_trend",
+     "trade": [
+      "06_silver_trend",
+      "06_silver_trend"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 4,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 930.0,
+     "sale_price": 697.5,
+     "haircut": {
+      "base": 0.7469,
+      "zero": 0.7469
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00465,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.04,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.8245,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 0.05,
+      "tries": 4.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.018,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.009,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 1.0,
+      "markets_funded": 1.0
+     }
+    },
+    {
+     "id": 25,
+     "slot": "Blue Guardian 2-Step 200K",
+     "firm": "Blue Guardian",
+     "strategy": "I>06_oil_trend*1//I>06_oil_trend*1@2.22",
+     "trade": [
+      "I>06_oil_trend*1",
+      "I>06_oil_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 930.0,
+     "sale_price": 697.5,
+     "haircut": {
+      "base": 0.8297,
+      "zero": 0.7718
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00465,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.04,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.8245,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 0.05,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.018,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.009,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 26,
+     "slot": "Blue Guardian 2-Step 200K",
+     "firm": "Blue Guardian",
+     "strategy": "06_silver_trend",
+     "trade": [
+      "06_silver_trend",
+      "06_silver_trend"
+     ],
+     "size": 3.0,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 930.0,
+     "sale_price": 697.5,
+     "haircut": {
+      "base": 0.7469,
+      "zero": 0.7469
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00465,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.04,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.8245,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.015,
+      "cap": 0.05,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.018,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.009,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 1.0,
+      "markets_funded": 1.0
+     }
+    },
+    {
+     "id": 27,
+     "slot": "Blue Guardian 2-Step 200K",
+     "firm": "Blue Guardian",
+     "strategy": "I>06_oil_trend*1//I>06_oil_trend*1@2.22",
+     "trade": [
+      "I>06_oil_trend*1",
+      "I>06_oil_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 4,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 930.0,
+     "sale_price": 697.5,
+     "haircut": {
+      "base": 0.8297,
+      "zero": 0.7718
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00465,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.04,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.8245,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 0.05,
+      "tries": 4.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.018,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.009,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 28,
+     "slot": "Blue Guardian 2-Step 200K",
+     "firm": "Blue Guardian",
+     "strategy": "I>06_silver_trend*1",
+     "trade": [
+      "I>06_silver_trend*1",
+      "I>06_silver_trend*1"
+     ],
+     "size": 2.5,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 930.0,
+     "sale_price": 697.5,
+     "haircut": {
+      "base": 0.8029,
+      "zero": 0.7469
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00465,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.04,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.8245,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.015,
+      "cap": 0.05,
+      "tries": 8.0,
+      "size_eval": 2.5,
+      "size_funded": 2.5,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.018,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.009,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 29,
+     "slot": "AquaFunded 200K",
+     "firm": "AquaFunded",
+     "strategy": "I~06_gold_trend*1",
+     "trade": [
+      "I~06_gold_trend*1",
+      "I~06_gold_trend*1"
+     ],
+     "size": 2.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 947.0,
+     "sale_price": 615.55,
+     "haircut": {
+      "base": 0.8584,
+      "zero": 0.7986
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.004735,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.05,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.873,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 0.05,
+      "refund_at": 4.0,
+      "tries": 8.0,
+      "size_eval": 2.0,
+      "size_funded": 2.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.015,
+      "stop_open_loss": 0.018,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 1.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.009,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 30,
+     "slot": "AquaFunded 200K",
+     "firm": "AquaFunded",
+     "strategy": "I~06_oil_trend*1",
+     "trade": [
+      "I~06_oil_trend*1",
+      "I~06_oil_trend*1"
+     ],
+     "size": 2.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 947.0,
+     "sale_price": 615.55,
+     "haircut": {
+      "base": 0.8296,
+      "zero": 0.7718
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.004735,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.05,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.873,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 0.05,
+      "refund_at": 4.0,
+      "tries": 8.0,
+      "size_eval": 2.0,
+      "size_funded": 2.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.015,
+      "stop_open_loss": 0.018,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 1.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.009,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 31,
+     "slot": "AquaFunded 200K",
+     "firm": "AquaFunded",
+     "strategy": "I>06_oil_trend*1",
+     "trade": [
+      "I>06_oil_trend*1",
+      "I>06_oil_trend*1"
+     ],
+     "size": 2.0,
+     "ask": 0.03,
+     "tries": 4,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 947.0,
+     "sale_price": 615.55,
+     "haircut": {
+      "base": 0.8297,
+      "zero": 0.7718
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.004735,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.05,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.873,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 0.05,
+      "refund_at": 4.0,
+      "tries": 4.0,
+      "size_eval": 2.0,
+      "size_funded": 2.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.015,
+      "stop_open_loss": 0.018,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 1.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.009,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 32,
+     "slot": "AquaFunded 200K",
+     "firm": "AquaFunded",
+     "strategy": "I~06_gold_trend*1",
+     "trade": [
+      "I~06_gold_trend*1",
+      "I~06_gold_trend*1"
+     ],
+     "size": 2.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 947.0,
+     "sale_price": 615.55,
+     "haircut": {
+      "base": 0.8584,
+      "zero": 0.7986
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.004735,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.05,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.873,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 0.05,
+      "refund_at": 4.0,
+      "tries": 8.0,
+      "size_eval": 2.0,
+      "size_funded": 2.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.015,
+      "stop_open_loss": 0.018,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 1.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.009,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 33,
+     "slot": "AquaFunded 200K",
+     "firm": "AquaFunded",
+     "strategy": "I~06_oil_trend*1",
+     "trade": [
+      "I~06_oil_trend*1",
+      "I~06_oil_trend*1"
+     ],
+     "size": 2.0,
+     "ask": 0.03,
+     "tries": 1,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 947.0,
+     "sale_price": 615.55,
+     "haircut": {
+      "base": 0.8296,
+      "zero": 0.7718
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.004735,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.05,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.873,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 0.05,
+      "refund_at": 4.0,
+      "tries": 1.0,
+      "size_eval": 2.0,
+      "size_funded": 2.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.015,
+      "stop_open_loss": 0.018,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 1.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.009,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 34,
+     "slot": "AquaFunded 200K",
+     "firm": "AquaFunded",
+     "strategy": "06_gold_trend",
+     "trade": [
+      "06_gold_trend",
+      "06_gold_trend"
+     ],
+     "size": 2.0,
+     "ask": 0.015,
+     "tries": 1,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 947.0,
+     "sale_price": 615.55,
+     "haircut": {
+      "base": 0.7986,
+      "zero": 0.7986
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.004735,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.05,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.873,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.015,
+      "cap": 0.05,
+      "refund_at": 4.0,
+      "tries": 1.0,
+      "size_eval": 2.0,
+      "size_funded": 2.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 3.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.015,
+      "stop_open_loss": 0.018,
+      "firm_open_loss": 0.02,
+      "strikes": 2.0,
+      "good_mode": 1.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.009,
+      "strike_split": 0.5,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 1.0,
+      "markets_funded": 1.0
+     }
+    },
+    {
+     "id": 35,
+     "slot": "FTMO US 200K",
+     "firm": "FTMO US",
+     "strategy": "I~06_gold_trend*1//I~06_silver_trend*1@3",
+     "trade": [
+      "I~06_gold_trend*1",
+      "I~06_silver_trend*1"
+     ],
+     "size": 2.5,
+     "ask": 0.05,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1249.0,
+     "sale_price": 1249.0,
+     "haircut": {
+      "base": 0.8516,
+      "zero": 0.5776
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.0,
+      "index": 15.0,
+      "metal": 9.0,
+      "energy": 9.0,
+      "fx": 30.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.006245,
+      "steps": 2.0,
+      "target1": 0.1,
+      "target2": 0.05,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.8,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 4.0,
+      "ask": 0.05,
+      "cap": 45000.0,
+      "refund_at": 1.0,
+      "tries": 8.0,
+      "size_eval": 2.5,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 1.0,
+      "reopen_eval": 0.015,
+      "strikes": 1.0,
+      "reopen_funded": 0.015,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "open_days": 1.0,
+      "day_rule": 3.0,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 36,
+     "slot": "FTMO US 200K",
+     "firm": "FTMO US",
+     "strategy": "I~06_gold_trend*1//I~06_silver_trend*1@3",
+     "trade": [
+      "I~06_gold_trend*1",
+      "I~06_silver_trend*1"
+     ],
+     "size": 2.5,
+     "ask": 0.05,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1249.0,
+     "sale_price": 1249.0,
+     "haircut": {
+      "base": 0.8516,
+      "zero": 0.5776
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.0,
+      "index": 15.0,
+      "metal": 9.0,
+      "energy": 9.0,
+      "fx": 30.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.006245,
+      "steps": 2.0,
+      "target1": 0.1,
+      "target2": 0.05,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.8,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 4.0,
+      "ask": 0.05,
+      "cap": 45000.0,
+      "refund_at": 1.0,
+      "tries": 8.0,
+      "size_eval": 2.5,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 1.0,
+      "reopen_eval": 0.015,
+      "strikes": 1.0,
+      "reopen_funded": 0.015,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "open_days": 1.0,
+      "day_rule": 3.0,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 37,
+     "slot": "Propr 2-Step 100K",
+     "firm": "Propr",
+     "strategy": "X//I>06_gas_trend*1@3",
+     "trade": [
+      "X",
+      "I>06_gas_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 749.0,
+     "sale_price": 524.3,
+     "haircut": {
+      "base": 0.83,
+      "zero": 0.88
+     },
+     "costs": [
+      [
+       0.00055,
+       0.0002,
+       0.0003,
+       0.0003,
+       0.0004,
+       0.0003
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "leverage": {
+      "crypto": 5.0,
+      "index": 10.0,
+      "metal": 5.0,
+      "energy": 5.0,
+      "fx": 25.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00749,
+      "steps": 2.0,
+      "target1": 0.05,
+      "target2": 0.1,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.8,
+      "ask": 0.015,
+      "cap": 90000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "limit_from": 1.0,
+      "reopen_eval": 0.015,
+      "strikes": 1.0,
+      "reopen_funded": 0.015,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 2.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 38,
+     "slot": "Propr 2-Step 100K",
+     "firm": "Propr",
+     "strategy": "X//06_gas_trend@3",
+     "trade": [
+      "X",
+      "06_gas_trend"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 749.0,
+     "sale_price": 524.3,
+     "haircut": {
+      "base": 0.83,
+      "zero": 0.88
+     },
+     "costs": [
+      [
+       0.00055,
+       0.0002,
+       0.0003,
+       0.0003,
+       0.0004,
+       0.0003
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "leverage": {
+      "crypto": 5.0,
+      "index": 10.0,
+      "metal": 5.0,
+      "energy": 5.0,
+      "fx": 25.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00749,
+      "steps": 2.0,
+      "target1": 0.05,
+      "target2": 0.1,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.8,
+      "ask": 0.03,
+      "cap": 90000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "limit_from": 1.0,
+      "reopen_eval": 0.015,
+      "strikes": 1.0,
+      "reopen_funded": 0.015,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 2.0,
+      "markets_funded": 1.0
+     }
+    },
+    {
+     "id": 39,
+     "slot": "Propr 2-Step 100K",
+     "firm": "Propr",
+     "strategy": "X//06_gas_trend@3",
+     "trade": [
+      "X",
+      "06_gas_trend"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 749.0,
+     "sale_price": 524.3,
+     "haircut": {
+      "base": 0.83,
+      "zero": 0.88
+     },
+     "costs": [
+      [
+       0.00055,
+       0.0002,
+       0.0003,
+       0.0003,
+       0.0004,
+       0.0003
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "leverage": {
+      "crypto": 5.0,
+      "index": 10.0,
+      "metal": 5.0,
+      "energy": 5.0,
+      "fx": 25.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00749,
+      "steps": 2.0,
+      "target1": 0.05,
+      "target2": 0.1,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.8,
+      "ask": 0.03,
+      "cap": 90000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "limit_from": 1.0,
+      "reopen_eval": 0.015,
+      "strikes": 1.0,
+      "reopen_funded": 0.015,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 2.0,
+      "markets_funded": 1.0
+     }
+    },
+    {
+     "id": 40,
+     "slot": "Propr 2-Step 100K",
+     "firm": "Propr",
+     "strategy": "X//06_gas_trend@3",
+     "trade": [
+      "X",
+      "06_gas_trend"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 749.0,
+     "sale_price": 524.3,
+     "haircut": {
+      "base": 0.83,
+      "zero": 0.88
+     },
+     "costs": [
+      [
+       0.00055,
+       0.0002,
+       0.0003,
+       0.0003,
+       0.0004,
+       0.0003
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "leverage": {
+      "crypto": 5.0,
+      "index": 10.0,
+      "metal": 5.0,
+      "energy": 5.0,
+      "fx": 25.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00749,
+      "steps": 2.0,
+      "target1": 0.05,
+      "target2": 0.1,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.8,
+      "ask": 0.03,
+      "cap": 90000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "limit_from": 1.0,
+      "reopen_eval": 0.015,
+      "strikes": 1.0,
+      "reopen_funded": 0.015,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 2.0,
+      "markets_funded": 1.0
+     }
+    },
+    {
+     "id": 41,
+     "slot": "CFT 100K",
+     "firm": "Crypto Fund Trader",
+     "strategy": "X~06_gold_trend*1//XI@1.33",
+     "trade": [
+      "X~06_gold_trend*1",
+      "XI"
+     ],
+     "size": 2.5,
+     "ask": 0.05,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 660.0,
+     "sale_price": 528.0,
+     "haircut": {
+      "base": 0.85,
+      "zero": 0.88
+     },
+     "costs": [
+      [
+       0.0006,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.00015,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 5.0,
+      "index": 20.0,
+      "metal": 30.0,
+      "energy": 30.0,
+      "fx": 30.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.0066,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.05,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.76,
+      "first_wait": 30.0,
+      "cycle_wait": 30.0,
+      "min_days": 5.0,
+      "ask": 0.05,
+      "cap": 90000.0,
+      "tries": 8.0,
+      "size_eval": 2.5,
+      "size_funded": 1.33,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "limit_from": 1.0,
+      "reopen_eval": 0.015,
+      "strikes": 1.0,
+      "reopen_funded": 0.015,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 3.0,
+      "markets_funded": 4.0
+     }
+    },
+    {
+     "id": 42,
+     "slot": "CFT 50K",
+     "firm": "Crypto Fund Trader",
+     "strategy": "06_silver_trend//06_silver_trend@2.22",
+     "trade": [
+      "06_silver_trend",
+      "06_silver_trend"
+     ],
+     "size": 3.0,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 50000.0,
+     "list_price": 389.0,
+     "sale_price": 311.2,
+     "haircut": {
+      "base": 0.8604,
+      "zero": 0.8604
+     },
+     "costs": [
+      [
+       0.0006,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.00015,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 5.0,
+      "index": 20.0,
+      "metal": 30.0,
+      "energy": 30.0,
+      "fx": 30.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00778,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.05,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.76,
+      "first_wait": 30.0,
+      "cycle_wait": 30.0,
+      "min_days": 5.0,
+      "ask": 0.015,
+      "cap": 180000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 180000.0,
+      "take": 1.0,
+      "limit_from": 1.0,
+      "reopen_eval": 0.015,
+      "strikes": 1.0,
+      "reopen_funded": 0.015,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 1.0,
+      "markets_funded": 1.0
+     }
+    },
+    {
+     "id": 43,
+     "slot": "CFT 50K",
+     "firm": "Crypto Fund Trader",
+     "strategy": "I~06_gold_trend*1//06_silver_trend@2.22",
+     "trade": [
+      "I~06_gold_trend*1",
+      "06_silver_trend"
+     ],
+     "size": 2.5,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 50000.0,
+     "list_price": 389.0,
+     "sale_price": 311.2,
+     "haircut": {
+      "base": 0.85,
+      "zero": 0.8604
+     },
+     "costs": [
+      [
+       0.0006,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.00015,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 5.0,
+      "index": 20.0,
+      "metal": 30.0,
+      "energy": 30.0,
+      "fx": 30.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00778,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.05,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.76,
+      "first_wait": 30.0,
+      "cycle_wait": 30.0,
+      "min_days": 5.0,
+      "ask": 0.015,
+      "cap": 180000.0,
+      "tries": 8.0,
+      "size_eval": 2.5,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 180000.0,
+      "take": 1.0,
+      "limit_from": 1.0,
+      "reopen_eval": 0.015,
+      "strikes": 1.0,
+      "reopen_funded": 0.015,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 3.0,
+      "markets_funded": 1.0
+     }
+    },
+    {
+     "id": 44,
+     "slot": "City Traders 100K",
+     "firm": "City Traders Imperium",
+     "strategy": "I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3",
+     "trade": [
+      "I>06_fx_trend_fair*1",
+      "I~06_fx_trend_fair*1"
+     ],
+     "size": 3.0,
+     "ask": 0.05,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 549.0,
+     "sale_price": 466.65,
+     "haircut": {
+      "base": 0.8,
+      "zero": 0.74
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.0,
+      "index": 10.0,
+      "metal": 10.0,
+      "energy": 10.0,
+      "fx": 30.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00549,
+      "steps": 2.0,
+      "target1": 0.1,
+      "target2": 0.05,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.8,
+      "first_wait": 10.0,
+      "cycle_wait": 30.0,
+      "min_days": 3.0,
+      "ask": 0.05,
+      "cap": 90000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 7.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "min_new": 0.02,
+      "limit_from": 1.0,
+      "reopen_eval": 0.015,
+      "strikes": 1.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "reopen_funded": 0.015,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 6.0,
+      "markets_funded": 6.0
+     }
+    },
+    {
+     "id": 45,
+     "slot": "City Traders 100K",
+     "firm": "City Traders Imperium",
+     "strategy": "I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3",
+     "trade": [
+      "I>06_fx_trend_fair*1",
+      "I~06_fx_trend_fair*1"
+     ],
+     "size": 3.0,
+     "ask": 0.05,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 549.0,
+     "sale_price": 466.65,
+     "haircut": {
+      "base": 0.8,
+      "zero": 0.74
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.0,
+      "index": 10.0,
+      "metal": 10.0,
+      "energy": 10.0,
+      "fx": 30.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00549,
+      "steps": 2.0,
+      "target1": 0.1,
+      "target2": 0.05,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.8,
+      "first_wait": 10.0,
+      "cycle_wait": 30.0,
+      "min_days": 3.0,
+      "ask": 0.05,
+      "cap": 90000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 7.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "min_new": 0.02,
+      "limit_from": 1.0,
+      "reopen_eval": 0.015,
+      "strikes": 1.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "reopen_funded": 0.015,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 6.0,
+      "markets_funded": 6.0
+     }
+    },
+    {
+     "id": 46,
+     "slot": "Goat 2-Step 100K",
+     "firm": "Goat Funded Trader",
+     "strategy": "I>06_oil_trend*1//I>06_oil_trend*1@1.33",
+     "trade": [
+      "I>06_oil_trend*1",
+      "I>06_oil_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.015,
+     "tries": 4,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 497.0,
+     "sale_price": 248.5,
+     "haircut": {
+      "base": 0.8297,
+      "zero": 0.7718
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00497,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.06,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.776,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.015,
+      "cap": 0.06,
+      "tries": 4.0,
+      "size_eval": 3.0,
+      "size_funded": 1.33,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 4.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "daycap_funded": 0.04,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.009,
+      "firm_open_loss": 0.01,
+      "strikes": 4.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.0045,
+      "strike_split": 0.4,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "win_ge_loss": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 47,
+     "slot": "Goat 2-Step 100K",
+     "firm": "Goat Funded Trader",
+     "strategy": "I>06_gold_trend*1//I>06_gold_trend*1@1.33",
+     "trade": [
+      "I>06_gold_trend*1",
+      "I>06_gold_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 497.0,
+     "sale_price": 248.5,
+     "haircut": {
+      "base": 0.8584,
+      "zero": 0.7986
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00497,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.06,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.776,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 0.06,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 1.33,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 4.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "daycap_funded": 0.04,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.009,
+      "firm_open_loss": 0.01,
+      "strikes": 4.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.0045,
+      "strike_split": 0.4,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "win_ge_loss": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 48,
+     "slot": "Goat 2-Step 100K",
+     "firm": "Goat Funded Trader",
+     "strategy": "I>06_oil_trend*1//I>06_oil_trend*1@1.33",
+     "trade": [
+      "I>06_oil_trend*1",
+      "I>06_oil_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 497.0,
+     "sale_price": 248.5,
+     "haircut": {
+      "base": 0.8297,
+      "zero": 0.7718
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00497,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.06,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.776,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 0.06,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 1.33,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 4.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "daycap_funded": 0.04,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.009,
+      "firm_open_loss": 0.01,
+      "strikes": 4.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.0045,
+      "strike_split": 0.4,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "win_ge_loss": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 49,
+     "slot": "Goat 2-Step 100K",
+     "firm": "Goat Funded Trader",
+     "strategy": "I>06_oil_trend*1//I>06_oil_trend*1@1.33",
+     "trade": [
+      "I>06_oil_trend*1",
+      "I>06_oil_trend*1"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 497.0,
+     "sale_price": 248.5,
+     "haircut": {
+      "base": 0.8297,
+      "zero": 0.7718
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00497,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.06,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.776,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 0.06,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 1.33,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 4.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "daycap_funded": 0.04,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.009,
+      "firm_open_loss": 0.01,
+      "strikes": 4.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.0045,
+      "strike_split": 0.4,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "win_ge_loss": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 50,
+     "slot": "Goat 2-Step 100K",
+     "firm": "Goat Funded Trader",
+     "strategy": "I~06_gold_trend*0.5//I~06_gold_trend*0.5@1.67",
+     "trade": [
+      "I~06_gold_trend*0.5",
+      "I~06_gold_trend*0.5"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 2,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 497.0,
+     "sale_price": 248.5,
+     "haircut": {
+      "base": 0.8585,
+      "zero": 0.7986
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.6,
+      "index": 8.0,
+      "metal": 8.0,
+      "energy": 8.0,
+      "fx": 40.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00497,
+      "steps": 2.0,
+      "target1": 0.08,
+      "target2": 0.06,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.776,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 3.0,
+      "ask": 0.03,
+      "cap": 0.06,
+      "tries": 2.0,
+      "size_eval": 3.0,
+      "size_funded": 1.67,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 4.0,
+      "good_size": 0.005,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "daycap_funded": 0.04,
+      "limit_from": 2.0,
+      "reopen_eval": 0.012,
+      "stop_open_loss": 0.009,
+      "firm_open_loss": 0.01,
+      "strikes": 4.0,
+      "good_mode": 2.0,
+      "good_eval": 3.0,
+      "cap_first": 2.0,
+      "reopen_funded": 0.0045,
+      "strike_split": 0.4,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "win_ge_loss": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 51,
+     "slot": "Velotrade 100K",
+     "firm": "Velotrade",
+     "strategy": "06_gas_trend",
+     "trade": [
+      "06_gas_trend",
+      "06_gas_trend"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 769.0,
+     "sale_price": 461.4,
+     "haircut": {
+      "base": 0.78,
+      "zero": 0.78
+     },
+     "costs": [
+      [
+       0.0005,
+       0.00025,
+       0.00025,
+       0.0002,
+       0.0005,
+       0.00025
+      ],
+      [
+       0.0003,
+       0.0003,
+       0.0003,
+       0.0003,
+       0.0003,
+       0.0003
+      ]
+     ],
+     "leverage": {
+      "crypto": 5.0,
+      "index": 5.0,
+      "metal": 5.0,
+      "energy": 2.0,
+      "fx": 5.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00769,
+      "steps": 2.0,
+      "target1": 0.1,
+      "target2": 0.05,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.8,
+      "first_wait": 14.0,
+      "cycle_wait": 7.0,
+      "min_days": 5.0,
+      "ask": 0.03,
+      "cap": 0.1538,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 5.0,
+      "good_size": 0.008,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.015,
+      "strikes": 1.0,
+      "good_mode": 2.0,
+      "good_eval": 5.0,
+      "good_first": 1.0,
+      "cap_first": 2.0,
+      "forfeit": 1.0,
+      "reopen_funded": 0.015,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 1.0,
+      "markets_funded": 1.0
+     }
+    },
+    {
+     "id": 52,
+     "slot": "Velotrade 100K",
+     "firm": "Velotrade",
+     "strategy": "06_gas_trend//06_gas_trend@3",
+     "trade": [
+      "06_gas_trend",
+      "06_gas_trend"
+     ],
+     "size": 2.5,
+     "ask": 0.05,
+     "tries": 2,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 769.0,
+     "sale_price": 461.4,
+     "haircut": {
+      "base": 0.78,
+      "zero": 0.78
+     },
+     "costs": [
+      [
+       0.0005,
+       0.00025,
+       0.00025,
+       0.0002,
+       0.0005,
+       0.00025
+      ],
+      [
+       0.0003,
+       0.0003,
+       0.0003,
+       0.0003,
+       0.0003,
+       0.0003
+      ]
+     ],
+     "leverage": {
+      "crypto": 5.0,
+      "index": 5.0,
+      "metal": 5.0,
+      "energy": 2.0,
+      "fx": 5.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00769,
+      "steps": 2.0,
+      "target1": 0.1,
+      "target2": 0.05,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.8,
+      "first_wait": 14.0,
+      "cycle_wait": 7.0,
+      "min_days": 5.0,
+      "ask": 0.05,
+      "cap": 0.1538,
+      "tries": 2.0,
+      "size_eval": 2.5,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 5.0,
+      "good_size": 0.008,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "limit_from": 2.0,
+      "reopen_eval": 0.015,
+      "strikes": 1.0,
+      "good_mode": 2.0,
+      "good_eval": 5.0,
+      "good_first": 1.0,
+      "cap_first": 2.0,
+      "forfeit": 1.0,
+      "reopen_funded": 0.015,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 1.0,
+      "markets_funded": 1.0
+     }
+    },
+    {
+     "id": 53,
+     "slot": "FunderPro 200K",
+     "firm": "FunderPro",
+     "strategy": "I>06_fx_trend_fair*1",
+     "trade": [
+      "I>06_fx_trend_fair*1",
+      "I>06_fx_trend_fair*1"
+     ],
+     "size": 3.0,
+     "ask": 0.03,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1564.55,
+     "sale_price": 1564.55,
+     "haircut": {
+      "base": 0.81,
+      "zero": 0.74
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 0.2,
+      "index": 2.0,
+      "metal": 2.0,
+      "energy": 2.0,
+      "fx": 6.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00782275,
+      "steps": 2.0,
+      "target1": 0.1,
+      "target2": 0.05,
+      "loss_eval": 0.1,
+      "loss_funded": 0.1,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.9,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "min_days": 4.0,
+      "ask": 0.03,
+      "cap": 45000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 3.0,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "limit_from": 1.0,
+      "reopen_eval": 0.015,
+      "strikes": 1.0,
+      "reopen_funded": 0.015,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 6.0,
+      "markets_funded": 6.0
+     }
+    },
+    {
+     "id": 54,
+     "slot": "SFX Instant Flex 100K",
+     "firm": "SFX Funded",
+     "strategy": "I>06_silver_trend*1",
+     "trade": [
+      "I>06_silver_trend*1",
+      "I>06_silver_trend*1"
+     ],
+     "size": 0.8,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 999.0,
+     "sale_price": 399.6,
+     "haircut": {
+      "base": 0.8029,
+      "zero": 0.7469
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 2.0,
+      "index": 10.0,
+      "metal": 10.0,
+      "energy": 10.0,
+      "fx": 30.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00999,
+      "loss_eval": 0.05,
+      "loss_funded": 0.05,
+      "type_eval": 2.0,
+      "lock_eval": 9.0,
+      "daily_limit": 0.02,
+      "split": 0.85,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "ask": 0.015,
+      "cap": 0.05,
+      "tries": 8.0,
+      "size_eval": 0.8,
+      "size_funded": 0.8,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 7.0,
+      "good_size": 0.0075,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "type_funded": 2.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "min_new": 0.04,
+      "limit_from": 2.0,
+      "reopen_eval": 0.006,
+      "stop_open_loss": 0.009,
+      "firm_open_loss": 0.01,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "reopen_funded": 0.0045,
+      "strike_split": 0.4,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "reanchor": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 55,
+     "slot": "SFX Instant Flex 100K",
+     "firm": "SFX Funded",
+     "strategy": "06_gas_trend",
+     "trade": [
+      "06_gas_trend",
+      "06_gas_trend"
+     ],
+     "size": 0.6,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 999.0,
+     "sale_price": 399.6,
+     "haircut": {
+      "base": 0.8,
+      "zero": 0.8
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 2.0,
+      "index": 10.0,
+      "metal": 10.0,
+      "energy": 10.0,
+      "fx": 30.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00999,
+      "loss_eval": 0.05,
+      "loss_funded": 0.05,
+      "type_eval": 2.0,
+      "lock_eval": 9.0,
+      "daily_limit": 0.02,
+      "split": 0.85,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "ask": 0.015,
+      "cap": 0.05,
+      "tries": 8.0,
+      "size_eval": 0.6,
+      "size_funded": 0.6,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 7.0,
+      "good_size": 0.0075,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "type_funded": 2.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "min_new": 0.04,
+      "limit_from": 2.0,
+      "reopen_eval": 0.006,
+      "stop_open_loss": 0.009,
+      "firm_open_loss": 0.01,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "reopen_funded": 0.0045,
+      "strike_split": 0.4,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "reanchor": 1.0,
+      "markets_eval": 1.0,
+      "markets_funded": 1.0
+     }
+    },
+    {
+     "id": 56,
+     "slot": "SFX Instant Flex 100K",
+     "firm": "SFX Funded",
+     "strategy": "X~06_gold_trend*1",
+     "trade": [
+      "X~06_gold_trend*1",
+      "X~06_gold_trend*1"
+     ],
+     "size": 0.4,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 999.0,
+     "sale_price": 399.6,
+     "haircut": {
+      "base": 0.8584,
+      "zero": 0.7986
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 2.0,
+      "index": 10.0,
+      "metal": 10.0,
+      "energy": 10.0,
+      "fx": 30.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.00999,
+      "loss_eval": 0.05,
+      "loss_funded": 0.05,
+      "type_eval": 2.0,
+      "lock_eval": 9.0,
+      "daily_limit": 0.02,
+      "split": 0.85,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "ask": 0.015,
+      "cap": 0.05,
+      "tries": 8.0,
+      "size_eval": 0.4,
+      "size_funded": 0.4,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "good_days": 7.0,
+      "good_size": 0.0075,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "type_funded": 2.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "min_new": 0.04,
+      "limit_from": 2.0,
+      "reopen_eval": 0.006,
+      "stop_open_loss": 0.009,
+      "firm_open_loss": 0.01,
+      "strikes": 2.0,
+      "good_mode": 2.0,
+      "reopen_funded": 0.0045,
+      "strike_split": 0.4,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "reanchor": 1.0,
+      "markets_eval": 3.0,
+      "markets_funded": 3.0
+     }
+    },
+    {
+     "id": 57,
+     "slot": "Hyro One 200K",
+     "firm": "HyroTrader",
+     "strategy": "X",
+     "trade": [
+      "X",
+      "X"
+     ],
+     "size": 1.33,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 200000.0,
+     "list_price": 1299.0,
+     "sale_price": 1169.1,
+     "haircut": {
+      "base": 0.61,
+      "zero": 0.38
+     },
+     "costs": [
+      [
+       0.00075,
+       0.0002,
+       0.0003,
+       0.0003,
+       0.0004,
+       0.0003
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "leverage": {
+      "crypto": 2.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.006495,
+      "steps": 1.0,
+      "target1": 0.1,
+      "loss_eval": 0.08,
+      "loss_funded": 0.08,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.8,
+      "cycle_wait": 1.0,
+      "min_days": 3.0,
+      "ask": 0.015,
+      "cap": 0.05,
+      "refund_at": 1.0,
+      "tries": 8.0,
+      "size_eval": 1.33,
+      "size_funded": 1.33,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 45000.0,
+      "take": 1.0,
+      "strikes": 1.0,
+      "forfeit": 1.0,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 2.0,
+      "markets_funded": 2.0
+     }
+    },
+    {
+     "id": 58,
+     "slot": "Hypernova Standard 100K",
+     "firm": "Hypernova",
+     "strategy": "XI",
+     "trade": [
+      "XI",
+      "XI"
+     ],
+     "size": 1.33,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 1350.0,
+     "sale_price": 1350.0,
+     "haircut": {
+      "base": 0.83,
+      "zero": 0.88
+     },
+     "costs": [
+      [
+       0.00055,
+       0.0002,
+       0.0003,
+       0.0003,
+       0.0004,
+       0.0003
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "leverage": {
+      "crypto": 5.0,
+      "index": 10.0,
+      "metal": 5.0,
+      "energy": 1.0,
+      "fx": 10.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.0135,
+      "steps": 1.0,
+      "target1": 0.1,
+      "loss_eval": 0.07,
+      "loss_funded": 0.07,
+      "lock_eval": 9.0,
+      "daily_limit": 0.04,
+      "split": 0.8,
+      "ask": 0.015,
+      "cap": 90000.0,
+      "tries": 8.0,
+      "size_eval": 1.33,
+      "size_funded": 1.33,
+      "cost_multiple": 1.0,
+      "stop_share": 0.6,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "limit_from": 1.0,
+      "reopen_eval": 0.012,
+      "strikes": 1.0,
+      "reopen_funded": 0.012,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "markets_eval": 4.0,
+      "markets_funded": 4.0
+     }
+    },
+    {
+     "id": 59,
+     "slot": "Lark Career 100K",
+     "firm": "Lark Funding",
+     "strategy": "I>06_silver_trend*1//06_silver_trend@2.22",
+     "trade": [
+      "I>06_silver_trend*1",
+      "06_silver_trend"
+     ],
+     "size": 3.0,
+     "ask": 0.015,
+     "tries": 8,
+     "books": [
+      "F"
+     ],
+     "account": 100000.0,
+     "list_price": 880.0,
+     "sale_price": 836.0,
+     "haircut": {
+      "base": 0.7469,
+      "zero": 0.7469
+     },
+     "costs": [
+      [
+       0.001,
+       0.0001,
+       0.00015,
+       7e-05,
+       0.0004,
+       0.00015
+      ],
+      [
+       0.0005,
+       0.0,
+       0.0001,
+       4e-05,
+       0.0002,
+       5e-05
+      ]
+     ],
+     "leverage": {
+      "crypto": 1.5,
+      "index": 7.5,
+      "metal": 2.5,
+      "energy": 3.75,
+      "fx": 15.0
+     },
+     "daycap": 0,
+     "rules": {
+      "fee": 0.0088,
+      "steps": 1.0,
+      "target1": 0.1,
+      "loss_eval": 0.07,
+      "loss_funded": 0.07,
+      "lock_eval": 9.0,
+      "daily_limit": 0.05,
+      "split": 0.8,
+      "first_wait": 14.0,
+      "cycle_wait": 14.0,
+      "ask": 0.015,
+      "cap": 90000.0,
+      "tries": 8.0,
+      "size_eval": 3.0,
+      "size_funded": 2.22,
+      "cost_multiple": 1.0,
+      "stop_share": 0.3,
+      "breach_wait": 5.0,
+      "max_payouts": 999.0,
+      "lock_funded": 9.0,
+      "last_day": 225.0,
+      "total_cap": 90000.0,
+      "take": 1.0,
+      "limit_from": 1.0,
+      "reopen_eval": 0.0075,
+      "strikes": 1.0,
+      "reopen_funded": 0.0075,
+      "lock_target": 1.0,
+      "coast": 0.8,
+      "pay_fee": 0.0004,
+      "markets_eval": 3.0,
+      "markets_funded": 1.0
+     }
+    }
+   ],
+   "sim_range": {
+    "P": {
+     "base": [
+      [
+       -3299.2,
+       -2382.2,
+       -1649.6
+      ],
+      [
+       -4216.2,
+       -2566.6,
+       3923.53
+      ],
+      [
+       -4948.8,
+       -3299.2,
+       10432.45
+      ],
+      [
+       -4948.8,
+       -3114.8,
+       15884.61
+      ],
+      [
+       -4948.8,
+       -433.45,
+       20781.77
+      ],
+      [
+       -4948.8,
+       840.18,
+       24019.83
+      ],
+      [
+       -4948.8,
+       1598.89,
+       27191.51
+      ],
+      [
+       -4948.8,
+       2145.6,
+       30044.44
+      ],
+      [
+       -4948.8,
+       2591.54,
+       32766.81
+      ],
+      [
+       -4948.8,
+       2773.38,
+       34717.02
+      ],
+      [
+       -4948.8,
+       2938.01,
+       36435.2
+      ],
+      [
+       -4948.8,
+       3004.39,
+       37633.18
+      ]
+     ],
+     "zero": [
+      [
+       -3299.2,
+       -2382.2,
+       -1649.6
+      ],
+      [
+       -4216.2,
+       -3114.8,
+       2762.07
+      ],
+      [
+       -4948.8,
+       -3299.2,
+       7999.53
+      ],
+      [
+       -4948.8,
+       -3483.6,
+       12531.0
+      ],
+      [
+       -4948.8,
+       -3114.8,
+       16202.21
+      ],
+      [
+       -4948.8,
+       -1252.64,
+       19074.2
+      ],
+      [
+       -4948.8,
+       -519.84,
+       21444.73
+      ],
+      [
+       -4948.8,
+       -301.74,
+       23769.66
+      ],
+      [
+       -4948.8,
+       16.26,
+       25587.14
+      ],
+      [
+       -4948.8,
+       132.09,
+       26508.24
+      ],
+      [
+       -4948.8,
+       154.57,
+       27359.89
+      ],
+      [
+       -4948.8,
+       190.34,
+       27763.88
+      ]
+     ]
+    },
+    "P2": {
+     "base": [
+      [
+       -3568.0,
+       -2651.0,
+       -1784.0
+      ],
+      [
+       -5352.0,
+       -3568.0,
+       5912.26
+      ],
+      [
+       -7086.0,
+       -3568.0,
+       15130.18
+      ],
+      [
+       -7953.0,
+       -1784.0,
+       21880.79
+      ],
+      [
+       -7953.0,
+       58.68,
+       27781.29
+      ],
+      [
+       -8820.0,
+       2263.54,
+       32926.98
+      ],
+      [
+       -9687.0,
+       4343.52,
+       37931.14
+      ],
+      [
+       -9687.0,
+       5928.35,
+       42620.43
+      ],
+      [
+       -9687.0,
+       7586.36,
+       46951.33
+      ],
+      [
+       -9687.0,
+       8415.99,
+       50544.18
+      ],
+      [
+       -9687.0,
+       8709.37,
+       52648.21
+      ],
+      [
+       -9687.0,
+       8845.93,
+       54075.98
+      ]
+     ],
+     "zero": [
+      [
+       -4435.0,
+       -2651.0,
+       -1784.0
+      ],
+      [
+       -5352.0,
+       -3568.0,
+       4473.13
+      ],
+      [
+       -7086.0,
+       -4385.0,
+       12251.47
+      ],
+      [
+       -7953.0,
+       -3518.0,
+       17520.11
+      ],
+      [
+       -8820.0,
+       -1496.81,
+       22074.28
+      ],
+      [
+       -8820.0,
+       -266.83,
+       26020.24
+      ],
+      [
+       -9687.0,
+       1123.56,
+       29658.04
+      ],
+      [
+       -9687.0,
+       2595.27,
+       32989.98
+      ],
+      [
+       -9687.0,
+       4090.68,
+       36159.01
+      ],
+      [
+       -9687.0,
+       4696.02,
+       38434.06
+      ],
+      [
+       -9687.0,
+       4966.77,
+       39863.5
+      ],
+      [
+       -9687.0,
+       5078.8,
+       41020.41
+      ]
+     ]
+    },
+    "F": {
+     "base": [
+      [
+       -84784.93,
+       -66243.85,
+       -50760.75
+      ],
+      [
+       -115450.75,
+       -76365.68,
+       -1134.31
+      ],
+      [
+       -133395.09,
+       -65649.18,
+       58059.5
+      ],
+      [
+       -143401.98,
+       -45473.14,
+       116650.84
+      ],
+      [
+       -146332.69,
+       -22862.28,
+       169467.78
+      ],
+      [
+       -141549.49,
+       3819.2,
+       216809.27
+      ],
+      [
+       -134346.84,
+       31124.55,
+       274301.17
+      ],
+      [
+       -117660.8,
+       65542.08,
+       332028.66
+      ],
+      [
+       -94540.87,
+       105836.16,
+       387768.78
+      ],
+      [
+       -73752.93,
+       138432.96,
+       446395.84
+      ],
+      [
+       -61177.02,
+       162051.41,
+       482903.78
+      ],
+      [
+       -53232.36,
+       178966.61,
+       514522.52
+      ]
+     ],
+     "zero": [
+      [
+       -86499.53,
+       -67369.83,
+       -52111.74
+      ],
+      [
+       -119767.87,
+       -81889.66,
+       -16388.71
+      ],
+      [
+       -141313.71,
+       -80077.43,
+       26937.12
+      ],
+      [
+       -155424.79,
+       -69677.69,
+       69402.73
+      ],
+      [
+       -162671.86,
+       -55872.57,
+       110320.35
+      ],
+      [
+       -164226.86,
+       -43435.77,
+       147050.43
+      ],
+      [
+       -163956.14,
+       -25716.35,
+       187222.81
+      ],
+      [
+       -149812.75,
+       1872.94,
+       224231.53
+      ],
+      [
+       -129037.0,
+       33294.29,
+       274912.19
+      ],
+      [
+       -112738.23,
+       59642.36,
+       317074.61
+      ],
+      [
+       -106075.41,
+       80578.39,
+       347505.06
+      ],
+      [
+       -101933.07,
+       90411.39,
+       369152.39
+      ]
+     ]
+    }
+   },
+   "amendments": [],
+   "replaced": {
+    "2026-12-26": "the first lists, replaced on 25 December 2026 because firm rules and the simulator had errors (README, Amendments)"
+   },
+   "research": {
+    "account_list": "reports/c529/a4/log_books.json",
+    "engine": "code/c529d/acct9.c, firm9.py",
+    "sha256": {
+     "code/c529d/acct9.c": "32ca7a59096079d7",
+     "code/c529d/firm9.py": "0c6e7a9a073dec67",
+     "code/c529d/firm5.py": "704a6934e6abd2a2",
+     "code/c529d/plans5.py": "0cc4aae30f0c4150",
+     "code/c527/slots.py": "79a27410e824d0a1",
+     "code/c527/core.py": "9bde0fe63b27e388",
+     "reports/c529/a4/log_books.json": "b13d609355a0ad8b"
+    },
+    "range": "6,120 one-year training paths from 2021-2026"
+   }
+  }
+ },
+ "amendment_log": [],
+ "identity": [
+  [
+   1,
+   "FundingPips 1-Step 100K",
+   "FundingPips",
+   100000.0,
+   "I>06_silver_trend*1//I~06_silver_trend*1@3",
+   3.0,
+   0.05,
+   3,
+   [
+    "P"
+   ]
+  ],
+  [
+   2,
+   "Atlas 2-Step 200K",
+   "Atlas Funded",
+   200000.0,
+   "I>06_gas_trend*1//I>06_gas_trend*1@2.22",
+   3.0,
+   0.03,
+   3,
+   [
+    "P"
+   ]
+  ],
+  [
+   3,
+   "Atlas 1-Step 200K",
+   "Atlas Funded",
+   200000.0,
+   "06_gas_trend//I>06_silver_trend*1@2.22",
+   3.0,
+   0.03,
+   8,
+   [
+    "P2"
+   ]
+  ],
+  [
+   4,
+   "Atlas 2-Step 200K",
+   "Atlas Funded",
+   200000.0,
+   "I>06_gas_trend*1//I>06_gas_trend*1@2.22",
+   3.0,
+   0.03,
+   3,
+   [
+    "P2"
+   ]
+  ],
+  [
+   5,
+   "Atlas 1-Step 200K +split",
+   "Atlas Funded",
+   200000.0,
+   "I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22",
+   3.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   6,
+   "Atlas 1-Step 200K +split",
+   "Atlas Funded",
+   200000.0,
+   "I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22",
+   3.0,
+   0.05,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   7,
+   "Atlas 1-Step Pro 200K",
+   "Atlas Funded",
+   200000.0,
+   "I>06_gold_trend*1//I~06_fx_trend_fair*1@2.22",
+   2.5,
+   0.05,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   8,
+   "Atlas 1-Step 200K +split",
+   "Atlas Funded",
+   200000.0,
+   "06_gas_trend//I~06_fx_trend_fair*1@2.22",
+   3.0,
+   0.05,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   9,
+   "Atlas 1-Step 200K +split",
+   "Atlas Funded",
+   200000.0,
+   "I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22",
+   3.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   10,
+   "Atlas 1-Step Pro 200K +days",
+   "Atlas Funded",
+   200000.0,
+   "I>06_oil_trend*1//I~06_fx_trend_fair*1@2.22",
+   3.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   11,
+   "Atlas 2-Step 200K +days",
+   "Atlas Funded",
+   200000.0,
+   "I>06_oil_trend*1//I~06_fx_trend_fair*1@3",
+   3.0,
+   0.05,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   12,
+   "Atlas 1-Step 200K +split",
+   "Atlas Funded",
+   200000.0,
+   "I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22",
+   3.0,
+   0.05,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   13,
+   "Atlas 1-Step Pro 200K +split",
+   "Atlas Funded",
+   200000.0,
+   "I~06_gold_trend*1//I~06_silver_trend*1@2.22",
+   2.22,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   14,
+   "Atlas 1-Step 200K +split",
+   "Atlas Funded",
+   200000.0,
+   "I>06_gas_trend*1//I~06_fx_trend_fair*1@2.22",
+   3.0,
+   0.05,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   15,
+   "Atlas 1-Step Pro 200K +days",
+   "Atlas Funded",
+   200000.0,
+   "I>06_gold_trend*1//I~06_fx_trend_fair*1@2.22",
+   3.0,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   16,
+   "Atlas 1-Step 200K +days",
+   "Atlas Funded",
+   200000.0,
+   "I~06_oil_trend*1//I~06_fx_trend_fair*1@2.22",
+   3.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   17,
+   "Atlas 2-Step 200K +days",
+   "Atlas Funded",
+   200000.0,
+   "I>06_oil_trend*1//I~06_fx_trend_fair*1@3",
+   3.0,
+   0.05,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   18,
+   "FundingPips 1-Step 100K",
+   "FundingPips",
+   100000.0,
+   "I~06_silver_trend*1",
+   3.0,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   19,
+   "FundingPips 1-Step 100K",
+   "FundingPips",
+   100000.0,
+   "I~06_silver_trend*1",
+   3.0,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   20,
+   "FundingPips 1-Step 100K",
+   "FundingPips",
+   100000.0,
+   "I~06_silver_trend*1",
+   3.0,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   21,
+   "FundingPips 1-Step 100K",
+   "FundingPips",
+   100000.0,
+   "I~06_silver_trend*1",
+   3.0,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   22,
+   "Blue Guardian 2-Step 200K",
+   "Blue Guardian",
+   200000.0,
+   "I>06_oil_trend*1//I>06_oil_trend*1@2.22",
+   3.0,
+   0.015,
+   4,
+   [
+    "F"
+   ]
+  ],
+  [
+   23,
+   "Blue Guardian 2-Step 200K",
+   "Blue Guardian",
+   200000.0,
+   "I>06_gold_trend*1//I>06_gold_trend*1@2.22",
+   3.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   24,
+   "Blue Guardian 2-Step 200K",
+   "Blue Guardian",
+   200000.0,
+   "06_silver_trend",
+   3.0,
+   0.03,
+   4,
+   [
+    "F"
+   ]
+  ],
+  [
+   25,
+   "Blue Guardian 2-Step 200K",
+   "Blue Guardian",
+   200000.0,
+   "I>06_oil_trend*1//I>06_oil_trend*1@2.22",
+   3.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   26,
+   "Blue Guardian 2-Step 200K",
+   "Blue Guardian",
+   200000.0,
+   "06_silver_trend",
+   3.0,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   27,
+   "Blue Guardian 2-Step 200K",
+   "Blue Guardian",
+   200000.0,
+   "I>06_oil_trend*1//I>06_oil_trend*1@2.22",
+   3.0,
+   0.03,
+   4,
+   [
+    "F"
+   ]
+  ],
+  [
+   28,
+   "Blue Guardian 2-Step 200K",
+   "Blue Guardian",
+   200000.0,
+   "I>06_silver_trend*1",
+   2.5,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   29,
+   "AquaFunded 200K",
+   "AquaFunded",
+   200000.0,
+   "I~06_gold_trend*1",
+   2.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   30,
+   "AquaFunded 200K",
+   "AquaFunded",
+   200000.0,
+   "I~06_oil_trend*1",
+   2.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   31,
+   "AquaFunded 200K",
+   "AquaFunded",
+   200000.0,
+   "I>06_oil_trend*1",
+   2.0,
+   0.03,
+   4,
+   [
+    "F"
+   ]
+  ],
+  [
+   32,
+   "AquaFunded 200K",
+   "AquaFunded",
+   200000.0,
+   "I~06_gold_trend*1",
+   2.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   33,
+   "AquaFunded 200K",
+   "AquaFunded",
+   200000.0,
+   "I~06_oil_trend*1",
+   2.0,
+   0.03,
+   1,
+   [
+    "F"
+   ]
+  ],
+  [
+   34,
+   "AquaFunded 200K",
+   "AquaFunded",
+   200000.0,
+   "06_gold_trend",
+   2.0,
+   0.015,
+   1,
+   [
+    "F"
+   ]
+  ],
+  [
+   35,
+   "FTMO US 200K",
+   "FTMO US",
+   200000.0,
+   "I~06_gold_trend*1//I~06_silver_trend*1@3",
+   2.5,
+   0.05,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   36,
+   "FTMO US 200K",
+   "FTMO US",
+   200000.0,
+   "I~06_gold_trend*1//I~06_silver_trend*1@3",
+   2.5,
+   0.05,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   37,
+   "Propr 2-Step 100K",
+   "Propr",
+   100000.0,
+   "X//I>06_gas_trend*1@3",
+   3.0,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   38,
+   "Propr 2-Step 100K",
+   "Propr",
+   100000.0,
+   "X//06_gas_trend@3",
+   3.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   39,
+   "Propr 2-Step 100K",
+   "Propr",
+   100000.0,
+   "X//06_gas_trend@3",
+   3.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   40,
+   "Propr 2-Step 100K",
+   "Propr",
+   100000.0,
+   "X//06_gas_trend@3",
+   3.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   41,
+   "CFT 100K",
+   "Crypto Fund Trader",
+   100000.0,
+   "X~06_gold_trend*1//XI@1.33",
+   2.5,
+   0.05,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   42,
+   "CFT 50K",
+   "Crypto Fund Trader",
+   50000.0,
+   "06_silver_trend//06_silver_trend@2.22",
+   3.0,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   43,
+   "CFT 50K",
+   "Crypto Fund Trader",
+   50000.0,
+   "I~06_gold_trend*1//06_silver_trend@2.22",
+   2.5,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   44,
+   "City Traders 100K",
+   "City Traders Imperium",
+   100000.0,
+   "I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3",
+   3.0,
+   0.05,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   45,
+   "City Traders 100K",
+   "City Traders Imperium",
+   100000.0,
+   "I>06_fx_trend_fair*1//I~06_fx_trend_fair*1@3",
+   3.0,
+   0.05,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   46,
+   "Goat 2-Step 100K",
+   "Goat Funded Trader",
+   100000.0,
+   "I>06_oil_trend*1//I>06_oil_trend*1@1.33",
+   3.0,
+   0.015,
+   4,
+   [
+    "F"
+   ]
+  ],
+  [
+   47,
+   "Goat 2-Step 100K",
+   "Goat Funded Trader",
+   100000.0,
+   "I>06_gold_trend*1//I>06_gold_trend*1@1.33",
+   3.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   48,
+   "Goat 2-Step 100K",
+   "Goat Funded Trader",
+   100000.0,
+   "I>06_oil_trend*1//I>06_oil_trend*1@1.33",
+   3.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   49,
+   "Goat 2-Step 100K",
+   "Goat Funded Trader",
+   100000.0,
+   "I>06_oil_trend*1//I>06_oil_trend*1@1.33",
+   3.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   50,
+   "Goat 2-Step 100K",
+   "Goat Funded Trader",
+   100000.0,
+   "I~06_gold_trend*0.5//I~06_gold_trend*0.5@1.67",
+   3.0,
+   0.03,
+   2,
+   [
+    "F"
+   ]
+  ],
+  [
+   51,
+   "Velotrade 100K",
+   "Velotrade",
+   100000.0,
+   "06_gas_trend",
+   3.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   52,
+   "Velotrade 100K",
+   "Velotrade",
+   100000.0,
+   "06_gas_trend//06_gas_trend@3",
+   2.5,
+   0.05,
+   2,
+   [
+    "F"
+   ]
+  ],
+  [
+   53,
+   "FunderPro 200K",
+   "FunderPro",
+   200000.0,
+   "I>06_fx_trend_fair*1",
+   3.0,
+   0.03,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   54,
+   "SFX Instant Flex 100K",
+   "SFX Funded",
+   100000.0,
+   "I>06_silver_trend*1",
+   0.8,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   55,
+   "SFX Instant Flex 100K",
+   "SFX Funded",
+   100000.0,
+   "06_gas_trend",
+   0.6,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   56,
+   "SFX Instant Flex 100K",
+   "SFX Funded",
+   100000.0,
+   "X~06_gold_trend*1",
+   0.4,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   57,
+   "Hyro One 200K",
+   "HyroTrader",
+   200000.0,
+   "X",
+   1.33,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   58,
+   "Hypernova Standard 100K",
+   "Hypernova",
+   100000.0,
+   "XI",
+   1.33,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ],
+  [
+   59,
+   "Lark Career 100K",
+   "Lark Funding",
+   100000.0,
+   "I>06_silver_trend*1//06_silver_trend@2.22",
+   3.0,
+   0.015,
+   8,
+   [
+    "F"
+   ]
+  ]
+ ],
+ "monthly_ranges": [],
+ "gross": {
+  "X": {
+   "crypto": 0.0958966
+  },
+  "I": {},
+  "XI": {
+   "crypto": 0.0958966
+  },
+  "06_oil_trend": {
+   "energy": 0.1614997
+  },
+  "06_gas_trend": {
+   "energy": 0.1326675
+  },
+  "06_gold_trend": {
+   "metal": 0.8240777
+  },
+  "06_silver_trend": {
+   "metal": 0.4488684
+  },
+  "06_copper_trend": {
+   "metal": 0.8325718
+  },
+  "06_fx_trend_fair": {
+   "fx": 5.3572686
+  },
+  "I>06_fx_trend_fair*1": {
+   "fx": 5.3572686
+  },
+  "I>06_gas_trend*1": {
+   "energy": 0.1326675
+  },
+  "I>06_gold_trend*1": {
+   "metal": 0.8240777
+  },
+  "I>06_oil_trend*1": {
+   "energy": 0.1614997
+  },
+  "I>06_silver_trend*1": {
+   "metal": 0.4488684
+  },
+  "I~06_fx_trend_fair*1": {
+   "fx": 5.3572686
+  },
+  "I~06_gold_trend*0.5": {
+   "metal": 0.4120389
+  },
+  "I~06_gold_trend*1": {
+   "metal": 0.8240777
+  },
+  "I~06_oil_trend*1": {
+   "energy": 0.1614997
+  },
+  "I~06_silver_trend*1": {
+   "metal": 0.4488684
+  },
+  "X~06_gold_trend*1": {
+   "crypto": 0.0958966,
+   "metal": 0.8240777
+  }
+ },
+ "completed_cash": {
+  "P": -1649.6,
+  "P2": -1784.0,
+  "F": -47317.95
+ }
+}
