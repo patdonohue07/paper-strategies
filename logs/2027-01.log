@@ -1,0 +1,56 @@
+2027-01-01 00:01:20 ET KXTRUTHSOCIAL-27JAN02 checkpoint 01-01 00:00 ET (lag 81 s): count 50, model mean +40.5 (nb), books 7/7, trades 0
+2027-01-01 00:01:20 ET KXTRUTHSOCIALD-26DEC31 settled: archive count 8, winner [(5, 9)], in bracket True, trades 3, P&L -58.7c per contract-set
+2027-01-01 00:01:20 ET run done: due 1, settled 1, posts 3568
+2027-01-01 01:01:11 ET run done: due 0, settled 0, posts 3568
+2027-01-01 02:01:18 ET KXTRUTHSOCIALD-27JAN01 checkpoint 01-01 02:00 ET (lag 78 s): count 0, model mean +21.1 (nb), books 8/8, trades 2
+2027-01-01 02:01:18 ET run done: due 1, settled 0, posts 3568
+2027-01-01 03:01:09 ET run done: due 0, settled 0, posts 3568
+2027-01-01 04:01:21 ET KXTRUTHSOCIALD-27JAN01 checkpoint 01-01 04:00 ET (lag 81 s): count 0, model mean +21.0 (nb), books 8/8, trades 0
+2027-01-01 04:01:21 ET run done: due 1, settled 0, posts 3568
+2027-01-01 05:01:11 ET run done: due 0, settled 0, posts 3568
+2027-01-01 06:01:23 ET KXTRUTHSOCIAL-27JAN02 checkpoint 01-01 06:00 ET (lag 83 s): count 50, model mean +39.7 (nb), books 7/7, trades 0
+2027-01-01 06:01:23 ET KXTRUTHSOCIALD-27JAN01 checkpoint 01-01 06:00 ET (lag 83 s): count 0, model mean +20.8 (nb), books 8/8, trades 0
+2027-01-01 06:01:23 ET run done: due 2, settled 0, posts 3568
+2027-01-01 07:01:25 ET run done: due 0, settled 0, posts 3568
+2027-01-01 08:01:21 ET KXTRUTHSOCIALD-27JAN01 checkpoint 01-01 08:00 ET (lag 81 s): count 0, model mean +18.4 (nb), books 8/8, trades 0
+2027-01-01 08:01:21 ET run done: due 1, settled 0, posts 3568
+2027-01-01 09:01:17 ET run done: due 0, settled 0, posts 3568
+2027-01-01 10:01:15 ET KXTRUTHSOCIALD-27JAN01 checkpoint 01-01 10:00 ET (lag 75 s): count 1, model mean +15.4 (nb), books 8/8, trades 0
+2027-01-01 10:01:15 ET run done: due 1, settled 0, posts 3569
+2027-01-01 11:01:07 ET run done: due 0, settled 0, posts 3569
+2027-01-01 12:01:16 ET KXTRUTHSOCIAL-27JAN02 checkpoint 01-01 12:00 ET (lag 76 s): count 51, model mean +36.5 (nb), books 7/7, trades 0
+2027-01-01 12:01:16 ET KXTRUTHSOCIALD-27JAN01 checkpoint 01-01 12:00 ET (lag 76 s): count 1, model mean +13.7 (nb), books 8/8, trades 0
+2027-01-01 12:01:16 ET run done: due 2, settled 0, posts 3569
+2027-01-01 13:01:10 ET run done: due 0, settled 0, posts 3569
+2027-01-01 14:01:16 ET KXTRUTHSOCIALD-27JAN01 checkpoint 01-01 14:00 ET (lag 76 s): count 2, model mean +11.4 (nb), books 8/8, trades 0
+2027-01-01 14:01:16 ET run done: due 1, settled 0, posts 3570
+2027-01-01 15:01:26 ET run done: due 0, settled 0, posts 3570
+2027-01-01 16:01:21 ET KXTRUTHSOCIALD-27JAN01 checkpoint 01-01 16:00 ET (lag 81 s): count 3, model mean +8.0 (nb), books 8/8, trades 1
+2027-01-01 16:01:21 ET run done: due 1, settled 0, posts 3571
+2027-01-01 17:01:18 ET run done: due 0, settled 0, posts 3571
+2027-01-01 18:01:12 ET KXTRUTHSOCIAL-27JAN02 checkpoint 01-01 18:00 ET (lag 72 s): count 53, model mean +26.8 (nb), books 7/7, trades 0
+2027-01-01 18:01:12 ET KXTRUTHSOCIALD-27JAN01 checkpoint 01-01 18:00 ET (lag 73 s): count 3, model mean +4.6 (nb), books 8/8, trades 0
+2027-01-01 18:01:12 ET run done: due 2, settled 0, posts 3571
+2027-01-01 19:01:33 ET run done: due 0, settled 0, posts 3571
+2027-01-01 20:01:08 ET KXTRUTHSOCIALD-27JAN01 checkpoint 01-01 20:00 ET (lag 69 s): count 4, model mean +2.9 (nb), books 8/8, trades 0
+2027-01-01 20:01:08 ET run done: due 1, settled 0, posts 3572
+2027-01-01 21:01:18 ET run done: due 0, settled 0, posts 3572
+2027-01-01 22:01:19 ET KXTRUTHSOCIALD-27JAN01 checkpoint 01-01 22:00 ET (lag 80 s): count 5, model mean +1.6 (nb), books 8/8, trades 0
+2027-01-01 22:01:19 ET run done: due 1, settled 0, posts 3573
+2027-01-01 23:01:26 ET run done: due 0, settled 0, posts 3573
+2027-01-02 00:01:16 ET KXTRUTHSOCIAL-27JAN02 checkpoint 01-02 00:00 ET (lag 76 s): count 55, model mean +24.2 (nb), books 7/7, trades 1
+2027-01-02 00:01:16 ET KXTRUTHSOCIALD-27JAN01 settled: archive count 5, winner [(5, 9)], in bracket True, trades 3, P&L -126.4c per contract-set
+2027-01-02 00:01:16 ET run done: due 1, settled 1, posts 3573
+2027-01-02 01:01:18 ET run done: due 0, settled 0, posts 3573
+2027-01-02 02:01:22 ET KXTRUTHSOCIALD-27JAN02 checkpoint 01-02 02:00 ET (lag 83 s): count 0, model mean +21.0 (nb), books 8/8, trades 3
+2027-01-02 02:01:22 ET run done: due 1, settled 0, posts 3573
+2027-01-02 03:01:15 ET run done: due 0, settled 0, posts 3573
+2027-01-02 04:01:18 ET KXTRUTHSOCIALD-27JAN02 checkpoint 01-02 04:00 ET (lag 79 s): count 1, model mean +20.8 (nb), books 8/8, trades 1
+2027-01-02 04:01:18 ET run done: due 1, settled 0, posts 3574
+2027-01-02 05:01:24 ET run done: due 0, settled 0, posts 3574
+2027-01-02 06:01:11 ET KXTRUTHSOCIAL-27JAN02 checkpoint 01-02 06:00 ET (lag 72 s): count 56, model mean +23.2 (nb), books 7/7, trades 0
+2027-01-02 06:01:12 ET KXTRUTHSOCIALD-27JAN02 checkpoint 01-02 06:00 ET (lag 72 s): count 1, model mean +20.6 (nb), books 8/8, trades 0
+2027-01-02 06:01:12 ET run done: due 2, settled 0, posts 3574
+2027-01-02 07:01:18 ET run done: due 0, settled 0, posts 3574
+2027-01-02 08:01:10 ET KXTRUTHSOCIALD-27JAN02 checkpoint 01-02 08:00 ET (lag 70 s): count 1, model mean +18.3 (nb), books 8/8, trades 0
+2027-01-02 08:01:10 ET run done: due 1, settled 0, posts 3574
